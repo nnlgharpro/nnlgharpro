@@ -3,5 +3,5 @@ main = "worker.js"
 compatibility_date = "2025-01-01"
 
 kv_namespaces = [
-  { binding = "MAPS_CACHE", id = "YAHAN_KV_ID_DALO" }
+  { binding = "MAPS_CACHE", id = "d259c51a83f24144b80445f51b2e56fb" }
 ]
