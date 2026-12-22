@@ -148,36 +148,44 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
             <div class="trust-stat"><div class="stat-num">4.8/5</div><div class="stat-label">Average Rating</div></div>
         </div>
     </div>
-    <div class="section-title"><i class="fas fa-map-pin" style="color:#FF6B35;"></i> Where do you need service?</div>
+
+    <!-- PINCODE AREA SECTION -->
+    <div class="section-title"><i class="fas fa-map-pin" style="color:#FF6B35;"></i> Enter your area pincode</div>
     <div class="pincode-wrap">
-        <input type="text" id="pincode" placeholder="Enter 6-digit pincode" maxlength="6" inputmode="numeric" value="123001">
-        <button onclick="promptPaymentAndSearch()"><i class="fas fa-search"></i> Search</button>
+        <input type="text" id="pincode" placeholder="6-digit pincode" maxlength="6" inputmode="numeric" value="123001">
+        <button onclick="checkPincodeArea()"><i class="fas fa-check"></i> Check</button>
     </div>
-    <div class="section-title"><i class="fas fa-tools" style="color:#FF6B35;"></i> Select Service</div>
-    <div class="service-grid">
+    <div id="areaMessage" style="display:none; background:rgba(78,205,196,.12); border:1px solid #4ECDC4; border-radius:12px; padding:12px; margin-bottom:15px; text-align:center;">
+        <div style="font-size:13px; font-weight:700; color:#4ECDC4;" id="areaText"></div>
+        <div style="font-size:11px; color:rgba(255,255,255,.7); margin-top:4px;">👉 Neeche apni category tab select karein, phir order karein</div>
+    </div>
+
+    <div class="section-title"><i class="fas fa-tools" style="color:#FF6B35;"></i> Select Category Tab to Order</div>
+    <div class="service-grid" id="serviceGrid">
         <div class="service-btn s-recharge" onclick="openRechargeModal()"><i class="fas fa-mobile-alt"></i> Recharge</div>
-        <div class="service-btn s-grocery" onclick="promptPaymentAndSearch('Grocery')"><i class="fas fa-shopping-basket"></i> Grocery</div>
-        <div class="service-btn s-fashion" onclick="promptPaymentAndSearch('Fashion')"><i class="fas fa-tshirt"></i> Fashion</div>
-        <div class="service-btn s-electronics" onclick="promptPaymentAndSearch('Electronics')"><i class="fas fa-laptop"></i> Electronics</div>
-        <div class="service-btn s-home-decor" onclick="promptPaymentAndSearch('Home Decor')"><i class="fas fa-couch"></i> Home Decor</div>
-        <div class="service-btn s-beauty" onclick="promptPaymentAndSearch('Beauty & Personal Care')"><i class="fas fa-spa"></i> Beauty</div>
-        <div class="service-btn s-health" onclick="promptPaymentAndSearch('Health & Wellness')"><i class="fas fa-heartbeat"></i> Health</div>
-        <div class="service-btn s-gift" onclick="promptPaymentAndSearch('Gift Cards')"><i class="fas fa-gift"></i> Gift Cards</div>
-        <div class="service-btn s-food-restaurant" onclick="promptPaymentAndSearch('Food & Restaurant')"><i class="fas fa-utensils"></i> Food</div>
-        <div class="service-btn s-mobility" onclick="promptPaymentAndSearch('Mobility & Taxi')"><i class="fas fa-taxi"></i> Taxi</div>
-        <div class="service-btn s-financial" onclick="promptPaymentAndSearch('Financial Services')"><i class="fas fa-chart-line"></i> Finance</div>
-        <div class="service-btn s-cinema" onclick="promptPaymentAndSearch('Cinema')"><i class="fas fa-film"></i> Cinema</div>
-        <div class="service-btn s-mobile-deals" onclick="promptPaymentAndSearch('Mobile Deals')"><i class="fas fa-mobile-screen"></i> Mobile Deals</div>
-        <div class="service-btn s-lab" onclick="promptPaymentAndSearch('Lab')"><i class="fas fa-flask"></i> Lab</div>
-        <div class="service-btn s-school" onclick="promptPaymentAndSearch('School')"><i class="fas fa-school"></i> School</div>
-        <div class="service-btn s-hotel" onclick="promptPaymentAndSearch('Hotel')"><i class="fas fa-hotel"></i> Hotel</div>
+        <div class="service-btn s-grocery" onclick="handleCategoryClick('Grocery')"><i class="fas fa-shopping-basket"></i> Grocery</div>
+        <div class="service-btn s-fashion" onclick="handleCategoryClick('Fashion')"><i class="fas fa-tshirt"></i> Fashion</div>
+        <div class="service-btn s-electronics" onclick="handleCategoryClick('Electronics')"><i class="fas fa-laptop"></i> Electronics</div>
+        <div class="service-btn s-home-decor" onclick="handleCategoryClick('Home Decor')"><i class="fas fa-couch"></i> Home Decor</div>
+        <div class="service-btn s-beauty" onclick="handleCategoryClick('Beauty & Personal Care')"><i class="fas fa-spa"></i> Beauty</div>
+        <div class="service-btn s-health" onclick="handleCategoryClick('Health & Wellness')"><i class="fas fa-heartbeat"></i> Health</div>
+        <div class="service-btn s-gift" onclick="handleCategoryClick('Gift Cards')"><i class="fas fa-gift"></i> Gift Cards</div>
+        <div class="service-btn s-food-restaurant" onclick="handleCategoryClick('Food & Restaurant')"><i class="fas fa-utensils"></i> Food</div>
+        <div class="service-btn s-mobility" onclick="handleCategoryClick('Mobility & Taxi')"><i class="fas fa-taxi"></i> Taxi</div>
+        <div class="service-btn s-financial" onclick="handleCategoryClick('Financial Services')"><i class="fas fa-chart-line"></i> Finance</div>
+        <div class="service-btn s-cinema" onclick="handleCategoryClick('Cinema')"><i class="fas fa-film"></i> Cinema</div>
+        <div class="service-btn s-mobile-deals" onclick="handleCategoryClick('Mobile Deals')"><i class="fas fa-mobile-screen"></i> Mobile Deals</div>
+        <div class="service-btn s-lab" onclick="handleCategoryClick('Lab')"><i class="fas fa-flask"></i> Lab</div>
+        <div class="service-btn s-school" onclick="handleCategoryClick('School')"><i class="fas fa-school"></i> School</div>
+        <div class="service-btn s-hotel" onclick="handleCategoryClick('Hotel')"><i class="fas fa-hotel"></i> Hotel</div>
         <div class="service-btn s-insurance" onclick="openInsuranceSection()"><i class="fas fa-shield-alt"></i> Insurance</div>
-        <div class="service-btn s-immigration" onclick="promptPaymentAndSearch('Immigration')"><i class="fas fa-passport"></i> Immigration</div>
-        <div class="service-btn s-services" onclick="promptPaymentAndSearch('Services')"><i class="fas fa-tools"></i> Services</div>
-        <div class="service-btn s-onest" onclick="promptPaymentAndSearch('ONEST')"><i class="fas fa-graduation-cap"></i> ONEST</div>
-        <div class="service-btn s-toys" onclick="promptPaymentAndSearch('Toys & Games')"><i class="fas fa-gamepad"></i> Toys</div>
-        <div class="service-btn s-pharma" onclick="promptPaymentAndSearch('Pharma')"><i class="fas fa-pills"></i> Pharma</div>
+        <div class="service-btn s-immigration" onclick="handleCategoryClick('Immigration')"><i class="fas fa-passport"></i> Immigration</div>
+        <div class="service-btn s-services" onclick="handleCategoryClick('Services')"><i class="fas fa-tools"></i> Services</div>
+        <div class="service-btn s-onest" onclick="handleCategoryClick('ONEST')"><i class="fas fa-graduation-cap"></i> ONEST</div>
+        <div class="service-btn s-toys" onclick="handleCategoryClick('Toys & Games')"><i class="fas fa-gamepad"></i> Toys</div>
+        <div class="service-btn s-pharma" onclick="handleCategoryClick('Pharma')"><i class="fas fa-pills"></i> Pharma</div>
     </div>
+
     <div class="footer">
         <p>👑 Managed by <span style="color:#4ECDC4; font-weight:800;">Randhawa Enterprises</span> 👑</p>
         <div class="footer-links">
@@ -187,7 +195,7 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
     </div>
 </div>
 
-<!-- INSURANCE MODAL (Updated: Turtlemint iframe, Brand Hidden) -->
+<!-- INSURANCE MODAL -->
 <div class="modal-overlay" id="insuranceSectionModal">
     <div class="modal-box" style="max-width:480px; padding:15px;">
         <div class="modal-header" style="margin-bottom:10px;">
@@ -298,27 +306,119 @@ function updateWeather() { const data = [{ icon: '☀️', temp: 32 }, { icon: '
 async function loadBroadcast() { try { const doc = await db.collection('broadcast').doc('current').get(); if (doc.exists && doc.data().message) { document.getElementById('broadcastMessage').innerHTML = doc.data().message.replace(/(https?:\/\/[^\s]+)/g, url => `<a href="${url}" target="_blank">${url}</a>`); document.getElementById('broadcastBanner').classList.add('show'); } } catch (e) {} }
 window.closeBroadcast = function() { document.getElementById('broadcastBanner').classList.remove('show'); };
 
-// SEARCH SYSTEM (Updated: No ₹10 Fee)
-window.promptPaymentAndSearch = async function(serviceName) {
+// ═══════════════════════════════════════════════════════════
+// AREA / PINCODE CHECK
+// ═══════════════════════════════════════════════════════════
+window.checkPincodeArea = function() {
     if (!currentUser) { showToast('Please login first!', true); return; }
     const pincode = document.getElementById('pincode').value.trim();
     if (!/^\d{6}$/.test(pincode)) { showToast('⚠️ Enter valid 6-digit pincode', true); return; }
-    if (!serviceName) serviceName = 'Food & Restaurant';
 
-    showToast('🔍 Searching...');
-    try {
-        const res = await fetch(`${WORKER_URL}/nearby-places`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ category: serviceName, pincode }) });
-        const data = await res.json();
-        if (data.success) displayPlaces(data.places); else showToast('❌ ' + (data.error || 'No places found'), true);
-    } catch (e) { showToast('❌ Error fetching places', true); }
+    let areaName = '';
+    const cityMap = {
+        '123001': 'Narnaul (Haryana)', '110001': 'Delhi (Connaught Place)', '400001': 'Mumbai (Fort)',
+        '560001': 'Bengaluru (MG Road)', '600001': 'Chennai (Parrys)', '500001': 'Hyderabad (Abids)',
+        '302001': 'Jaipur (MI Road)', '226001': 'Lucknow (Hazratganj)', '700001': 'Kolkata (BBD Bagh)',
+        '380001': 'Ahmedabad (Lal Darwaja)', '141001': 'Ludhiana', '160001': 'Chandigarh'
+    };
+    if (cityMap[pincode]) {
+        areaName = cityMap[pincode];
+    } else {
+        areaName = `Area (${pincode})`;
+    }
+
+    const areaMsgDiv = document.getElementById('areaMessage');
+    document.getElementById('areaText').textContent = `📍 Aap ${areaName} area mein hain`;
+    areaMsgDiv.style.display = 'block';
+    showToast(`✅ Area set: ${areaName}`);
 };
 
-function displayPlaces(places) {
-    if (!places || !places.length) { showToast('❌ No places found', true); return; }
+// ═══════════════════════════════════════════════════════════
+// CATEGORY TAB CLICK (TAB-WISE SEARCH + ₹10 FEE)
+// ═══════════════════════════════════════════════════════════
+window.handleCategoryClick = async function(serviceName) {
+    if (!currentUser) { showToast('Please login first!', true); return; }
+    const pincode = document.getElementById('pincode').value.trim();
+    if (!/^\d{6}$/.test(pincode)) { showToast('⚠️ Pehle valid 6-digit pincode daalein', true); return; }
+
+    // Check if area message shown
+    const areaDiv = document.getElementById('areaMessage');
+    if (areaDiv.style.display === 'none') {
+        // Auto check pincode
+        checkPincodeArea();
+    }
+
+    // ₹10 Platform fee for search
+    try {
+        const orderRes = await fetch(`${WORKER_URL}/create-order`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ amount: 10, receipt: 'search_' + Date.now() })
+        });
+        const orderData = await orderRes.json();
+        if (!orderData.success) { showToast('❌ ' + orderData.error, true); return; }
+
+        const options = {
+            key: orderData.key_id,
+            amount: orderData.amount,
+            currency: orderData.currency,
+            order_id: orderData.order_id,
+            name: "NnlGharPro",
+            description: `₹10 Platform Fee - ${serviceName} Search`,
+            handler: async function () {
+                showToast('✅ Payment Successful! Searching...');
+                try {
+                    const res = await fetch(`${WORKER_URL}/nearby-places`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ category: serviceName, pincode })
+                    });
+                    const data = await res.json();
+                    if (data.success && data.places && data.places.length > 0) {
+                        displayPlaces(data.places, serviceName, pincode);
+                    } else {
+                        // No businesses found message
+                        showNoBusinessModal(serviceName, pincode);
+                    }
+                } catch (e) {
+                    showToast('❌ Error fetching places', true);
+                }
+            },
+            prefill: { name: currentUser.displayName || "Customer", email: currentUser.email },
+            theme: { color: "#FF6B35" }
+        };
+        new Razorpay(options).open();
+    } catch (e) { showToast('❌ ' + e.message, true); }
+};
+
+// No Business Found Modal
+function showNoBusinessModal(serviceName, pincode) {
+    const html = `
+        <div class="modal-overlay show" id="noBusinessModal">
+            <div class="modal-box" style="text-align:center;">
+                <div class="modal-header"><h3><i class="fas fa-store-slash"></i> No Business Found</h3><button class="close-btn" onclick="document.getElementById('noBusinessModal').remove()">✕</button></div>
+                <div style="padding:20px 10px;">
+                    <i class="fas fa-map-marked-alt" style="font-size:48px; color:#FFD93D; margin-bottom:15px;"></i>
+                    <div style="font-size:15px; font-weight:700; color:#fff; margin-bottom:10px;">${serviceName} ke stores nahi mile</div>
+                    <div style="font-size:13px; color:rgba(255,255,255,.6); line-height:1.6; margin-bottom:15px;">
+                        Pincode <strong>${pincode}</strong> area mein <strong>${serviceName}</strong> ke koi registered stores nahi mile.<br><br>
+                        Kripya doosra pincode try karein ya neeche se doosri category select karein.
+                    </div>
+                    <button onclick="document.getElementById('noBusinessModal').remove()" style="background:linear-gradient(135deg,#FF6B35,#FF8C42); border:none; padding:12px 24px; border-radius:10px; color:#fff; font-weight:700; cursor:pointer;">OK, Samajh Gaya</button>
+                </div>
+            </div>
+        </div>`;
+    document.body.insertAdjacentHTML('beforeend', html);
+}
+
+function displayPlaces(places, serviceName, pincode) {
     const html = `
         <div class="modal-overlay show" id="placesModal">
             <div class="modal-box">
-                <div class="modal-header"><h3><i class="fas fa-store"></i> Nearby Businesses</h3><button class="close-btn" onclick="document.getElementById('placesModal').remove()">✕</button></div>
+                <div class="modal-header">
+                    <h3><i class="fas fa-store"></i> ${serviceName} in ${pincode}</h3>
+                    <button class="close-btn" onclick="document.getElementById('placesModal').remove()">✕</button>
+                </div>
                 <div style="max-height:400px; overflow-y:auto;">
                     ${places.map(p => `
                         <div style="background:rgba(255,255,255,.03); padding:12px; border-radius:12px; margin-bottom:8px; border-left:3px solid #4ECDC4;">
@@ -441,7 +541,7 @@ const INFO_CONTENT = {
     about: { title: 'About NnlGharPro', html: `<p>NnlGharPro ek online service booking platform hai. Managed by Randhawa Enterprises, Narnaul, Haryana - 123001.</p>` },
     contact: { title: 'Contact Us', html: `<p>📱 <a href="tel:+919588562553">+91 95885 62553</a></p><p>📧 nnlgharpro@gmail.com</p>` },
     privacy: { title: 'Privacy Policy', html: `<p>Hum aapka data securely store karte hain.</p>` },
-    terms: { title: 'Terms & Conditions', html: `<h4>Order Types</h4><ul><li><strong>Prepaid Only:</strong> Customer online payment karega.</li><li><strong>Delivery:</strong> Respective business ki zimmedari hai. NnlGharPro sirf order booking platform hai.</li><li><strong>Commission:</strong> 7% platform fee, 93% business payout.</li></ul>` },
+    terms: { title: 'Terms & Conditions', html: `<h4>Order Types</h4><ul><li><strong>Prepaid Only:</strong> Customer online payment karega.</li><li><strong>Delivery:</strong> Respective business ki zimmedari hai. NnlGharPro sirf order booking platform hai.</li><li><strong>Commission:</strong> 7% platform fee, 93% business payout.</li><li><strong>Search Fee:</strong> Har category tab search par ₹10 platform fee lagti hai.</li></ul>` },
     support: { title: 'Support', html: `<p>📱 WhatsApp: <a href="https://wa.me/919588562553">+91 95885 62553</a></p>` }
 };
 window.openInfoModal = function(type) { const c = INFO_CONTENT[type]; if (!c) return; document.getElementById('infoModalTitle').innerHTML = c.title; document.getElementById('infoModalContent').innerHTML = c.html; document.getElementById('infoModal').classList.add('show'); };
