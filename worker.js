@@ -1,5 +1,5 @@
 // ============================================================
-// NnlGharPro Backend — Cloudflare Worker (Final Updated)
+// NnlGharPro Backend — Cloudflare Worker (Cost Optimized)
 // Secrets required:
 //   GOOGLE_MAPS_API_KEY
 //   RAZORPAY_KEY_ID
@@ -18,7 +18,6 @@ const ALLOWED_ORIGINS = [
 function getCorsOrigin(request) {
   const origin = request.headers.get('Origin') || '';
   if (ALLOWED_ORIGINS.includes(origin)) return origin;
-  // Agar kisi aur domain se test kar rahe hain to fallback (testing ke liye)
   return ALLOWED_ORIGINS[0];
 }
 
@@ -79,8 +78,8 @@ async function searchPlaces(env, category, pincode) {
     headers: {
       'Content-Type': 'application/json',
       'X-Goog-Api-Key': env.GOOGLE_MAPS_API_KEY,
-      'X-Goog-FieldMask':
-        'places.id,places.displayName,places.formattedAddress,places.location,places.rating,places.userRatingCount,places.nationalPhoneNumber,places.websiteUri'
+      // COST OPTIMIZED: Sirf naam aur address maang rahe hain (Essentials/Pro tier)
+      'X-Goog-FieldMask': 'places.id,places.displayName,places.formattedAddress'
     },
     body: JSON.stringify({
       textQuery: `${catQuery} in ${pincode} India`,
@@ -98,13 +97,7 @@ async function searchPlaces(env, category, pincode) {
   const places = (data.places || []).map(p => ({
     placeId: p.id,
     name: p.displayName?.text || '',
-    address: p.formattedAddress || '',
-    lat: p.location?.latitude,
-    lng: p.location?.longitude,
-    rating: p.rating || null,
-    reviews: p.userRatingCount || 0,
-    phone: p.nationalPhoneNumber || '',
-    website: p.websiteUri || ''
+    address: p.formattedAddress || ''
   }));
 
   await env.MAPS_CACHE.put(cacheKey, JSON.stringify({ places }), { expirationTtl: 86400 });
