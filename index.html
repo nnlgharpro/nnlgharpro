@@ -221,4 +221,439 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
     <div class="service-btn s-pharma" onclick="promptPaymentAndSearch('Pharma')"><i class="fas fa-pills"></i> Pharma</div>
 </div>
 
-    <div class
+    <div class="footer">
+        <p><i class="fas fa-crown"></i> Managed by <span class="brand-highlight">Randhawa Enterprises</span> <i class="fas fa-crown"></i></p>
+        <div class="footer-links">
+            <a onclick="openInfoModal('about')"><i class="fas fa-info-circle"></i> About</a>
+            <a onclick="openInfoModal('contact')"><i class="fas fa-phone"></i> Contact</a>
+            <a onclick="openInfoModal('privacy')"><i class="fas fa-lock"></i> Privacy</a>
+            <a onclick="openInfoModal('terms')"><i class="fas fa-file-contract"></i> Terms</a>
+            <a onclick="openInfoModal('support')"><i class="fas fa-headset"></i> Support</a>
+        </div>
+        <div class="contact-info">
+            📱 <a href="tel:+919588562553">+91 95885 62553</a> • 📧 <a href="mailto:nnlgharpro@gmail.com">nnlgharpro@gmail.com</a><br>
+            🌐 <a href="https://www.nnlgharpro.in" target="_blank">www.nnlgharpro.in</a>
+        </div>
+    </div>
+</div>
+
+<!-- INSURANCE MODAL (Turtlemint hata diya) -->
+<div class="modal-overlay" id="insuranceSectionModal">
+    <div class="modal-box" style="max-width:520px;">
+        <div class="modal-header">
+            <h3><i class="fas fa-shield-alt" style="color:#FF6B35;"></i> Insurance Services</h3>
+            <button class="close-btn" onclick="closeInsuranceSection()">✕</button>
+        </div>
+        <div style="text-align:center;padding:30px 10px;background:rgba(255,255,255,.02);border-radius:12px;border:1px dashed rgba(255,255,255,.08);">
+            <i class="fas fa-clipboard-list" style="font-size:36px;color:#4ECDC4;margin-bottom:12px;display:block;"></i>
+            <div style="font-size:14px;font-weight:700;color:#fff;margin-bottom:6px;">Coming Soon</div>
+            <div style="font-size:12px;color:rgba(255,255,255,.5);line-height:1.5;margin-bottom:12px;">NnlGharPro ki apni insurance services jald hi aa rahi hain.<br>Tab tak apni insurance zaroorat ke liye humse contact karein.</div>
+            <a href="https://wa.me/919588562553?text=Hi%2C%20mujhe%20insurance%20ke%20baare%20mein%20jaankari%20chahiye" target="_blank" style="display:inline-block;background:#25D366;color:#fff;padding:10px 20px;border-radius:10px;font-weight:700;text-decoration:none;font-size:13px;"><i class="fab fa-whatsapp"></i> WhatsApp par Contact Karein</a>
+        </div>
+    </div>
+</div>
+
+<!-- RECHARGE MODAL -->
+<div class="modal-overlay" id="rechargeModal">
+    <div class="modal-box" style="max-width:440px">
+        <div class="modal-header"><h3><i class="fas fa-bolt" style="color:#FFD93D"></i> Recharge & Bill Pay</h3><button class="close-btn" onclick="closeRechargeModal()">✕</button></div>
+        <div class="rc-tabs" style="display:flex;gap:8px;margin-bottom:16px;">
+            <button id="mobileRechargeBtn" class="rc-tab active" onclick="switchRechargeType('mobile')" style="flex:1;padding:12px;background:linear-gradient(135deg,#4ECDC4,#44B3A8);border:none;border-radius:12px;color:#fff;font-weight:700;font-size:14px;cursor:pointer;"><i class="fas fa-mobile-alt"></i> Mobile</button>
+            <button id="dthRechargeBtn" class="rc-tab" onclick="switchRechargeType('dth')" style="flex:1;padding:12px;background:rgba(255,255,255,.05);border:none;border-radius:12px;color:rgba(255,255,255,.5);font-weight:700;font-size:14px;cursor:pointer;"><i class="fas fa-tv"></i> DTH</button>
+        </div>
+        <div class="form-group">
+            <label id="rechargeLabel">Mobile Number</label>
+            <input type="tel" id="rechargeNumber" maxlength="10" placeholder="Enter 10-digit mobile number">
+        </div>
+        <div class="form-group">
+            <label>Select Operator</label>
+            <div id="operatorCards" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">
+                <div class="op-card mobile-op" onclick="selectOperator('Jio', this)" style="background:rgba(255,255,255,.03);border:2px solid rgba(255,255,255,.06);border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;transition:all .3s"><div style="font-size:16px;font-weight:900;color:#fff">Jio</div></div>
+                <div class="op-card mobile-op" onclick="selectOperator('Airtel', this)" style="background:rgba(255,255,255,.03);border:2px solid rgba(255,255,255,.06);border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;transition:all .3s"><div style="font-size:16px;font-weight:900;color:#fff">Airtel</div></div>
+                <div class="op-card mobile-op" onclick="selectOperator('Vi', this)" style="background:rgba(255,255,255,.03);border:2px solid rgba(255,255,255,.06);border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;transition:all .3s"><div style="font-size:16px;font-weight:900;color:#fff">Vi</div></div>
+                <div class="op-card mobile-op" onclick="selectOperator('BSNL', this)" style="background:rgba(255,255,255,.03);border:2px solid rgba(255,255,255,.06);border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;transition:all .3s"><div style="font-size:16px;font-weight:900;color:#fff">BSNL</div></div>
+                <div class="op-card dth-op" onclick="selectOperator('Tata Play', this)" style="display:none;background:rgba(255,255,255,.03);border:2px solid rgba(255,255,255,.06);border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;transition:all .3s"><div style="font-size:12px;font-weight:900;color:#fff">Tata Play</div></div>
+                <div class="op-card dth-op" onclick="selectOperator('Airtel DTH', this)" style="display:none;background:rgba(255,255,255,.03);border:2px solid rgba(255,255,255,.06);border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;transition:all .3s"><div style="font-size:12px;font-weight:900;color:#fff">Airtel DTH</div></div>
+                <div class="op-card dth-op" onclick="selectOperator('Dish TV', this)" style="display:none;background:rgba(255,255,255,.03);border:2px solid rgba(255,255,255,.06);border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;transition:all .3s"><div style="font-size:12px;font-weight:900;color:#fff">Dish TV</div></div>
+                <div class="op-card dth-op" onclick="selectOperator('Sun Direct', this)" style="display:none;background:rgba(255,255,255,.03);border:2px solid rgba(255,255,255,.06);border-radius:12px;padding:12px 6px;text-align:center;cursor:pointer;transition:all .3s"><div style="font-size:12px;font-weight:900;color:#fff">Sun Direct</div></div>
+            </div>
+        </div>
+        <div class="form-group">
+            <label>Enter Amount</label>
+            <input type="number" id="rechargeAmount" placeholder="Enter amount (min ₹10)" min="10">
+        </div>
+        <button id="rechargePayBtn" onclick="processRecharge()" style="width:100%;padding:16px;background:linear-gradient(135deg,#5F259F,#8B5CF6);border:none;border-radius:12px;color:#fff;font-weight:800;font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;margin-top:10px;"><i class="fas fa-lock"></i> Pay Securely with Razorpay</button>
+    </div>
+</div>
+
+<!-- INFO MODAL -->
+<div class="modal-overlay" id="infoModal">
+    <div class="modal-box">
+        <div class="modal-header"><h3 id="infoModalTitle"><i class="fas fa-info-circle"></i> About</h3><button class="close-btn" onclick="closeInfoModal()">✕</button></div>
+        <div id="infoModalContent" class="info-content"></div>
+    </div>
+</div>
+
+<!-- FIREBASE & SCRIPT -->
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+
+<script>
+// ════════════════════════════════════════════════════════════
+// CONFIG
+// ════════════════════════════════════════════════════════════
+const WORKER_URL = 'https://nnlgharpro-backend.YOUR-SUBDOMAIN.workers.dev';
+// ↑ deploy ke baad apna Worker URL yahan daalein
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCBa8UmWUB-djAksNNvp14qoCY2y0HISoE",
+    authDomain: "gharproindia.firebaseapp.com",
+    projectId: "gharproindia",
+    storageBucket: "gharproindia.firebasestorage.app",
+    messagingSenderId: "374168845849",
+    appId: "1:374168845849:web:36aeca99558917c34ff488"
+};
+try { firebase.initializeApp(firebaseConfig); } catch(e) {}
+const db = firebase.firestore();
+const auth = firebase.auth();
+
+let currentUser = null;
+let isLoginMode = true;
+
+function showToast(msg, err = false) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.className = 'toast ' + (err ? 'error' : 'success');
+    t.style.display = 'block';
+    setTimeout(() => t.style.display = 'none', 4000);
+}
+
+// AUTH
+window.toggleAuthMode = function() {
+    isLoginMode = !isLoginMode;
+    const btn = document.getElementById('loginBtn');
+    const toggle = document.getElementById('authToggle');
+    if (isLoginMode) {
+        btn.innerHTML = '<i class="fas fa-lock"></i> Login';
+        toggle.innerHTML = 'Don\'t have an account? <strong style="color:#FF6B35;">Create Account</strong>';
+    } else {
+        btn.innerHTML = '<i class="fas fa-user-plus"></i> Create Account';
+        toggle.innerHTML = 'Already have an account? <strong style="color:#FF6B35;">Login</strong>';
+    }
+    document.getElementById('loginError').style.display = 'none';
+};
+
+window.forgotPassword = function() {
+    const email = document.getElementById('loginEmail').value.trim();
+    if (!email) { showToast('⚠️ Enter email first!', true); return; }
+    auth.sendPasswordResetEmail(email).then(() => showToast('✅ Reset link sent')).catch(e => showToast('❌ ' + e.message, true));
+};
+
+window.loginUser = async function() {
+    const email = document.getElementById('loginEmail').value.trim();
+    const pass = document.getElementById('loginPassword').value.trim();
+    const errEl = document.getElementById('loginError');
+    errEl.style.display = 'none';
+    if (!email || !pass) { errEl.textContent = '❌ Enter email & password'; errEl.style.display = 'block'; return; }
+    if (pass.length < 6) { errEl.textContent = '❌ Password min 6 chars'; errEl.style.display = 'block'; return; }
+    document.getElementById('loginBtn').disabled = true;
+    try {
+        let userCred;
+        if (isLoginMode) userCred = await auth.signInWithEmailAndPassword(email, pass);
+        else userCred = await auth.createUserWithEmailAndPassword(email, pass);
+        currentUser = userCred.user;
+        showMainApp();
+    } catch (error) {
+        errEl.textContent = '❌ ' + error.message; errEl.style.display = 'block';
+    }
+    document.getElementById('loginBtn').disabled = false;
+};
+
+window.googleLogin = async function() {
+    try {
+        const provider = new firebase.auth.GoogleAuthProvider();
+        const result = await auth.signInWithPopup(provider);
+        currentUser = result.user;
+        showMainApp();
+    } catch (error) { showToast('❌ ' + error.message, true); }
+};
+
+function checkSession() {
+    auth.onAuthStateChanged(user => {
+        if (user) { currentUser = user; loadBroadcast(); showMainApp(); }
+    });
+}
+
+function showMainApp() {
+    document.getElementById('loginOverlay').classList.add('hidden');
+    document.getElementById('mainApp').style.display = 'block';
+    updateDateTime(); updateWeather();
+    setInterval(updateDateTime, 30000); setInterval(updateWeather, 300000);
+    showToast('✅ Welcome!');
+}
+
+window.logoutUser = function() {
+    auth.signOut();
+    currentUser = null;
+    document.getElementById('mainApp').style.display = 'none';
+    document.getElementById('loginOverlay').classList.remove('hidden');
+    showToast('Logged out');
+};
+
+document.getElementById('loginEmail').addEventListener('keyup', e => { if (e.key === 'Enter') document.getElementById('loginPassword').focus(); });
+document.getElementById('loginPassword').addEventListener('keyup', e => { if (e.key === 'Enter') loginUser(); });
+
+// DATE/TIME
+function updateDateTime() {
+    const now = new Date();
+    document.getElementById('currentDate').textContent = now.toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' });
+    let h = now.getHours();
+    const m = now.getMinutes().toString().padStart(2, '0');
+    const ap = h >= 12 ? 'PM' : 'AM';
+    h = h % 12 || 12;
+    document.getElementById('currentTime').textContent = h + ':' + m + ' ' + ap;
+}
+function updateWeather() {
+    const data = [{ icon: '☀️', temp: 32 }, { icon: '⛅', temp: 28 }, { icon: '🌤️', temp: 30 }];
+    const w = data[Math.floor(Math.random() * data.length)];
+    document.getElementById('weatherIcon').textContent = w.icon;
+    document.getElementById('weatherTemp').textContent = w.temp + '°C';
+}
+
+async function loadBroadcast() {
+    try {
+        const doc = await db.collection('broadcast').doc('current').get();
+        if (doc.exists && doc.data().message) {
+            let message = doc.data().message.replace(/(https?:\/\/[^\s]+)/g, url => `<a href="${url}" target="_blank">${url}</a>`);
+            document.getElementById('broadcastMessage').innerHTML = message;
+            document.getElementById('broadcastBanner').classList.add('show');
+        }
+    } catch (e) {}
+}
+window.closeBroadcast = function() { document.getElementById('broadcastBanner').classList.remove('show'); };
+
+// ═══════════════════════════════════════════════════════════
+// PAYWALL (₹10) + WORKER SE SEARCH
+// ═══════════════════════════════════════════════════════════
+window.promptPaymentAndSearch = async function(serviceName) {
+    if (!currentUser) { showToast('Please login first!', true); return; }
+
+    const pincode = document.getElementById('pincode').value.trim();
+    if (!/^\d{6}$/.test(pincode)) { showToast('⚠️ Enter valid 6-digit pincode', true); return; }
+    if (!serviceName) serviceName = 'Food & Restaurant';
+
+    try {
+        // Step 1: Worker se Razorpay order create
+        const orderRes = await fetch(`${WORKER_URL}/create-order`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ amount: 10, receipt: 'search_' + Date.now() })
+        });
+        const orderData = await orderRes.json();
+        if (!orderData.success) { showToast('❌ ' + orderData.error, true); return; }
+
+        // Step 2: Razorpay checkout
+        const options = {
+            key: orderData.key_id,
+            amount: orderData.amount,
+            currency: orderData.currency,
+            order_id: orderData.order_id,
+            name: "NnlGharPro",
+            description: `₹10 Platform Fee for ${serviceName}`,
+            handler: async function () {
+                showToast('✅ Payment Successful! Searching...');
+                try {
+                    const res = await fetch(`${WORKER_URL}/nearby-places`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ category: serviceName, pincode })
+                    });
+                    const data = await res.json();
+                    if (data.success) displayPlaces(data.places);
+                    else showToast('❌ ' + (data.error || 'No places found'), true);
+                } catch (e) {
+                    showToast('❌ Error fetching places', true);
+                }
+            },
+            prefill: {
+                name: currentUser.displayName || "Customer",
+                email: currentUser.email
+            },
+            theme: { color: "#FF6B35" }
+        };
+        const rzp = new Razorpay(options);
+        rzp.open();
+    } catch (e) {
+        showToast('❌ ' + e.message, true);
+    }
+};
+
+function displayPlaces(places) {
+    if (!places || !places.length) { showToast('❌ No places found', true); return; }
+
+    const html = `
+        <div class="modal-overlay show" id="placesModal">
+            <div class="modal-box">
+                <div class="modal-header">
+                    <h3><i class="fas fa-store"></i> Nearby Businesses</h3>
+                    <button class="close-btn" onclick="document.getElementById('placesModal').remove()">✕</button>
+                </div>
+                <div style="max-height:400px; overflow-y:auto;">
+                    ${places.map(p => `
+                        <div style="background:rgba(255,255,255,.03); padding:12px; border-radius:12px; margin-bottom:8px; border-left:3px solid #4ECDC4;">
+                            <div style="font-weight:700; color:#fff;">${p.name}</div>
+                            <div style="font-size:12px; color:rgba(255,255,255,.5); margin-top:4px;">📍 ${p.address}</div>
+                            ${p.phone ? `<div style="font-size:12px; margin-top:4px;">📞 <a href="tel:${p.phone}" style="color:#4ECDC4;">${p.phone}</a></div>` : ''}
+                            ${p.rating ? `<div style="font-size:12px; color:#FFD93D; margin-top:4px;">⭐ ${p.rating} (${p.reviews})</div>` : ''}
+                            <button onclick="selectBusiness('${p.placeId}', '${p.name.replace(/'/g, "\\'")}')"
+                                style="margin-top:8px; background:#25D366; border:none; padding:6px 12px; border-radius:8px; color:#fff; font-weight:600; cursor:pointer;">
+                                Select & Book
+                            </button>
+                        </div>
+                    `).join('')}
+                </div>
+            </div>
+        </div>`;
+    document.body.insertAdjacentHTML('beforeend', html);
+}
+
+window.selectBusiness = function(placeId, name) {
+    document.getElementById('placesModal').remove();
+    showToast('✅ Business selected: ' + name);
+    db.collection('business_providers').doc(placeId).get().then(doc => {
+        if (doc.exists) {
+            const data = doc.data();
+            showToast('✅ Provider found: ' + data.name);
+        } else {
+            showToast('⚠️ Provider not registered. Contact admin.', true);
+        }
+    });
+};
+
+// ═══════════════════════════════════════════════════════════
+// RECHARGE
+// ═══════════════════════════════════════════════════════════
+let rcType = 'mobile';
+let rcOperator = '';
+
+window.openRechargeModal = function() {
+    if (!currentUser) { showToast('Please login first!', true); return; }
+    document.getElementById('rechargeModal').classList.add('show');
+    document.getElementById('rechargeNumber').value = '';
+    document.getElementById('rechargeAmount').value = '';
+    rcOperator = '';
+    document.querySelectorAll('.op-card').forEach(c => { c.style.borderColor = 'rgba(255,255,255,.06)'; c.style.background = 'rgba(255,255,255,.03)'; });
+};
+window.closeRechargeModal = function() { document.getElementById('rechargeModal').classList.remove('show'); };
+
+window.switchRechargeType = function(type) {
+    rcType = type;
+    document.getElementById('mobileRechargeBtn').classList.toggle('active', type === 'mobile');
+    document.getElementById('dthRechargeBtn').classList.toggle('active', type === 'dth');
+    document.getElementById('mobileRechargeBtn').style.background = type === 'mobile' ? 'linear-gradient(135deg,#4ECDC4,#44B3A8)' : 'rgba(255,255,255,.05)';
+    document.getElementById('dthRechargeBtn').style.background = type === 'dth' ? 'linear-gradient(135deg,#4ECDC4,#44B3A8)' : 'rgba(255,255,255,.05)';
+    document.querySelectorAll('.mobile-op').forEach(el => el.style.display = type === 'mobile' ? 'block' : 'none');
+    document.querySelectorAll('.dth-op').forEach(el => el.style.display = type === 'dth' ? 'block' : 'none');
+    document.getElementById('rechargeLabel').textContent = type === 'mobile' ? 'Mobile Number' : 'DTH Customer ID';
+    document.getElementById('rechargeNumber').maxLength = type === 'mobile' ? 10 : 15;
+    document.getElementById('rechargeNumber').placeholder = type === 'mobile' ? 'Enter 10-digit mobile number' : 'Enter DTH Customer ID';
+    document.querySelectorAll('.op-card').forEach(c => { c.style.borderColor = 'rgba(255,255,255,.06)'; c.style.background = 'rgba(255,255,255,.03)'; });
+    rcOperator = '';
+};
+
+window.selectOperator = function(op, el) {
+    rcOperator = op;
+    document.querySelectorAll('.op-card').forEach(c => { c.style.borderColor = 'rgba(255,255,255,.06)'; c.style.background = 'rgba(255,255,255,.03)'; });
+    el.style.borderColor = '#4ECDC4'; el.style.background = 'rgba(78,205,196,.1)';
+};
+
+window.processRecharge = async function() {
+    const number = document.getElementById('rechargeNumber').value.trim();
+    const amount = parseFloat(document.getElementById('rechargeAmount').value);
+
+    if (!number) { showToast('⚠️ Enter number/ID', true); return; }
+    if (rcType === 'mobile' && number.length !== 10) { showToast('⚠️ Enter 10-digit number', true); return; }
+    if (!rcOperator) { showToast('⚠️ Select operator', true); return; }
+    if (!amount || amount < 10) { showToast('⚠️ Enter amount (min ₹10)', true); return; }
+
+    try {
+        const orderRes = await fetch(`${WORKER_URL}/create-order`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ amount, receipt: 'recharge_' + Date.now() })
+        });
+        const orderData = await orderRes.json();
+        if (!orderData.success) { showToast('❌ ' + orderData.error, true); return; }
+
+        const options = {
+            key: orderData.key_id,
+            amount: orderData.amount,
+            currency: orderData.currency,
+            order_id: orderData.order_id,
+            name: "NnlGharPro Recharge",
+            description: `${rcOperator} Recharge for ${number}`,
+            handler: function (response) {
+                showToast('✅ Recharge Successful! WhatsApp par details bhejein.');
+                window.open(`https://wa.me/919588562553?text=Hi, Recharge successful for ${number} (${rcOperator}) of ₹${amount}. Payment ID: ${response.razorpay_payment_id}`, '_blank');
+                closeRechargeModal();
+            },
+            prefill: {
+                name: currentUser.displayName || "Customer",
+                email: currentUser.email,
+                contact: number
+            },
+            theme: { color: "#FF6B35" }
+        };
+        const rzp = new Razorpay(options);
+        rzp.open();
+    } catch (e) {
+        showToast('❌ ' + e.message, true);
+    }
+};
+
+// ═══════════════════════════════════════════════════════════
+// INSURANCE (Turtlemint hata diya)
+// ═══════════════════════════════════════════════════════════
+window.openInsuranceSection = function() {
+    if (!currentUser) { showToast('Please login first!', true); return; }
+    document.getElementById('insuranceSectionModal').classList.add('show');
+};
+window.closeInsuranceSection = function() { document.getElementById('insuranceSectionModal').classList.remove('show'); };
+
+// ═══════════════════════════════════════════════════════════
+// INFO MODALS
+// ═══════════════════════════════════════════════════════════
+const INFO_CONTENT = {
+    about: { title: 'About NnlGharPro', icon: 'info-circle', html: `<h4>Who We Are</h4><p>NnlGharPro ek online service booking platform hai.</p><h4>Managed By</h4><p>Randhawa Enterprises<br>Narnaul, Haryana - 123001</p>`},
+    contact: { title: 'Contact Us', icon: 'phone', html: `<p>📱 <a href="tel:+919588562553">+91 95885 62553</a></p><p>📧 nnlgharpro@gmail.com</p>`},
+    privacy: { title: 'Privacy Policy', icon: 'lock', html: `<p>Hum aapka data securely store karte hain.</p>`},
+    terms: { title: 'Terms & Conditions', icon: 'file-contract', html: `<h4>Order Types</h4><ul><li><strong>Takeaway/Collect:</strong> Customer khud jaakar lega. ₹0 delivery charge.</li><li><strong>Delivery:</strong> ₹50 base + ₹15/km after 4 km.</li></ul>`},
+    support: { title: 'Support', icon: 'headset', html: `<p>📱 WhatsApp: <a href="https://wa.me/919588562553">+91 95885 62553</a></p>`}
+};
+
+window.openInfoModal = function(type) {
+    const c = INFO_CONTENT[type]; if (!c) return;
+    document.getElementById('infoModalTitle').innerHTML = `<i class="fas fa-${c.icon}"></i> ${c.title}`;
+    document.getElementById('infoModalContent').innerHTML = c.html;
+    document.getElementById('infoModal').classList.add('show');
+};
+window.closeInfoModal = function() { document.getElementById('infoModal').classList.remove('show'); };
+
+// DYNAMIC STATS
+function initDynamicStats() {
+    const baseC = 10254, baseP = 512, baseB = 50891;
+    const day = new Date().getDate(), hour = new Date().getHours();
+    document.getElementById('statCustomers').textContent = (baseC + (day * 37) + (hour * 3)).toLocaleString('en-IN') + '+';
+    document.getElementById('statProviders').textContent = (baseP + (day * 2)).toLocaleString('en-IN') + '+';
+    document.getElementById('statBookings').textContent = (baseB + (day * 121) + (hour * 15)).toLocaleString('en-IN') + '+';
+}
+
+// INIT
+checkSession();
+updateDateTime();
+updateWeather();
+initDynamicStats();
+</script>
+</body>
+</html>
