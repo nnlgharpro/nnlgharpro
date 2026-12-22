@@ -1,7 +1,7 @@
 name = "nnlgharpro-backend"
-main = "src/index.js"
-compatibility_date = "2024-01-01"
+main = "worker.js"
+compatibility_date = "2025-01-01"
 
-[vars]
-# Yahan aap apni Google Places API Key daal sakte hain (lekin secret mein daalna zyada safe hai)
-# GOOGLE_PLACES_API_KEY = "your_api_key_here"
+kv_namespaces = [
+  { binding = "MAPS_CACHE", id = "YAHAN_KV_ID_DALO" }
+]
