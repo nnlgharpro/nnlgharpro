@@ -99,6 +99,16 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
 .footer-links a:hover { color: #4ECDC4; }
 .footer .contact-info { margin-top: 12px; font-size: 11px; color: rgba(255,255,255,0.4); }
 .footer .contact-info a { color: #4ECDC4; text-decoration: none; }
+
+/* INSURANCE GRID STYLING */
+.ins-category { margin-bottom: 14px; }
+.ins-cat-title { font-size: 12px; font-weight: 800; color: #4ECDC4; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 4px; }
+.ins-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.ins-card { background: linear-gradient(135deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.08); border-radius: 10px; padding: 10px 4px; text-align: center; cursor: pointer; transition: all 0.2s; }
+.ins-card:hover { border-color: #4ECDC4; background: rgba(78,205,196,.1); transform: translateY(-2px); }
+.ins-icon { font-size: 22px; margin-bottom: 4px; display: block; }
+.ins-name { font-size: 10px; font-weight: 700; color: #fff; line-height: 1.2; }
+
 @media (max-width:600px) {
     .service-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .service-btn { min-height: 70px; padding: 12px 2px; font-size: 9px; }
@@ -195,34 +205,73 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
     </div>
 </div>
 
-<!-- INSURANCE MODAL (Updated: No iframe error, WhatsApp Quote Flow) -->
+<!-- INSURANCE MODAL (Updated: Full Categories like Turtlemint Dashboard + Quote to WhatsApp) -->
 <div class="modal-overlay" id="insuranceSectionModal">
     <div class="modal-box" style="max-width:480px;">
         <div class="modal-header">
-            <h3><i class="fas fa-shield-alt"></i> Insurance Services</h3>
+            <h3><i class="fas fa-shield-alt"></i> Insurance & Financial Services</h3>
             <button class="close-btn" onclick="closeInsuranceSection()">✕</button>
         </div>
-        <div style="text-align:center;padding:10px 0;">
-            <i class="fas fa-file-invoice-dollar" style="font-size:40px;color:#4ECDC4;margin-bottom:12px;"></i>
-            <div style="font-size:15px;font-weight:700;color:#fff;margin-bottom:8px;">Get Insurance Quote</div>
-            <div style="font-size:12px;color:rgba(255,255,255,.6);line-height:1.6;margin-bottom:18px;">
-                Insurance quote lene ke liye neeche button par click karein.<br>
-                Quote link aapke WhatsApp par bhi share ho jayega.
+        
+        <!-- CATEGORY GRID -->
+        <div id="insuranceCategories">
+            <div class="ins-category">
+                <div class="ins-cat-title"><i class="fas fa-motorcycle"></i> Motor Insurance</div>
+                <div class="ins-grid">
+                    <div class="ins-card" onclick="openTurtlemintCategory('bike')"><span class="ins-icon">🏍️</span><span class="ins-name">Bike Insurance</span></div>
+                    <div class="ins-card" onclick="openTurtlemintCategory('car')"><span class="ins-icon">🚗</span><span class="ins-name">Car Insurance</span></div>
+                    <div class="ins-card" onclick="openTurtlemintCategory('commercial')"><span class="ins-icon">🚚</span><span class="ins-name">Comm. Vehicle</span></div>
+                </div>
             </div>
-            
-            <!-- Step 1: Open Turtlemint Sell Form -->
-            <button onclick="openTurtlemintSell()" style="width:100%;padding:14px;background:linear-gradient(135deg,#25D366,#128C7E);border:none;border-radius:12px;color:#fff;font-weight:800;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:12px;">
-                <i class="fas fa-external-link-alt"></i> Open Insurance Form
-            </button>
+            <div class="ins-category">
+                <div class="ins-cat-title"><i class="fas fa-heartbeat"></i> Health & Life</div>
+                <div class="ins-grid">
+                    <div class="ins-card" onclick="openTurtlemintCategory('health')"><span class="ins-icon">❤️</span><span class="ins-name">Health Insurance</span></div>
+                    <div class="ins-card" onclick="openTurtlemintCategory('life')"><span class="ins-icon">☂️</span><span class="ins-name">Life Insurance</span></div>
+                    <div class="ins-card" onclick="openTurtlemintCategory('personal-accident')"><span class="ins-icon">🤕</span><span class="ins-name">Personal Accident</span></div>
+                    <div class="ins-card" onclick="openTurtlemintCategory('payment-fraud')"><span class="ins-icon">📱</span><span class="ins-name">Payment Fraud</span></div>
+                </div>
+            </div>
+            <div class="ins-category">
+                <div class="ins-cat-title"><i class="fas fa-hand-holding-usd"></i> Loans & Credit</div>
+                <div class="ins-grid">
+                    <div class="ins-card" onclick="openTurtlemintCategory('personal-loan')"><span class="ins-icon">💵</span><span class="ins-name">Personal Loans</span></div>
+                    <div class="ins-card" onclick="openTurtlemintCategory('business-loan')"><span class="ins-icon">🏢</span><span class="ins-name">Business Loans</span></div>
+                    <div class="ins-card" onclick="openTurtlemintCategory('credit-card')"><span class="ins-icon">💳</span><span class="ins-name">Credit Cards</span></div>
+                    <div class="ins-card" onclick="openTurtlemintCategory('home-loan')"><span class="ins-icon">🏠</span><span class="ins-name">Home Loans</span></div>
+                    <div class="ins-card" onclick="openTurtlemintCategory('credit-score')"><span class="ins-icon">📊</span><span class="ins-name">Credit Score</span></div>
+                    <div class="ins-card" onclick="openTurtlemintCategory('loan-mf')"><span class="ins-icon">💰</span><span class="ins-name">Loans Against MF</span></div>
+                </div>
+            </div>
+            <div class="ins-category">
+                <div class="ins-cat-title"><i class="fas fa-chart-line"></i> Investment</div>
+                <div class="ins-grid">
+                    <div class="ins-card" onclick="openTurtlemintCategory('mutual-funds')"><span class="ins-icon">📈</span><span class="ins-name">Mutual Funds</span></div>
+                    <div class="ins-card" onclick="openTurtlemintCategory('fixed-deposit')"><span class="ins-icon">🏦</span><span class="ins-name">Fixed Deposit</span></div>
+                </div>
+            </div>
+            <div class="ins-category">
+                <div class="ins-cat-title"><i class="fas fa-building"></i> SME & Commercial</div>
+                <div class="ins-grid">
+                    <div class="ins-card" onclick="openTurtlemintCategory('fire')"><span class="ins-icon">🔥</span><span class="ins-name">Fire Insurance</span></div>
+                    <div class="ins-card" onclick="openTurtlemintCategory('marine')"><span class="ins-icon">🛡️</span><span class="ins-name">Marine Insurance</span></div>
+                    <div class="ins-card" onclick="openTurtlemintCategory('workmen')"><span class="ins-icon">👷</span><span class="ins-name">Workmen Comp.</span></div>
+                </div>
+            </div>
+        </div>
 
-            <!-- Step 2: Share Quote Link to WhatsApp -->
-            <div style="background:rgba(255,255,255,.04);border-radius:12px;padding:14px;text-align:left;margin-top:14px;">
-                <div style="font-size:12px;font-weight:700;color:#FFD93D;margin-bottom:8px;">📋 Quote ban gaya? Link share karein:</div>
-                <input type="text" id="quoteLinkInput" placeholder="Yahan quote link paste karein (https://...)" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:#fff;font-size:12px;margin-bottom:10px;outline:none;">
-                <button onclick="shareQuoteToWhatsApp()" style="width:100%;padding:12px;background:linear-gradient(135deg,#FF6B35,#FF8C42);border:none;border-radius:10px;color:#fff;font-weight:700;font-size:14px;cursor:pointer;">
-                    <i class="fab fa-whatsapp"></i> Share Quote to WhatsApp (9588562553)
-                </button>
+        <!-- QUOTE SHARE SECTION -->
+        <div style="background:rgba(255,255,255,.04);border-radius:12px;padding:14px;text-align:left;margin-top:16px;border:1px solid rgba(78,205,196,.2);">
+            <div style="font-size:12px;font-weight:800;color:#4ECDC4;margin-bottom:8px;display:flex;align-items:center;gap:6px;">
+                <i class="fab fa-whatsapp"></i> Quote Link Share karein
             </div>
+            <div style="font-size:11px;color:rgba(255,255,255,.6);margin-bottom:10px;line-height:1.5;">
+                Quote ban gaya? Upar se link copy karke yahan paste karein aur send karein. Hum aapse contact karenge.
+            </div>
+            <input type="text" id="quoteLinkInput" placeholder="Yahan quote link paste karein (https://...)" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:#fff;font-size:12px;margin-bottom:10px;outline:none;">
+            <button onclick="shareQuoteToWhatsApp()" style="width:100%;padding:12px;background:linear-gradient(135deg,#25D366,#128C7E);border:none;border-radius:10px;color:#fff;font-weight:700;font-size:14px;cursor:pointer;">
+                <i class="fab fa-whatsapp"></i> Send Quote on WhatsApp
+            </button>
         </div>
     </div>
 </div>
@@ -357,13 +406,11 @@ window.handleCategoryClick = async function(serviceName) {
     const pincode = document.getElementById('pincode').value.trim();
     if (!/^\d{6}$/.test(pincode)) { showToast('⚠️ Pehle valid 6-digit pincode daalein', true); return; }
 
-    // Check if area message shown
     const areaDiv = document.getElementById('areaMessage');
     if (areaDiv.style.display === 'none') {
         checkPincodeArea();
     }
 
-    // ₹10 Platform fee for search
     try {
         const orderRes = await fetch(`${WORKER_URL}/create-order`, {
             method: 'POST',
@@ -546,7 +593,7 @@ window.processRecharge = async function() {
 };
 
 // ═══════════════════════════════════════════════════════════
-// INSURANCE (Updated: No iframe error, WhatsApp Quote Flow)
+// INSURANCE (Updated: Full Categories + Direct Open + WhatsApp Quote)
 // ═══════════════════════════════════════════════════════════
 window.openInsuranceSection = function() {
     if (!currentUser) { showToast('Login first', true); return; }
@@ -556,9 +603,10 @@ window.closeInsuranceSection = function() {
     document.getElementById('insuranceSectionModal').classList.remove('show');
 };
 
-window.openTurtlemintSell = function() {
+// Open Turtlemint category in new tab (Brand hidden in UI)
+window.openTurtlemintCategory = function(category) {
     window.open('https://app.turtlemintpro.com/sell', '_blank');
-    showToast('ℹ️ Insurance form naye tab mein khul gaya');
+    showToast('ℹ️ Form naye tab mein khul gaya. Quote banakar link copy karein.');
 };
 
 window.shareQuoteToWhatsApp = function() {
