@@ -1,5 +1,5 @@
 // ============================================================
-// NnlGharPro Backend — Cloudflare Worker (Final)
+// NnlGharPro Backend — Cloudflare Worker (Final Updated)
 // Secrets required:
 //   GOOGLE_MAPS_API_KEY
 //   RAZORPAY_KEY_ID
@@ -7,8 +7,20 @@
 // KV binding: MAPS_CACHE
 // ============================================================
 
-const ALLOWED_ORIGIN = 'https://www.nnlgharpro.in';
-// Local testing ke liye: ALLOWED_ORIGIN = '*'
+const ALLOWED_ORIGINS = [
+  'https://www.nnlgharpro.in',
+  'https://nnlgharpro.in',
+  'http://localhost:5500',
+  'http://127.0.0.1:5500',
+  'http://localhost:3000'
+];
+
+function getCorsOrigin(request) {
+  const origin = request.headers.get('Origin') || '';
+  if (ALLOWED_ORIGINS.includes(origin)) return origin;
+  // Agar kisi aur domain se test kar rahe hain to fallback (testing ke liye)
+  return ALLOWED_ORIGINS[0];
+}
 
 const CATEGORY_MAP = {
   'Grocery': 'grocery store',
@@ -33,17 +45,17 @@ const CATEGORY_MAP = {
   'Pharma': 'pharmacy'
 };
 
-function corsHeaders() {
+function corsHeaders(request) {
   return {
-    'Access-Control-Allow-Origin': ALLOWED_ORIGIN,
+    'Access-Control-Allow-Origin': getCorsOrigin(request),
     'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     'Access-Control-Allow-Headers': 'Content-Type, Authorization',
     'Content-Type': 'application/json'
   };
 }
 
-function json(data, status = 200) {
-  return new Response(JSON.stringify(data), { status, headers: corsHeaders() });
+function json(data, status = 200, request = null) {
+  return new Response(JSON.stringify(data), { status, headers: corsHeaders(request) });
 }
 
 async function rateLimit(env, ip, limit = 30, windowSec = 60) {
@@ -128,7 +140,7 @@ async function createOrder(env, amountInRupees, receipt) {
 export default {
   async fetch(request, env) {
     if (request.method === 'OPTIONS') {
-      return new Response(null, { headers: corsHeaders() });
+      return new Response(null, { headers: corsHeaders(request) });
     }
 
     const url = new URL(request.url);
@@ -136,11 +148,11 @@ export default {
 
     try {
       if (!(await rateLimit(env, ip, 30, 60))) {
-        return json({ success: false, error: 'Too many requests. Thodi der baad try karein.' }, 429);
+        return json({ success: false, error: 'Too many requests. Thodi der baad try karein.' }, 429, request);
       }
 
       if (url.pathname === '/health') {
-        return json({ success: true, service: 'NnlGharPro backend', time: Date.now() });
+        return json({ success: true, service: 'NnlGharPro backend', time: Date.now() }, 200, request);
       }
 
       if (url.pathname === '/nearby-places' && request.method === 'POST') {
@@ -148,14 +160,14 @@ export default {
         const { category, pincode } = body;
 
         if (!/^\d{6}$/.test(String(pincode || ''))) {
-          return json({ success: false, error: 'Valid 6-digit pincode daalein' }, 400);
+          return json({ success: false, error: 'Valid 6-digit pincode daalein' }, 400, request);
         }
         if (!category) {
-          return json({ success: false, error: 'Category zaroori hai' }, 400);
+          return json({ success: false, error: 'Category zaroori hai' }, 400, request);
         }
 
         const { data, cache } = await searchPlaces(env, category, pincode);
-        return json({ success: true, cache, places: data.places });
+        return json({ success: true, cache, places: data.places }, 200, request);
       }
 
       if (url.pathname === '/create-order' && request.method === 'POST') {
@@ -168,12 +180,12 @@ export default {
           amount: order.amount,
           currency: order.currency,
           key_id: env.RAZORPAY_KEY_ID
-        });
+        }, 200, request);
       }
 
-      return json({ success: false, error: 'Route not found' }, 404);
+      return json({ success: false, error: 'Route not found' }, 404, request);
     } catch (e) {
-      return json({ success: false, error: e.message || 'Server error' }, 500);
+      return json({ success: false, error: e.message || 'Server error' }, 500, request);
     }
   }
 };
