@@ -100,7 +100,7 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
 .footer .contact-info { margin-top: 12px; font-size: 11px; color: rgba(255,255,255,0.4); }
 .footer .contact-info a { color: #4ECDC4; text-decoration: none; }
 
-/* INSURANCE GRID STYLING */
+/* INSURANCE GRID */
 .ins-category { margin-bottom: 14px; }
 .ins-cat-title { font-size: 12px; font-weight: 800; color: #4ECDC4; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 4px; }
 .ins-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -108,6 +108,44 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
 .ins-card:hover { border-color: #4ECDC4; background: rgba(78,205,196,.1); transform: translateY(-2px); }
 .ins-icon { font-size: 22px; margin-bottom: 4px; display: block; }
 .ins-name { font-size: 10px; font-weight: 700; color: #fff; line-height: 1.2; }
+
+/* iOS DOWNLOAD GATE */
+#iosGate {
+    position: fixed; inset: 0; z-index: 99999; background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    display: none; flex-direction: column; justify-content: center; align-items: center; padding: 24px; text-align: center;
+}
+#iosGate .gate-logo { font-size: 28px; font-weight: 900; background: linear-gradient(135deg,#FF6B35,#FFD93D); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 14px; }
+#iosGate .gate-title { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+#iosGate .gate-sub { font-size: 13px; color: rgba(255,255,255,.65); line-height: 1.6; margin-bottom: 22px; max-width: 340px; }
+#iosGate .gate-btn { width: 100%; max-width: 320px; padding: 15px; border-radius: 14px; border: none; font-weight: 800; font-size: 15px; cursor: pointer; margin-bottom: 12px; }
+#iosGate .dl-btn { background: linear-gradient(135deg,#FF6B35,#FF8C42); color: #fff; }
+#iosGate .web-btn { background: rgba(255,255,255,.06); color: #4ECDC4; border: 1px solid rgba(78,205,196,.3); font-size: 13px; padding: 12px; }
+#iosGate .gate-note { font-size: 11px; color: rgba(255,255,255,.4); margin-top: 10px; }
+
+/* FULLSCREEN IN-APP INSURANCE SHEET */
+#insAppModal {
+    position: fixed; inset: 0; z-index: 10001; background: #0f0c29; display: none; flex-direction: column;
+}
+#insAppModal.show { display: flex; }
+#insAppModal .ins-app-header {
+    display: flex; align-items: center; justify-content: space-between; padding: 12px 16px;
+    background: #1a1a2e; border-bottom: 1px solid rgba(255,255,255,.08);
+}
+#insAppModal .ins-app-header .title { font-size: 15px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 8px; }
+#insAppModal .ins-app-header .close-btn {
+    background: rgba(255,255,255,.08); border: none; color: #fff; width: 34px; height: 34px; border-radius: 10px; font-size: 18px; cursor: pointer;
+}
+#insAppModal .ins-app-body { flex: 1; position: relative; background: #fff; overflow: hidden; }
+#insAppModal iframe { width: 100%; height: 100%; border: none; }
+#insAppModal .fallback-box {
+    position: absolute; inset: 0; background: #1a1a2e; color: #fff; display: none;
+    flex-direction: column; justify-content: center; align-items: center; padding: 24px; text-align: center;
+}
+#insAppModal .fallback-box.show { display: flex; }
+#insAppModal .fallback-box .fb-btn {
+    margin-top: 14px; padding: 13px 24px; background: linear-gradient(135deg,#25D366,#128C7E);
+    border: none; border-radius: 12px; color: #fff; font-weight: 800; cursor: pointer; font-size: 14px;
+}
 
 @media (max-width:600px) {
     .service-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -117,6 +155,17 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
 </style>
 </head>
 <body>
+
+<!-- iOS DOWNLOAD GATE -->
+<div id="iosGate">
+    <div class="gate-logo">🏠 NnlGharPro</div>
+    <div class="gate-title">Download NnlGharPro App</div>
+    <div class="gate-sub">Best experience ke liye NnlGharPro app download karein. Order, Recharge aur Insurance sab kuch ek app mein!</div>
+    <button class="gate-btn dl-btn" onclick="goToAppDownload()"><i class="fab fa-apple"></i> Download App for iOS</button>
+    <button class="gate-btn web-btn" onclick="continueInBrowser()">Continue in Browser</button>
+    <div class="gate-note">iOS 15+ supported • Free Download</div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <!-- LOGIN -->
@@ -159,7 +208,6 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
         </div>
     </div>
 
-    <!-- PINCODE AREA SECTION -->
     <div class="section-title"><i class="fas fa-map-pin" style="color:#FF6B35;"></i> Enter your area pincode</div>
     <div class="pincode-wrap">
         <input type="text" id="pincode" placeholder="6-digit pincode" maxlength="6" inputmode="numeric" value="123001">
@@ -205,7 +253,7 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
     </div>
 </div>
 
-<!-- INSURANCE MODAL (Updated: Full Categories like Turtlemint Dashboard + Quote to WhatsApp) -->
+<!-- INSURANCE CATEGORY MODAL -->
 <div class="modal-overlay" id="insuranceSectionModal">
     <div class="modal-box" style="max-width:480px;">
         <div class="modal-header">
@@ -213,60 +261,58 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
             <button class="close-btn" onclick="closeInsuranceSection()">✕</button>
         </div>
         
-        <!-- CATEGORY GRID -->
         <div id="insuranceCategories">
             <div class="ins-category">
                 <div class="ins-cat-title"><i class="fas fa-motorcycle"></i> Motor Insurance</div>
                 <div class="ins-grid">
-                    <div class="ins-card" onclick="openTurtlemintCategory('bike')"><span class="ins-icon">🏍️</span><span class="ins-name">Bike Insurance</span></div>
-                    <div class="ins-card" onclick="openTurtlemintCategory('car')"><span class="ins-icon">🚗</span><span class="ins-name">Car Insurance</span></div>
-                    <div class="ins-card" onclick="openTurtlemintCategory('commercial')"><span class="ins-icon">🚚</span><span class="ins-name">Comm. Vehicle</span></div>
+                    <div class="ins-card" onclick="openInAppInsurance('https://pro.turtlemintinsurance.com/v2/two-wheeler-insurance/create', 'Bike Insurance')"><span class="ins-icon">🏍️</span><span class="ins-name">Bike Insurance</span></div>
+                    <div class="ins-card" onclick="openInAppInsurance('https://pro.turtlemintinsurance.com/v2/car-insurance/create', 'Car Insurance')"><span class="ins-icon">🚗</span><span class="ins-name">Car Insurance</span></div>
+                    <div class="ins-card" onclick="openInAppInsurance('https://pro.turtlemintinsurance.com/v2/commercial-vehicle-insurance/create', 'Commercial Vehicle')"><span class="ins-icon">🚚</span><span class="ins-name">Comm. Vehicle</span></div>
                 </div>
             </div>
             <div class="ins-category">
                 <div class="ins-cat-title"><i class="fas fa-heartbeat"></i> Health & Life</div>
                 <div class="ins-grid">
-                    <div class="ins-card" onclick="openTurtlemintCategory('health')"><span class="ins-icon">❤️</span><span class="ins-name">Health Insurance</span></div>
-                    <div class="ins-card" onclick="openTurtlemintCategory('life')"><span class="ins-icon">☂️</span><span class="ins-name">Life Insurance</span></div>
-                    <div class="ins-card" onclick="openTurtlemintCategory('personal-accident')"><span class="ins-icon">🤕</span><span class="ins-name">Personal Accident</span></div>
-                    <div class="ins-card" onclick="openTurtlemintCategory('payment-fraud')"><span class="ins-icon">📱</span><span class="ins-name">Payment Fraud</span></div>
+                    <div class="ins-card" onclick="openInAppInsurance('https://pro.turtlemintinsurance.com/health-insurance/health', 'Health Insurance')"><span class="ins-icon">❤️</span><span class="ins-name">Health Insurance</span></div>
+                    <div class="ins-card" onclick="openInAppInsurance('https://pro.turtlemintinsurance.com/life-insurance/life', 'Life Insurance')"><span class="ins-icon">☂️</span><span class="ins-name">Life Insurance</span></div>
+                    <div class="ins-card" onclick="openInAppInsurance('https://pro.turtlemintinsurance.com/insurance/personal-accident/v1/basic-pa', 'Personal Accident')"><span class="ins-icon">🤕</span><span class="ins-name">Personal Accident</span></div>
+                    <div class="ins-card" onclick="openInAppInsurance('https://app.turtlefin.com/products/cyber-insurance', 'Payment Fraud Protection')"><span class="ins-icon">📱</span><span class="ins-name">Payment Fraud</span></div>
                 </div>
             </div>
             <div class="ins-category">
                 <div class="ins-cat-title"><i class="fas fa-hand-holding-usd"></i> Loans & Credit</div>
                 <div class="ins-grid">
-                    <div class="ins-card" onclick="openTurtlemintCategory('personal-loan')"><span class="ins-icon">💵</span><span class="ins-name">Personal Loans</span></div>
-                    <div class="ins-card" onclick="openTurtlemintCategory('business-loan')"><span class="ins-icon">🏢</span><span class="ins-name">Business Loans</span></div>
-                    <div class="ins-card" onclick="openTurtlemintCategory('credit-card')"><span class="ins-icon">💳</span><span class="ins-name">Credit Cards</span></div>
-                    <div class="ins-card" onclick="openTurtlemintCategory('home-loan')"><span class="ins-icon">🏠</span><span class="ins-name">Home Loans</span></div>
-                    <div class="ins-card" onclick="openTurtlemintCategory('credit-score')"><span class="ins-icon">📊</span><span class="ins-name">Credit Score</span></div>
-                    <div class="ins-card" onclick="openTurtlemintCategory('loan-mf')"><span class="ins-icon">💰</span><span class="ins-name">Loans Against MF</span></div>
+                    <div class="ins-card" onclick="openInAppInsurance('https://app.turtlefin.com/products/personal-loan', 'Personal Loans')"><span class="ins-icon">💵</span><span class="ins-name">Personal Loans</span></div>
+                    <div class="ins-card" onclick="openInAppInsurance('https://app.turtlefin.com/products/business-loans', 'Business Loans')"><span class="ins-icon">🏢</span><span class="ins-name">Business Loans</span></div>
+                    <div class="ins-card" onclick="openInAppInsurance('https://app.turtlefin.com/products/credit-card', 'Credit Cards')"><span class="ins-icon">💳</span><span class="ins-name">Credit Cards</span></div>
+                    <div class="ins-card" onclick="openInAppInsurance('https://app.turtlefin.com/products/home-loan', 'Home Loans')"><span class="ins-icon">🏠</span><span class="ins-name">Home Loans</span></div>
+                    <div class="ins-card" onclick="openInAppInsurance('https://app.turtlefin.com/credit-score', 'Credit Score')"><span class="ins-icon">📊</span><span class="ins-name">Credit Score</span></div>
+                    <div class="ins-card" onclick="openInAppInsurance('https://app.turtlefin.com/products/lamf', 'Loans Against MF')"><span class="ins-icon">💰</span><span class="ins-name">Loans Against MF</span></div>
                 </div>
             </div>
             <div class="ins-category">
                 <div class="ins-cat-title"><i class="fas fa-chart-line"></i> Investment</div>
                 <div class="ins-grid">
-                    <div class="ins-card" onclick="openTurtlemintCategory('mutual-funds')"><span class="ins-icon">📈</span><span class="ins-name">Mutual Funds</span></div>
-                    <div class="ins-card" onclick="openTurtlemintCategory('fixed-deposit')"><span class="ins-icon">🏦</span><span class="ins-name">Fixed Deposit</span></div>
+                    <div class="ins-card" onclick="openInAppInsurance('https://pro.turtlemintmoney.com/home', 'Mutual Funds')"><span class="ins-icon">📈</span><span class="ins-name">Mutual Funds</span></div>
+                    <div class="ins-card" onclick="openInAppInsurance('https://app.turtlemintpro.com/products/fixed-deposits/home', 'Fixed Deposit')"><span class="ins-icon">🏦</span><span class="ins-name">Fixed Deposit</span></div>
                 </div>
             </div>
             <div class="ins-category">
                 <div class="ins-cat-title"><i class="fas fa-building"></i> SME & Commercial</div>
                 <div class="ins-grid">
-                    <div class="ins-card" onclick="openTurtlemintCategory('fire')"><span class="ins-icon">🔥</span><span class="ins-name">Fire Insurance</span></div>
-                    <div class="ins-card" onclick="openTurtlemintCategory('marine')"><span class="ins-icon">🛡️</span><span class="ins-name">Marine Insurance</span></div>
-                    <div class="ins-card" onclick="openTurtlemintCategory('workmen')"><span class="ins-icon">👷</span><span class="ins-name">Workmen Comp.</span></div>
+                    <div class="ins-card" onclick="openInAppInsurance('https://pro.turtlemintinsurance.com/insurance/fire', 'Fire Insurance')"><span class="ins-icon">🔥</span><span class="ins-name">Fire Insurance</span></div>
+                    <div class="ins-card" onclick="openInAppInsurance('https://pro.turtlemintinsurance.com/insurance/marine', 'Marine Insurance')"><span class="ins-icon">🛡️</span><span class="ins-name">Marine Insurance</span></div>
+                    <div class="ins-card" onclick="openInAppInsurance('https://pro.turtlemintinsurance.com/products/workmen-compensation', 'Workmen Compensation')"><span class="ins-icon">👷</span><span class="ins-name">Workmen Comp.</span></div>
                 </div>
             </div>
         </div>
 
-        <!-- QUOTE SHARE SECTION -->
         <div style="background:rgba(255,255,255,.04);border-radius:12px;padding:14px;text-align:left;margin-top:16px;border:1px solid rgba(78,205,196,.2);">
             <div style="font-size:12px;font-weight:800;color:#4ECDC4;margin-bottom:8px;display:flex;align-items:center;gap:6px;">
                 <i class="fab fa-whatsapp"></i> Quote Link Share karein
             </div>
             <div style="font-size:11px;color:rgba(255,255,255,.6);margin-bottom:10px;line-height:1.5;">
-                Quote ban gaya? Upar se link copy karke yahan paste karein aur send karein. Hum aapse contact karenge.
+                Quote ban gaya? Link copy karke yahan paste karein aur send karein. Hum aapse contact karenge.
             </div>
             <input type="text" id="quoteLinkInput" placeholder="Yahan quote link paste karein (https://...)" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:#fff;font-size:12px;margin-bottom:10px;outline:none;">
             <button onclick="shareQuoteToWhatsApp()" style="width:100%;padding:12px;background:linear-gradient(135deg,#25D366,#128C7E);border:none;border-radius:10px;color:#fff;font-weight:700;font-size:14px;cursor:pointer;">
@@ -276,10 +322,33 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
     </div>
 </div>
 
+<!-- FULLSCREEN IN-APP INSURANCE QUOTE MODAL -->
+<div id="insAppModal">
+    <div class="ins-app-header">
+        <div class="title"><i class="fas fa-shield-alt" style="color:#FF6B35;"></i> <span id="insAppTitle">Insurance Quote</span></div>
+        <button class="close-btn" onclick="closeInAppInsurance()">✕</button>
+    </div>
+    <div class="ins-app-body">
+        <iframe id="insAppFrame" src="" allow="clipboard-write; clipboard-read;"></iframe>
+        <div class="fallback-box" id="insFallbackBox">
+            <i class="fas fa-shield-halved" style="font-size:44px;color:#4ECDC4;margin-bottom:14px;"></i>
+            <div style="font-size:16px;font-weight:800;margin-bottom:8px;">Quote Form Ready</div>
+            <div style="font-size:12px;color:rgba(255,255,255,.65);line-height:1.6;max-width:300px;">
+                Is form ko secure window mein kholne ke liye neeche button dabayein. Quote banane ke baad link copy karke app mein paste karein.
+            </div>
+            <button class="fb-btn" onclick="openCurrentInsInNewTab()"><i class="fas fa-external-link-alt"></i> Open Quote Form</button>
+            <button class="fb-btn" style="background:rgba(255,255,255,.08);margin-top:8px;" onclick="closeInAppInsurance()">Back to App</button>
+        </div>
+    </div>
+</div>
+
 <!-- RECHARGE MODAL -->
 <div class="modal-overlay" id="rechargeModal">
     <div class="modal-box">
         <div class="modal-header"><h3><i class="fas fa-bolt"></i> Recharge</h3><button class="close-btn" onclick="closeRechargeModal()">✕</button></div>
+        <div style="background:rgba(255,217,61,.12); border:1px solid #FFD93D; border-radius:10px; padding:10px 12px; margin-bottom:14px; font-size:12px; color:#FFD93D; line-height:1.5;">
+            <i class="fas fa-info-circle"></i> <strong>Dhyan dein:</strong> Yahan sirf <strong>Pack Recharge</strong> hota hai. Data Add-ons (extra data vouchers) ka recharge nahi hota.
+        </div>
         <div style="display:flex;gap:8px;margin-bottom:16px;">
             <button id="mobileRechargeBtn" onclick="switchRechargeType('mobile')" style="flex:1;padding:12px;background:linear-gradient(135deg,#4ECDC4,#44B3A8);border:none;border-radius:12px;color:#fff;font-weight:700;cursor:pointer;">Mobile</button>
             <button id="dthRechargeBtn" onclick="switchRechargeType('dth')" style="flex:1;padding:12px;background:rgba(255,255,255,.05);border:none;border-radius:12px;color:rgba(255,255,255,.5);font-weight:700;cursor:pointer;">DTH</button>
@@ -328,6 +397,26 @@ const db = firebase.firestore();
 const auth = firebase.auth();
 let currentUser = null, isLoginMode = true;
 
+// iOS DOWNLOAD GATE
+function isIOSDevice() {
+    return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+           (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+}
+function initIOSGate() {
+    if (isIOSDevice() && !localStorage.getItem('nnl_ios_bypass')) {
+        document.getElementById('iosGate').style.display = 'flex';
+    }
+}
+window.goToAppDownload = function() {
+    const APP_STORE_URL = 'https://apps.apple.com/'; // Apna iOS App Store link daalein
+    window.location.href = APP_STORE_URL;
+};
+window.continueInBrowser = function() {
+    localStorage.setItem('nnl_ios_bypass', '1');
+    document.getElementById('iosGate').style.display = 'none';
+};
+initIOSGate();
+
 function showToast(msg, err = false) {
     const t = document.getElementById('toast'); t.textContent = msg; t.className = 'toast ' + (err ? 'error' : 'success'); t.style.display = 'block';
     setTimeout(() => t.style.display = 'none', 4000);
@@ -371,79 +460,49 @@ function updateWeather() { const data = [{ icon: '☀️', temp: 32 }, { icon: '
 async function loadBroadcast() { try { const doc = await db.collection('broadcast').doc('current').get(); if (doc.exists && doc.data().message) { document.getElementById('broadcastMessage').innerHTML = doc.data().message.replace(/(https?:\/\/[^\s]+)/g, url => `<a href="${url}" target="_blank">${url}</a>`); document.getElementById('broadcastBanner').classList.add('show'); } } catch (e) {} }
 window.closeBroadcast = function() { document.getElementById('broadcastBanner').classList.remove('show'); };
 
-// ═══════════════════════════════════════════════════════════
-// AREA / PINCODE CHECK
-// ═══════════════════════════════════════════════════════════
+// AREA / PINCODE
 window.checkPincodeArea = function() {
     if (!currentUser) { showToast('Please login first!', true); return; }
     const pincode = document.getElementById('pincode').value.trim();
     if (!/^\d{6}$/.test(pincode)) { showToast('⚠️ Enter valid 6-digit pincode', true); return; }
-
-    let areaName = '';
     const cityMap = {
         '123001': 'Narnaul (Haryana)', '110001': 'Delhi (Connaught Place)', '400001': 'Mumbai (Fort)',
         '560001': 'Bengaluru (MG Road)', '600001': 'Chennai (Parrys)', '500001': 'Hyderabad (Abids)',
         '302001': 'Jaipur (MI Road)', '226001': 'Lucknow (Hazratganj)', '700001': 'Kolkata (BBD Bagh)',
         '380001': 'Ahmedabad (Lal Darwaja)', '141001': 'Ludhiana', '160001': 'Chandigarh'
     };
-    if (cityMap[pincode]) {
-        areaName = cityMap[pincode];
-    } else {
-        areaName = `Area (${pincode})`;
-    }
-
-    const areaMsgDiv = document.getElementById('areaMessage');
+    const areaName = cityMap[pincode] || `Area (${pincode})`;
     document.getElementById('areaText').textContent = `📍 Aap ${areaName} area mein hain`;
-    areaMsgDiv.style.display = 'block';
+    document.getElementById('areaMessage').style.display = 'block';
     showToast(`✅ Area set: ${areaName}`);
 };
 
-// ═══════════════════════════════════════════════════════════
-// CATEGORY TAB CLICK (TAB-WISE SEARCH + ₹10 FEE)
-// ═══════════════════════════════════════════════════════════
 window.handleCategoryClick = async function(serviceName) {
     if (!currentUser) { showToast('Please login first!', true); return; }
     const pincode = document.getElementById('pincode').value.trim();
     if (!/^\d{6}$/.test(pincode)) { showToast('⚠️ Pehle valid 6-digit pincode daalein', true); return; }
-
-    const areaDiv = document.getElementById('areaMessage');
-    if (areaDiv.style.display === 'none') {
-        checkPincodeArea();
-    }
-
+    if (document.getElementById('areaMessage').style.display === 'none') checkPincodeArea();
     try {
         const orderRes = await fetch(`${WORKER_URL}/create-order`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ amount: 10, receipt: 'search_' + Date.now() })
         });
         const orderData = await orderRes.json();
         if (!orderData.success) { showToast('❌ ' + orderData.error, true); return; }
-
         const options = {
-            key: orderData.key_id,
-            amount: orderData.amount,
-            currency: orderData.currency,
-            order_id: orderData.order_id,
-            name: "NnlGharPro",
-            description: `₹10 Platform Fee - ${serviceName} Search`,
+            key: orderData.key_id, amount: orderData.amount, currency: orderData.currency, order_id: orderData.order_id,
+            name: "NnlGharPro", description: `₹10 Platform Fee - ${serviceName} Search`,
             handler: async function () {
                 showToast('✅ Payment Successful! Searching...');
                 try {
                     const res = await fetch(`${WORKER_URL}/nearby-places`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
+                        method: 'POST', headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify({ category: serviceName, pincode })
                     });
                     const data = await res.json();
-                    if (data.success && data.places && data.places.length > 0) {
-                        displayPlaces(data.places, serviceName, pincode);
-                    } else {
-                        showNoBusinessModal(serviceName, pincode);
-                    }
-                } catch (e) {
-                    showToast('❌ Error fetching places', true);
-                }
+                    if (data.success && data.places && data.places.length > 0) displayPlaces(data.places, serviceName, pincode);
+                    else showNoBusinessModal(serviceName, pincode);
+                } catch (e) { showToast('❌ Error fetching places', true); }
             },
             prefill: { name: currentUser.displayName || "Customer", email: currentUser.email },
             theme: { color: "#FF6B35" }
@@ -497,10 +556,7 @@ function displayPlaces(places, serviceName, pincode) {
 window.selectBusiness = async function(placeId, name, address) {
     document.getElementById('placesModal').remove();
     const doc = await db.collection('business_providers').doc(placeId).get();
-    if (!doc.exists) {
-        showToast('⚠️ Ye business abhi registered nahi hai. Admin contact karein.', true);
-        return;
-    }
+    if (!doc.exists) { showToast('⚠️ Ye business abhi registered nahi hai. Admin contact karein.', true); return; }
     openOrderForm(placeId, name, address);
 };
 
@@ -530,12 +586,10 @@ window.submitOrder = async function(placeId, businessName) {
     const amount = parseFloat(document.getElementById('orderAmount').value);
     if (!name || !phone || !address || !items || !amount || amount < 50) { showToast('⚠️ Sab fields bharein (amount min ₹50)', true); return; }
     if (phone.length !== 10) { showToast('⚠️ 10-digit phone daalein', true); return; }
-
     try {
         const orderRes = await fetch(`${WORKER_URL}/create-order`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ amount, receipt: 'order_' + Date.now() }) });
         const orderData = await orderRes.json();
         if (!orderData.success) { showToast('❌ ' + orderData.error, true); return; }
-
         const options = {
             key: orderData.key_id, amount: orderData.amount, currency: orderData.currency, order_id: orderData.order_id,
             name: "NnlGharPro - Order Payment", description: `Order from ${businessName}`,
@@ -543,8 +597,7 @@ window.submitOrder = async function(placeId, businessName) {
                 const commissionAmount = Math.round(amount * 0.07);
                 const businessPayout = Math.round(amount * 0.93);
                 await db.collection('orders').add({
-                    placeId, businessName,
-                    customerName: name, customerPhone: phone, customerAddress: address, items,
+                    placeId, businessName, customerName: name, customerPhone: phone, customerAddress: address, items,
                     totalAmount: amount, commissionRate: 0.07, commissionAmount, businessPayout,
                     paymentMode: 'Prepaid', paymentId: response.razorpay_payment_id, razorpayOrderId: orderData.order_id,
                     settlementStatus: 'pending', status: 'new', userId: currentUser.uid, userEmail: currentUser.email,
@@ -592,9 +645,7 @@ window.processRecharge = async function() {
     } catch (e) { showToast('❌ ' + e.message, true); }
 };
 
-// ═══════════════════════════════════════════════════════════
-// INSURANCE (Updated: Full Categories + Direct Open + WhatsApp Quote)
-// ═══════════════════════════════════════════════════════════
+// INSURANCE FULLSCREEN IN-APP SHEET
 window.openInsuranceSection = function() {
     if (!currentUser) { showToast('Login first', true); return; }
     document.getElementById('insuranceSectionModal').classList.add('show');
@@ -603,16 +654,34 @@ window.closeInsuranceSection = function() {
     document.getElementById('insuranceSectionModal').classList.remove('show');
 };
 
-// Open Turtlemint category in new tab (Brand hidden in UI)
-window.openTurtlemintCategory = function(category) {
-    window.open('https://app.turtlemintpro.com/sell', '_blank');
-    showToast('ℹ️ Form naye tab mein khul gaya. Quote banakar link copy karein.');
+let currentInsUrl = '';
+window.openInAppInsurance = function(url, title) {
+    currentInsUrl = url;
+    document.getElementById('insuranceSectionModal').classList.remove('show');
+    document.getElementById('insAppTitle').textContent = title + ' - Quote';
+    const frame = document.getElementById('insAppFrame');
+    const fb = document.getElementById('insFallbackBox');
+    fb.classList.remove('show');
+    frame.src = url;
+    document.getElementById('insAppModal').classList.add('show');
+
+    let loaded = false;
+    frame.onload = function() { loaded = true; };
+    setTimeout(() => {
+        if (!loaded) { fb.classList.add('show'); }
+    }, 4000);
+};
+window.closeInAppInsurance = function() {
+    document.getElementById('insAppModal').classList.remove('show');
+    document.getElementById('insAppFrame').src = '';
+};
+window.openCurrentInsInNewTab = function() {
+    if (currentInsUrl) window.open(currentInsUrl, '_blank');
 };
 
 window.shareQuoteToWhatsApp = function() {
     const link = document.getElementById('quoteLinkInput').value.trim();
     if (!link) { showToast('⚠️ Pehle quote link paste karein', true); return; }
-    
     const msg = `🛡️ *Insurance Quote Request - NnlGharPro*%0A%0A*Customer:* ${currentUser.displayName || currentUser.email}%0A*Quote Link:* ${link}%0A%0AKripya is quote ko process karein.`;
     window.open(`https://wa.me/919588562553?text=${msg}`, '_blank');
     showToast('✅ Quote link WhatsApp par share ho gaya!');
