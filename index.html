@@ -122,31 +122,6 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
 #iosGate .web-btn { background: rgba(255,255,255,.06); color: #4ECDC4; border: 1px solid rgba(78,205,196,.3); font-size: 13px; padding: 12px; }
 #iosGate .gate-note { font-size: 11px; color: rgba(255,255,255,.4); margin-top: 10px; }
 
-/* FULLSCREEN IN-APP INSURANCE SHEET */
-#insAppModal {
-    position: fixed; inset: 0; z-index: 10001; background: #0f0c29; display: none; flex-direction: column;
-}
-#insAppModal.show { display: flex; }
-#insAppModal .ins-app-header {
-    display: flex; align-items: center; justify-content: space-between; padding: 12px 16px;
-    background: #1a1a2e; border-bottom: 1px solid rgba(255,255,255,.08);
-}
-#insAppModal .ins-app-header .title { font-size: 15px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 8px; }
-#insAppModal .ins-app-header .close-btn {
-    background: rgba(255,255,255,.08); border: none; color: #fff; width: 34px; height: 34px; border-radius: 10px; font-size: 18px; cursor: pointer;
-}
-#insAppModal .ins-app-body { flex: 1; position: relative; background: #fff; overflow: hidden; }
-#insAppModal iframe { width: 100%; height: 100%; border: none; }
-#insAppModal .fallback-box {
-    position: absolute; inset: 0; background: #1a1a2e; color: #fff; display: none;
-    flex-direction: column; justify-content: center; align-items: center; padding: 24px; text-align: center;
-}
-#insAppModal .fallback-box.show { display: flex; }
-#insAppModal .fallback-box .fb-btn {
-    margin-top: 14px; padding: 13px 24px; background: linear-gradient(135deg,#25D366,#128C7E);
-    border: none; border-radius: 12px; color: #fff; font-weight: 800; cursor: pointer; font-size: 14px;
-}
-
 @media (max-width:600px) {
     .service-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .service-btn { min-height: 70px; padding: 12px 2px; font-size: 9px; }
@@ -265,44 +240,44 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
             <div class="ins-category">
                 <div class="ins-cat-title"><i class="fas fa-motorcycle"></i> Motor Insurance</div>
                 <div class="ins-grid">
-                    <div class="ins-card" onclick="openInAppInsurance('https://pro.turtlemintinsurance.com/v2/two-wheeler-insurance/create', 'Bike Insurance')"><span class="ins-icon">🏍️</span><span class="ins-name">Bike Insurance</span></div>
-                    <div class="ins-card" onclick="openInAppInsurance('https://pro.turtlemintinsurance.com/v2/car-insurance/create', 'Car Insurance')"><span class="ins-icon">🚗</span><span class="ins-name">Car Insurance</span></div>
-                    <div class="ins-card" onclick="openInAppInsurance('https://pro.turtlemintinsurance.com/v2/commercial-vehicle-insurance/create', 'Commercial Vehicle')"><span class="ins-icon">🚚</span><span class="ins-name">Comm. Vehicle</span></div>
+                    <div class="ins-card" onclick="openTurtlemintLink('https://pro.turtlemintinsurance.com/v2/two-wheeler-insurance/create')"><span class="ins-icon">🏍️</span><span class="ins-name">Bike Insurance</span></div>
+                    <div class="ins-card" onclick="openTurtlemintLink('https://pro.turtlemintinsurance.com/v2/car-insurance/create')"><span class="ins-icon">🚗</span><span class="ins-name">Car Insurance</span></div>
+                    <div class="ins-card" onclick="openTurtlemintLink('https://pro.turtlemintinsurance.com/v2/commercial-vehicle-insurance/create')"><span class="ins-icon">🚚</span><span class="ins-name">Comm. Vehicle</span></div>
                 </div>
             </div>
             <div class="ins-category">
                 <div class="ins-cat-title"><i class="fas fa-heartbeat"></i> Health & Life</div>
                 <div class="ins-grid">
-                    <div class="ins-card" onclick="openInAppInsurance('https://pro.turtlemintinsurance.com/health-insurance/health', 'Health Insurance')"><span class="ins-icon">❤️</span><span class="ins-name">Health Insurance</span></div>
-                    <div class="ins-card" onclick="openInAppInsurance('https://pro.turtlemintinsurance.com/life-insurance/life', 'Life Insurance')"><span class="ins-icon">☂️</span><span class="ins-name">Life Insurance</span></div>
-                    <div class="ins-card" onclick="openInAppInsurance('https://pro.turtlemintinsurance.com/insurance/personal-accident/v1/basic-pa', 'Personal Accident')"><span class="ins-icon">🤕</span><span class="ins-name">Personal Accident</span></div>
-                    <div class="ins-card" onclick="openInAppInsurance('https://app.turtlefin.com/products/cyber-insurance', 'Payment Fraud Protection')"><span class="ins-icon">📱</span><span class="ins-name">Payment Fraud</span></div>
+                    <div class="ins-card" onclick="openTurtlemintLink('https://pro.turtlemintinsurance.com/health-insurance/health')"><span class="ins-icon">❤️</span><span class="ins-name">Health Insurance</span></div>
+                    <div class="ins-card" onclick="openTurtlemintLink('https://pro.turtlemintinsurance.com/life-insurance/life')"><span class="ins-icon">☂️</span><span class="ins-name">Life Insurance</span></div>
+                    <div class="ins-card" onclick="openTurtlemintLink('https://pro.turtlemintinsurance.com/insurance/personal-accident/v1/basic-pa')"><span class="ins-icon">🤕</span><span class="ins-name">Personal Accident</span></div>
+                    <div class="ins-card" onclick="openTurtlemintLink('https://app.turtlefin.com/products/cyber-insurance')"><span class="ins-icon">📱</span><span class="ins-name">Payment Fraud</span></div>
                 </div>
             </div>
             <div class="ins-category">
                 <div class="ins-cat-title"><i class="fas fa-hand-holding-usd"></i> Loans & Credit</div>
                 <div class="ins-grid">
-                    <div class="ins-card" onclick="openInAppInsurance('https://app.turtlefin.com/products/personal-loan', 'Personal Loans')"><span class="ins-icon">💵</span><span class="ins-name">Personal Loans</span></div>
-                    <div class="ins-card" onclick="openInAppInsurance('https://app.turtlefin.com/products/business-loans', 'Business Loans')"><span class="ins-icon">🏢</span><span class="ins-name">Business Loans</span></div>
-                    <div class="ins-card" onclick="openInAppInsurance('https://app.turtlefin.com/products/credit-card', 'Credit Cards')"><span class="ins-icon">💳</span><span class="ins-name">Credit Cards</span></div>
-                    <div class="ins-card" onclick="openInAppInsurance('https://app.turtlefin.com/products/home-loan', 'Home Loans')"><span class="ins-icon">🏠</span><span class="ins-name">Home Loans</span></div>
-                    <div class="ins-card" onclick="openInAppInsurance('https://app.turtlefin.com/credit-score', 'Credit Score')"><span class="ins-icon">📊</span><span class="ins-name">Credit Score</span></div>
-                    <div class="ins-card" onclick="openInAppInsurance('https://app.turtlefin.com/products/lamf', 'Loans Against MF')"><span class="ins-icon">💰</span><span class="ins-name">Loans Against MF</span></div>
+                    <div class="ins-card" onclick="openTurtlemintLink('https://app.turtlefin.com/products/personal-loan')"><span class="ins-icon">💵</span><span class="ins-name">Personal Loans</span></div>
+                    <div class="ins-card" onclick="openTurtlemintLink('https://app.turtlefin.com/products/business-loans')"><span class="ins-icon">🏢</span><span class="ins-name">Business Loans</span></div>
+                    <div class="ins-card" onclick="openTurtlemintLink('https://app.turtlefin.com/products/credit-card')"><span class="ins-icon">💳</span><span class="ins-name">Credit Cards</span></div>
+                    <div class="ins-card" onclick="openTurtlemintLink('https://app.turtlefin.com/products/home-loan')"><span class="ins-icon">🏠</span><span class="ins-name">Home Loans</span></div>
+                    <div class="ins-card" onclick="openTurtlemintLink('https://app.turtlefin.com/credit-score')"><span class="ins-icon">📊</span><span class="ins-name">Credit Score</span></div>
+                    <div class="ins-card" onclick="openTurtlemintLink('https://app.turtlefin.com/products/lamf')"><span class="ins-icon">💰</span><span class="ins-name">Loans Against MF</span></div>
                 </div>
             </div>
             <div class="ins-category">
                 <div class="ins-cat-title"><i class="fas fa-chart-line"></i> Investment</div>
                 <div class="ins-grid">
-                    <div class="ins-card" onclick="openInAppInsurance('https://pro.turtlemintmoney.com/home', 'Mutual Funds')"><span class="ins-icon">📈</span><span class="ins-name">Mutual Funds</span></div>
-                    <div class="ins-card" onclick="openInAppInsurance('https://app.turtlemintpro.com/products/fixed-deposits/home', 'Fixed Deposit')"><span class="ins-icon">🏦</span><span class="ins-name">Fixed Deposit</span></div>
+                    <div class="ins-card" onclick="openTurtlemintLink('https://pro.turtlemintmoney.com/home')"><span class="ins-icon">📈</span><span class="ins-name">Mutual Funds</span></div>
+                    <div class="ins-card" onclick="openTurtlemintLink('https://app.turtlemintpro.com/products/fixed-deposits/home')"><span class="ins-icon">🏦</span><span class="ins-name">Fixed Deposit</span></div>
                 </div>
             </div>
             <div class="ins-category">
                 <div class="ins-cat-title"><i class="fas fa-building"></i> SME & Commercial</div>
                 <div class="ins-grid">
-                    <div class="ins-card" onclick="openInAppInsurance('https://pro.turtlemintinsurance.com/insurance/fire', 'Fire Insurance')"><span class="ins-icon">🔥</span><span class="ins-name">Fire Insurance</span></div>
-                    <div class="ins-card" onclick="openInAppInsurance('https://pro.turtlemintinsurance.com/insurance/marine', 'Marine Insurance')"><span class="ins-icon">🛡️</span><span class="ins-name">Marine Insurance</span></div>
-                    <div class="ins-card" onclick="openInAppInsurance('https://pro.turtlemintinsurance.com/products/workmen-compensation', 'Workmen Compensation')"><span class="ins-icon">👷</span><span class="ins-name">Workmen Comp.</span></div>
+                    <div class="ins-card" onclick="openTurtlemintLink('https://pro.turtlemintinsurance.com/insurance/fire')"><span class="ins-icon">🔥</span><span class="ins-name">Fire Insurance</span></div>
+                    <div class="ins-card" onclick="openTurtlemintLink('https://pro.turtlemintinsurance.com/insurance/marine')"><span class="ins-icon">🛡️</span><span class="ins-name">Marine Insurance</span></div>
+                    <div class="ins-card" onclick="openTurtlemintLink('https://pro.turtlemintinsurance.com/products/workmen-compensation')"><span class="ins-icon">👷</span><span class="ins-name">Workmen Comp.</span></div>
                 </div>
             </div>
         </div>
@@ -318,26 +293,6 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
             <button onclick="shareQuoteToWhatsApp()" style="width:100%;padding:12px;background:linear-gradient(135deg,#25D366,#128C7E);border:none;border-radius:10px;color:#fff;font-weight:700;font-size:14px;cursor:pointer;">
                 <i class="fab fa-whatsapp"></i> Send Quote on WhatsApp
             </button>
-        </div>
-    </div>
-</div>
-
-<!-- FULLSCREEN IN-APP INSURANCE QUOTE MODAL -->
-<div id="insAppModal">
-    <div class="ins-app-header">
-        <div class="title"><i class="fas fa-shield-alt" style="color:#FF6B35;"></i> <span id="insAppTitle">Insurance Quote</span></div>
-        <button class="close-btn" onclick="closeInAppInsurance()">✕</button>
-    </div>
-    <div class="ins-app-body">
-        <iframe id="insAppFrame" src="" allow="clipboard-write; clipboard-read;"></iframe>
-        <div class="fallback-box" id="insFallbackBox">
-            <i class="fas fa-shield-halved" style="font-size:44px;color:#4ECDC4;margin-bottom:14px;"></i>
-            <div style="font-size:16px;font-weight:800;margin-bottom:8px;">Quote Form Ready</div>
-            <div style="font-size:12px;color:rgba(255,255,255,.65);line-height:1.6;max-width:300px;">
-                Is form ko secure window mein kholne ke liye neeche button dabayein. Quote banane ke baad link copy karke app mein paste karein.
-            </div>
-            <button class="fb-btn" onclick="openCurrentInsInNewTab()"><i class="fas fa-external-link-alt"></i> Open Quote Form</button>
-            <button class="fb-btn" style="background:rgba(255,255,255,.08);margin-top:8px;" onclick="closeInAppInsurance()">Back to App</button>
         </div>
     </div>
 </div>
@@ -553,14 +508,43 @@ function displayPlaces(places, serviceName, pincode) {
     document.body.insertAdjacentHTML('beforeend', html);
 }
 
+// ═══════════════════════════════════════════════════════════
+// PRODUCTS & PRICE FLOW (Registered vs Unregistered)
+// ═══════════════════════════════════════════════════════════
 window.selectBusiness = async function(placeId, name, address) {
     document.getElementById('placesModal').remove();
     const doc = await db.collection('business_providers').doc(placeId).get();
-    if (!doc.exists) { showToast('⚠️ Ye business abhi registered nahi hai. Admin contact karein.', true); return; }
-    openOrderForm(placeId, name, address);
+    
+    if (doc.exists && doc.data().isActive && doc.data().products && doc.data().products.length > 0) {
+        // Registered business with products → Order with product prices
+        openOrderForm(placeId, name, address, doc.data().products);
+    } else {
+        // Unregistered or no products → Manual order (WhatsApp only, no order payment)
+        openManualOrderForm(placeId, name, address);
+    }
 };
 
-function openOrderForm(placeId, businessName, businessAddress) {
+let currentOrderProducts = [];
+function openOrderForm(placeId, businessName, businessAddress, products) {
+    currentOrderProducts = products;
+    let productsHtml = '';
+    if (products && products.length > 0) {
+        productsHtml = `
+            <div style="background:rgba(255,255,255,.03); border-radius:10px; padding:10px; margin-bottom:10px;">
+                <div style="font-size:11px; font-weight:700; color:#4ECDC4; margin-bottom:8px;">Select Products:</div>
+                ${products.map((p, i) => `
+                    <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,.05);">
+                        <label style="font-size:13px; display:flex; align-items:center; gap:8px; cursor:pointer;">
+                            <input type="checkbox" class="prod-check" data-index="${i}" onchange="recalcTotal()" style="width:16px; height:16px;">
+                            ${p.name} - <strong style="color:#FFD93D;">₹${p.price}</strong>
+                        </label>
+                        <input type="number" class="prod-qty" data-index="${i}" min="1" value="1" style="width:55px; padding:5px; border-radius:6px; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.05); color:#fff; text-align:center;" onchange="recalcTotal()">
+                    </div>
+                `).join('')}
+            </div>
+        `;
+    }
+
     const html = `
         <div class="modal-overlay show" id="orderModal">
             <div class="modal-box">
@@ -569,27 +553,65 @@ function openOrderForm(placeId, businessName, businessAddress) {
                 <div class="form-group"><label>Your Name</label><input type="text" id="orderName" value="${currentUser.displayName || ''}"></div>
                 <div class="form-group"><label>Phone Number</label><input type="tel" id="orderPhone" maxlength="10" placeholder="10-digit mobile"></div>
                 <div class="form-group"><label>Delivery Address</label><textarea id="orderAddress" rows="2" placeholder="Pura address likhein"></textarea></div>
-                <div class="form-group"><label>Order Details (Items)</label><textarea id="orderItems" rows="3" placeholder="Jaise: 2 Paneer Tikka, 1 Butter Naan"></textarea></div>
-                <div class="form-group"><label>Approx Amount (₹)</label><input type="number" id="orderAmount" min="50" placeholder="Min ₹50"></div>
+                ${productsHtml}
+                <div class="form-group"><label>Additional Notes (optional)</label><textarea id="orderNotes" rows="2" placeholder="Kuch aur bolna ho toh likhein..."></textarea></div>
+                <div style="background:rgba(78,205,196,.1); padding:10px; border-radius:8px; font-size:14px; font-weight:800; color:#4ECDC4; margin-bottom:10px; display:flex; justify-content:space-between;">
+                    <span>Total Amount:</span>
+                    <span>₹<span id="orderTotal">0</span></span>
+                </div>
+                <input type="hidden" id="orderAmount">
                 <div style="background:rgba(255,107,53,.1);border-left:3px solid #FF6B35;padding:10px;border-radius:8px;font-size:11px;color:rgba(255,255,255,.7);margin-bottom:10px;">⚠️ Prepaid only. Delivery business handle karega. NnlGharPro sirf order booking platform hai.</div>
                 <button onclick="submitOrder('${placeId}', '${businessName.replace(/'/g, "\\'")}')" style="width:100%;padding:14px;background:linear-gradient(135deg,#25D366,#128C7E);border:none;border-radius:12px;color:#fff;font-weight:800;font-size:15px;cursor:pointer;"><i class="fas fa-lock"></i> Pay & Place Order</button>
             </div>
         </div>`;
     document.body.insertAdjacentHTML('beforeend', html);
+    recalcTotal();
 }
+
+window.recalcTotal = function() {
+    const checks = document.querySelectorAll('.prod-check');
+    const qtys = document.querySelectorAll('.prod-qty');
+    let total = 0;
+    checks.forEach((c, i) => {
+        if (c.checked && currentOrderProducts[i]) {
+            const q = parseFloat(qtys[i].value) || 1;
+            total += currentOrderProducts[i].price * q;
+        }
+    });
+    document.getElementById('orderTotal').textContent = total;
+    document.getElementById('orderAmount').value = total;
+};
 
 window.submitOrder = async function(placeId, businessName) {
     const name = document.getElementById('orderName').value.trim();
     const phone = document.getElementById('orderPhone').value.trim();
     const address = document.getElementById('orderAddress').value.trim();
-    const items = document.getElementById('orderItems').value.trim();
+    const notes = document.getElementById('orderNotes').value.trim();
     const amount = parseFloat(document.getElementById('orderAmount').value);
-    if (!name || !phone || !address || !items || !amount || amount < 50) { showToast('⚠️ Sab fields bharein (amount min ₹50)', true); return; }
+
+    if (!name || !phone || !address) { showToast('⚠️ Naam, phone aur address zaroori hai', true); return; }
     if (phone.length !== 10) { showToast('⚠️ 10-digit phone daalein', true); return; }
+    if (!amount || amount < 10) { showToast('⚠️ Kam se kam 1 product select karein', true); return; }
+
+    const selectedItems = [];
+    const checks = document.querySelectorAll('.prod-check');
+    const qtys = document.querySelectorAll('.prod-qty');
+    checks.forEach((c, i) => {
+        if (c.checked && currentOrderProducts[i]) {
+            const q = parseInt(qtys[i].value) || 1;
+            selectedItems.push({ name: currentOrderProducts[i].name, price: currentOrderProducts[i].price, qty: q });
+        }
+    });
+
+    const itemsSummary = selectedItems.length > 0
+        ? selectedItems.map(i => `${i.name} x${i.qty} (@₹${i.price})`).join(', ')
+        : notes || 'Custom Order';
+
     try {
         const orderRes = await fetch(`${WORKER_URL}/create-order`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ amount, receipt: 'order_' + Date.now() }) });
         const orderData = await orderRes.json();
         if (!orderData.success) { showToast('❌ ' + orderData.error, true); return; }
+
         const options = {
             key: orderData.key_id, amount: orderData.amount, currency: orderData.currency, order_id: orderData.order_id,
             name: "NnlGharPro - Order Payment", description: `Order from ${businessName}`,
@@ -597,13 +619,15 @@ window.submitOrder = async function(placeId, businessName) {
                 const commissionAmount = Math.round(amount * 0.07);
                 const businessPayout = Math.round(amount * 0.93);
                 await db.collection('orders').add({
-                    placeId, businessName, customerName: name, customerPhone: phone, customerAddress: address, items,
+                    placeId, businessName, customerName: name, customerPhone: phone, customerAddress: address,
+                    items: selectedItems.length ? selectedItems : [{ name: itemsSummary, price: amount, qty: 1 }],
+                    notes,
                     totalAmount: amount, commissionRate: 0.07, commissionAmount, businessPayout,
                     paymentMode: 'Prepaid', paymentId: response.razorpay_payment_id, razorpayOrderId: orderData.order_id,
                     settlementStatus: 'pending', status: 'new', userId: currentUser.uid, userEmail: currentUser.email,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
-                const msg = `🛒 *New Order - NnlGharPro*%0A%0A*Business:* ${businessName}%0A*Customer:* ${name} (${phone})%0A*Address:* ${address}%0A*Items:* ${items}%0A*Amount:* ₹${amount}%0A*Commission (7%):* ₹${commissionAmount}%0A*Payout (93%):* ₹${businessPayout}%0A*Payment ID:* ${response.razorpay_payment_id}`;
+                const msg = `🛒 *New Order - NnlGharPro*%0A%0A*Business:* ${businessName}%0A*Customer:* ${name} (${phone})%0A*Address:* ${address}%0A*Items:* ${itemsSummary}%0A*Amount:* ₹${amount}%0A*Commission (7%):* ₹${commissionAmount}%0A*Payout (93%):* ₹${businessPayout}%0A*Payment ID:* ${response.razorpay_payment_id}`;
                 window.open(`https://wa.me/919588562553?text=${msg}`, '_blank');
                 document.getElementById('orderModal').remove();
                 showToast('✅ Order placed! Business confirm karega.');
@@ -612,6 +636,50 @@ window.submitOrder = async function(placeId, businessName) {
         };
         new Razorpay(options).open();
     } catch (e) { showToast('❌ ' + e.message, true); }
+};
+
+// Manual Order Form for Unregistered Businesses (No order payment, only WhatsApp)
+function openManualOrderForm(placeId, businessName, businessAddress) {
+    const html = `
+        <div class="modal-overlay show" id="orderModal">
+            <div class="modal-box">
+                <div class="modal-header"><h3><i class="fas fa-store"></i> Order from ${businessName}</h3><button class="close-btn" onclick="document.getElementById('orderModal').remove()">✕</button></div>
+                <div style="font-size:11px;color:rgba(255,255,255,.5);margin-bottom:12px;">📍 ${businessAddress}</div>
+                <div style="background:rgba(78,205,196,.1);border-left:3px solid #4ECDC4;padding:10px;border-radius:8px;font-size:11px;color:#4ECDC4;margin-bottom:12px;">
+                    ✅ Ye business abhi registered nahi hai. Aapka order bina payment ke humare paas aayega, hum business se confirm karke aapse contact karenge.
+                </div>
+                <div class="form-group"><label>Your Name</label><input type="text" id="orderName" value="${currentUser.displayName || ''}"></div>
+                <div class="form-group"><label>Phone Number</label><input type="tel" id="orderPhone" maxlength="10" placeholder="10-digit mobile"></div>
+                <div class="form-group"><label>Delivery Address</label><textarea id="orderAddress" rows="2" placeholder="Pura address likhein"></textarea></div>
+                <div class="form-group"><label>Your Order (Items & Quantity)</label><textarea id="orderItems" rows="3" placeholder="Jaise: 2 Paneer Tikka, 1 Butter Naan"></textarea></div>
+                <div class="form-group"><label>Approx Amount (Optional ₹)</label><input type="number" id="orderAmountManual" placeholder="Approx amount (optional)"></div>
+                <button onclick="submitManualOrder('${placeId}', '${businessName.replace(/'/g, "\\'")}')" style="width:100%;padding:14px;background:linear-gradient(135deg,#25D366,#128C7E);border:none;border-radius:12px;color:#fff;font-weight:800;font-size:15px;cursor:pointer;"><i class="fab fa-whatsapp"></i> Send Order via WhatsApp</button>
+            </div>
+        </div>`;
+    document.body.insertAdjacentHTML('beforeend', html);
+}
+
+window.submitManualOrder = async function(placeId, businessName) {
+    const name = document.getElementById('orderName').value.trim();
+    const phone = document.getElementById('orderPhone').value.trim();
+    const address = document.getElementById('orderAddress').value.trim();
+    const items = document.getElementById('orderItems').value.trim();
+    const amount = document.getElementById('orderAmountManual').value.trim();
+
+    if (!name || !phone || !address || !items) { showToast('⚠️ Naam, phone, address aur items bharein', true); return; }
+    if (phone.length !== 10) { showToast('⚠️ 10-digit phone daalein', true); return; }
+
+    await db.collection('manual_orders').add({
+        placeId, businessName, customerName: name, customerPhone: phone, customerAddress: address,
+        items, amount: amount || null, status: 'new_lead',
+        userId: currentUser.uid, userEmail: currentUser.email,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    });
+
+    const msg = `📦 *New Business Lead - NnlGharPro*%0A%0A*Business:* ${businessName}%0A*Customer:* ${name} (${phone})%0A*Address:* ${address}%0A*Items:* ${items}%0A*Amount:* ${amount ? '₹' + amount : 'Not specified'}%0A%0A⚠️ Ye business abhi registered nahi hai. Aap isko call karke NnlGharPro par register karwayein.`;
+    window.open(`https://wa.me/919588562553?text=${msg}`, '_blank');
+    document.getElementById('orderModal').remove();
+    showToast('✅ Order bhej diya! Hum aapse WhatsApp par contact karenge.');
 };
 
 // RECHARGE
@@ -645,7 +713,7 @@ window.processRecharge = async function() {
     } catch (e) { showToast('❌ ' + e.message, true); }
 };
 
-// INSURANCE FULLSCREEN IN-APP SHEET
+// INSURANCE
 window.openInsuranceSection = function() {
     if (!currentUser) { showToast('Login first', true); return; }
     document.getElementById('insuranceSectionModal').classList.add('show');
@@ -653,32 +721,10 @@ window.openInsuranceSection = function() {
 window.closeInsuranceSection = function() {
     document.getElementById('insuranceSectionModal').classList.remove('show');
 };
-
-let currentInsUrl = '';
-window.openInAppInsurance = function(url, title) {
-    currentInsUrl = url;
-    document.getElementById('insuranceSectionModal').classList.remove('show');
-    document.getElementById('insAppTitle').textContent = title + ' - Quote';
-    const frame = document.getElementById('insAppFrame');
-    const fb = document.getElementById('insFallbackBox');
-    fb.classList.remove('show');
-    frame.src = url;
-    document.getElementById('insAppModal').classList.add('show');
-
-    let loaded = false;
-    frame.onload = function() { loaded = true; };
-    setTimeout(() => {
-        if (!loaded) { fb.classList.add('show'); }
-    }, 4000);
+window.openTurtlemintLink = function(url) {
+    window.open(url, '_blank');
+    showToast('ℹ️ Quote form khul gaya. Quote banakar link copy karein.');
 };
-window.closeInAppInsurance = function() {
-    document.getElementById('insAppModal').classList.remove('show');
-    document.getElementById('insAppFrame').src = '';
-};
-window.openCurrentInsInNewTab = function() {
-    if (currentInsUrl) window.open(currentInsUrl, '_blank');
-};
-
 window.shareQuoteToWhatsApp = function() {
     const link = document.getElementById('quoteLinkInput').value.trim();
     if (!link) { showToast('⚠️ Pehle quote link paste karein', true); return; }
