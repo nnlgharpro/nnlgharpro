@@ -1,22 +1,9 @@
 {
-  "name": "nnlgharpro-backend",
-  "version": "1.0.0",
-  "description": "NnlGharPro Backend - Google Places API & Firebase Integration",
-  "main": "src/index.js",
+  "name": "nnlgharpro",
   "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
-  "dependencies": {
-    "axios": "^1.7.0"
+    "deploy": "wrangler deploy"
   },
   "devDependencies": {
-    "wrangler": "^3.0.0"
-  },
-  "engines": {
-    "node": ">=18.0.0"
-  },
-  "author": "Randhawa Enterprises",
-  "license": "ISC"
+    "wrangler": "^4.0.0"
+  }
 }
