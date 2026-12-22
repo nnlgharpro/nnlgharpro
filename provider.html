@@ -3,53 +3,94 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NnlGharPro Provider</title>
+<title>NnlGharPro - Business Provider</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Inter', sans-serif; background: #0f0c29; color: #fff; padding: 15px; }
-.container { max-width: 800px; margin: 0 auto; }
+body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); color: #fff; padding: 15px; min-height: 100vh; }
+.container { max-width: 600px; margin: 0 auto; }
 .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-.logo { font-size: 20px; font-weight: 800; color: #4ECDC4; }
-.card { background: rgba(255,255,255,.04); border-radius: 14px; padding: 16px; margin-bottom: 12px; border-left: 4px solid #FF6B35; }
-.btn { padding: 8px 14px; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 12px; }
+.logo { font-size: 22px; font-weight: 800; color: #4ECDC4; }
+.card { background: rgba(255,255,255,.04); border-radius: 14px; padding: 18px; margin-bottom: 14px; border: 1px solid rgba(255,255,255,.08); }
+.card-title { font-size: 15px; font-weight: 800; color: #FF6B35; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+.form-group { margin-bottom: 12px; }
+.form-group label { font-size: 11px; font-weight: 700; color: rgba(255,255,255,.5); display: block; margin-bottom: 6px; text-transform: uppercase; }
+.form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #fff; font-size: 14px; outline: none; }
+.btn { padding: 12px 18px; border: none; border-radius: 10px; cursor: pointer; font-weight: 800; font-size: 14px; }
+.btn-primary { width: 100%; background: linear-gradient(135deg,#FF6B35,#FF8C42); color: #fff; }
 .btn-green { background: #25D366; color: #fff; }
 .btn-blue { background: #4ECDC4; color: #000; }
 .btn-red { background: #FF4757; color: #fff; }
-.login-box { max-width: 350px; margin: 100px auto; background: rgba(255,255,255,.05); padding: 30px; border-radius: 20px; text-align: center; }
+.btn-sm { padding: 7px 12px; font-size: 12px; }
+.login-box { max-width: 360px; margin: 80px auto; background: rgba(255,255,255,.05); padding: 28px; border-radius: 20px; text-align: center; border: 1px solid rgba(255,255,255,.08); }
 .login-box input { width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #fff; }
-.login-box button { width: 100%; padding: 12px; background: #4ECDC4; border: none; border-radius: 10px; color: #000; font-weight: 700; cursor: pointer; margin-bottom: 8px; }
+.login-box button { width: 100%; padding: 12px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; margin-bottom: 8px; }
 .hidden { display: none; }
-.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #000; padding: 12px 24px; border-radius: 30px; display: none; z-index: 10000; }
-.summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 20px; }
-.stat { background: rgba(255,255,255,.05); border-radius: 12px; padding: 14px; text-align: center; }
-.stat .num { font-size: 20px; font-weight: 800; color: #FF6B35; }
-.stat .label { font-size: 11px; color: rgba(255,255,255,.5); }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #000; padding: 12px 24px; border-radius: 30px; display: none; z-index: 10000; font-size: 13px; }
+.product-row { display: grid; grid-template-columns: 1fr 110px 40px; gap: 8px; margin-bottom: 8px; align-items: center; }
+.product-row input { padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #fff; font-size: 13px; }
+.order-card { background: rgba(255,255,255,.03); border-radius: 12px; padding: 14px; margin-bottom: 10px; border-left: 3px solid #FF6B35; }
+.status-badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 10px; font-weight: 800; }
+.st-pending { background: rgba(255,217,61,.15); color: #FFD93D; }
+.st-verified { background: rgba(78,205,196,.15); color: #4ECDC4; }
 </style>
 </head>
 <body>
 <div class="toast" id="toast"></div>
 
-<div id="loginDiv">
+<!-- LOGIN / REGISTER -->
+<div id="authDiv">
     <div class="login-box">
-        <h2 style="margin-bottom:15px;">🏪 Business Provider</h2>
-        <input type="email" id="provEmail" placeholder="Email">
-        <input type="password" id="provPass" placeholder="Password">
-        <button onclick="providerLogin()">Login</button>
-        <button onclick="providerRegister()" style="background:#FF6B35;color:#fff;">Create Account</button>
-        <div id="loginError" style="color:#FF4757;font-size:12px;margin-top:8px;"></div>
+        <h2 style="margin-bottom:6px;">🏪 Business Provider</h2>
+        <p style="font-size:12px;color:rgba(255,255,255,.5);margin-bottom:18px;">Register or login to manage your store</p>
+        <input type="email" id="provEmail" placeholder="Email Address">
+        <input type="password" id="provPass" placeholder="Password (min 6 chars)">
+        <button class="btn btn-primary" onclick="providerAuth(true)">Login</button>
+        <button class="btn btn-blue" onclick="providerAuth(false)">Create New Account</button>
+        <div id="authError" style="color:#FF4757;font-size:12px;margin-top:8px;"></div>
     </div>
 </div>
 
-<div id="providerPanel" class="hidden">
+<!-- PROVIDER DASHBOARD -->
+<div id="dashDiv" class="hidden">
     <div class="container">
         <div class="header">
-            <div class="logo">🏪 NnlGharPro Provider</div>
-            <button class="btn btn-red" onclick="providerLogout()">Logout</button>
+            <div class="logo">🏪 Provider Portal</div>
+            <button class="btn btn-red btn-sm" onclick="logoutProvider()">Logout</button>
         </div>
-        <div class="summary" id="summaryDiv"></div>
-        <div id="ordersDiv"></div>
+
+        <!-- BUSINESS PROFILE -->
+        <div class="card">
+            <div class="card-title"><i class="fas fa-store"></i> Business Profile</div>
+            <div class="form-group"><label>Business Name</label><input id="bizName" placeholder="e.g. Sharma Restaurant"></div>
+            <div class="form-group"><label>Google Place ID (App Search ke liye zaroori)</label><input id="bizPlaceId" placeholder="ChIJ... (app search mein se copy karein)"></div>
+            <div class="form-group"><label>WhatsApp Number (10 digit)</label><input id="bizPhone" maxlength="10" placeholder="9876543210"></div>
+            <div class="form-group"><label>UPI ID (Payout ke liye)</label><input id="bizUpi" placeholder="shop@okaxis"></div>
+            <div class="form-group"><label>Category</label>
+                <select id="bizCategory">
+                    <option>Food & Restaurant</option><option>Grocery</option><option>Pharma</option>
+                    <option>Electronics</option><option>Fashion</option><option>Beauty & Personal Care</option>
+                    <option>Health & Wellness</option><option>Home Decor</option><option>Services</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" onclick="saveProfile()">Save Profile</button>
+            <div id="statusBadge" style="margin-top:10px;"></div>
+        </div>
+
+        <!-- PRODUCTS / MENU -->
+        <div class="card">
+            <div class="card-title"><i class="fas fa-list"></i> Your Products / Menu & Prices</div>
+            <div id="productsList"></div>
+            <button class="btn btn-blue btn-sm" onclick="addProductRow()" style="margin-top:8px;">+ Add Product</button>
+            <button class="btn btn-green" onclick="saveProducts()" style="width:100%;margin-top:10px;">Save Products</button>
+        </div>
+
+        <!-- ORDERS -->
+        <div class="card">
+            <div class="card-title"><i class="fas fa-shopping-bag"></i> Your Orders</div>
+            <div id="ordersList"><p style="font-size:12px;color:rgba(255,255,255,.5);">No orders yet.</p></div>
+        </div>
     </div>
 </div>
 
@@ -68,58 +109,120 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 const auth = firebase.auth();
-let currentProvider = null;
+let currentUser = null, products = [];
 
-function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 3000); }
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; setTimeout(()=>t.style.display='none',3000); }
 
-window.providerLogin = async function() {
-    const email = document.getElementById('provEmail').value.trim(), pass = document.getElementById('provPass').value.trim();
-    try { const cred = await auth.signInWithEmailAndPassword(email, pass); currentProvider = cred.user; initProvider(); }
-    catch (e) { document.getElementById('loginError').textContent = '❌ ' + e.message; }
+window.providerAuth = async function(isLogin){
+    const email=document.getElementById('provEmail').value.trim(), pass=document.getElementById('provPass').value.trim();
+    const err=document.getElementById('authError'); err.textContent='';
+    if(!email || pass.length<6){ err.textContent='Valid email aur min 6 char password daalein'; return; }
+    try{
+        if(isLogin) await auth.signInWithEmailAndPassword(email,pass);
+        else await auth.createUserWithEmailAndPassword(email,pass);
+    }catch(e){ err.textContent='❌ '+e.message; }
 };
-window.providerRegister = async function() {
-    const email = document.getElementById('provEmail').value.trim(), pass = document.getElementById('provPass').value.trim();
-    if (!email || pass.length < 6) { document.getElementById('loginError').textContent = 'Email aur min 6 char password daalein'; return; }
-    try { const cred = await auth.createUserWithEmailAndPassword(email, pass); currentProvider = cred.user; initProvider(); }
-    catch (e) { document.getElementById('loginError').textContent = '❌ ' + e.message; }
-};
-window.providerLogout = function() { auth.signOut(); location.reload(); };
-auth.onAuthStateChanged(user => { if (user) { currentProvider = user; initProvider(); } });
+window.logoutProvider = function(){ auth.signOut(); location.reload(); };
 
-function initProvider() {
-    document.getElementById('loginDiv').classList.add('hidden');
-    document.getElementById('providerPanel').classList.remove('hidden');
-    db.collection('orders').where('businessProviderUid', '==', currentProvider.uid).orderBy('createdAt', 'desc').onSnapshot(snap => {
-        const orders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        renderProviderOrders(orders);
+auth.onAuthStateChanged(async user=>{
+    if(!user) return;
+    currentUser = user;
+    document.getElementById('authDiv').classList.add('hidden');
+    document.getElementById('dashDiv').classList.remove('hidden');
+    await loadProfile();
+    loadOrders();
+});
+
+async function loadProfile(){
+    const snap = await db.collection('providers').doc(currentUser.uid).get();
+    if(snap.exists){
+        const d=snap.data();
+        document.getElementById('bizName').value=d.name||'';
+        document.getElementById('bizPlaceId').value=d.placeId||'';
+        document.getElementById('bizPhone').value=d.phone||'';
+        document.getElementById('bizUpi').value=d.upiId||'';
+        document.getElementById('bizCategory').value=d.category||'Food & Restaurant';
+        products = d.products || [];
+        const st = d.status || 'pending_verification';
+        document.getElementById('statusBadge').innerHTML = st==='verified'
+            ? `<span class="status-badge st-verified">✅ Verified & Live</span>`
+            : `<span class="status-badge st-pending">⏳ Pending Admin Verification</span>`;
+    }
+    renderProducts();
+}
+
+window.saveProfile = async function(){
+    const name=document.getElementById('bizName').value.trim();
+    const placeId=document.getElementById('bizPlaceId').value.trim();
+    const phone=document.getElementById('bizPhone').value.trim();
+    const upiId=document.getElementById('bizUpi').value.trim();
+    const category=document.getElementById('bizCategory').value;
+    if(!name || !placeId || phone.length!==10){ toast('⚠️ Name, Place ID aur 10-digit phone zaroori hai'); return; }
+    await db.collection('providers').doc(currentUser.uid).set({
+        name, placeId, phone, upiId, category,
+        email: currentUser.email,
+        commissionRate: 0.07,
+        status: 'pending_verification',
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    }, { merge: true });
+    // Also mirror to business_providers by placeId for app search
+    await db.collection('business_providers').doc(placeId).set({
+        name, phone, upiId, category, ownerUid: currentUser.uid,
+        commissionRate: 0.07, isActive: false, // Admin approve karega
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+    }, { merge: true });
+    toast('✅ Profile saved! Admin verification ka wait karein.');
+    loadProfile();
+};
+
+function renderProducts(){
+    const box=document.getElementById('productsList');
+    box.innerHTML='';
+    if(!products.length){ box.innerHTML='<p style="font-size:12px;color:rgba(255,255,255,.4);margin-bottom:8px;">Koi product nahi. + Add Product dabayein.</p>'; }
+    products.forEach((p,i)=>{
+        const row=document.createElement('div'); row.className='product-row';
+        row.innerHTML = `
+            <input value="${(p.name||'').replace(/"/g,'&quot;')}" placeholder="Product name" onchange="updateProduct(${i},'name',this.value)">
+            <input type="number" value="${p.price||''}" placeholder="₹ Price" onchange="updateProduct(${i},'price',this.value)">
+            <button class="btn btn-red btn-sm" onclick="removeProduct(${i})">✕</button>
+        `;
+        box.appendChild(row);
     });
 }
-
-function renderProviderOrders(orders) {
-    const total = orders.length;
-    const pending = orders.filter(o => o.settlementStatus === 'pending').reduce((s, o) => s + (o.businessPayout || 0), 0);
-    document.getElementById('summaryDiv').innerHTML = `
-        <div class="stat"><div class="num">${total}</div><div class="label">Total Orders</div></div>
-        <div class="stat"><div class="num">₹${pending}</div><div class="label">Pending Payout</div></div>
-    `;
-    document.getElementById('ordersDiv').innerHTML = orders.length ? orders.map(o => `
-        <div class="card">
-            <div style="display:flex;justify-content:space-between;"><strong>${o.customerName}</strong><span>₹${o.totalAmount}</span></div>
-            <div>📱 ${o.customerPhone} | 📍 ${o.customerAddress}</div>
-            <div>🍽️ ${o.items}</div>
-            <div style="color:#4ECDC4;">Your Payout: ₹${o.businessPayout} | Status: ${o.status}</div>
-            <div style="margin-top:8px;">
-                <button class="btn btn-green" onclick="updateOrderStatus('${o.id}','confirmed')">Confirm</button>
-                <button class="btn btn-blue" onclick="updateOrderStatus('${o.id}','delivered')">Delivered</button>
-            </div>
-        </div>
-    `).join('') : '<p style="color:rgba(255,255,255,.5);">Koi order nahi.</p>';
-}
-
-window.updateOrderStatus = async function(orderId, status) {
-    await db.collection('orders').doc(orderId).update({ status });
-    showToast('✅ Status updated!');
+window.addProductRow = function(){ products.push({name:'',price:''}); renderProducts(); };
+window.updateProduct = function(i, key, val){ products[i][key] = key==='price' ? parseFloat(val)||0 : val; };
+window.removeProduct = function(i){ products.splice(i,1); renderProducts(); };
+window.saveProducts = async function(){
+    const clean = products.filter(p=>p.name && p.price>0).map(p=>({name:p.name, price:Number(p.price)}));
+    await db.collection('providers').doc(currentUser.uid).update({ products: clean });
+    const placeId=document.getElementById('bizPlaceId').value.trim();
+    if(placeId){
+        await db.collection('business_providers').doc(placeId).update({ products: clean });
+    }
+    products=clean; renderProducts();
+    toast('✅ Products saved!');
 };
+
+function loadOrders(){
+    db.collection('orders').where('businessProviderUid','==',currentUser.uid).orderBy('createdAt','desc').onSnapshot(snap=>{
+        const box=document.getElementById('ordersList');
+        if(snap.empty){ box.innerHTML='<p style="font-size:12px;color:rgba(255,255,255,.5);">No orders yet.</p>'; return; }
+        box.innerHTML = snap.docs.map(d=>{
+            const o=d.data();
+            return `<div class="order-card">
+                <div style="display:flex;justify-content:space-between;"><strong>${o.customerName}</strong><span>₹${o.totalAmount}</span></div>
+                <div style="font-size:12px;color:rgba(255,255,255,.6);">📱 ${o.customerPhone} | 📍 ${o.customerAddress}</div>
+                <div style="font-size:12px;margin-top:4px;">${(o.items||[]).map(i=>`${i.name} x${i.qty||1}`).join(', ')}</div>
+                <div style="font-size:12px;color:#4ECDC4;margin-top:4px;">Your Payout: ₹${o.businessPayout} | Status: ${o.status}</div>
+                <div style="margin-top:8px;">
+                    <button class="btn btn-green btn-sm" onclick="updOrder('${d.id}','confirmed')">Confirm</button>
+                    <button class="btn btn-blue btn-sm" onclick="updOrder('${d.id}','delivered')">Delivered</button>
+                </div>
+            </div>`;
+        }).join('');
+    });
+}
+window.updOrder = async function(id,status){ await db.collection('orders').doc(id).update({status}); toast('✅ Updated'); };
 </script>
 </body>
 </html>
