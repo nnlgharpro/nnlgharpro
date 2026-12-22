@@ -16,12 +16,14 @@ body { font-family: 'Inter', sans-serif; background: #0f0c29; color: #fff; paddi
 .tab { padding: 10px 18px; background: rgba(255,255,255,.05); border: none; border-radius: 10px; color: #fff; cursor: pointer; font-weight: 700; }
 .tab.active { background: linear-gradient(135deg,#FF6B35,#FF8C42); }
 .card { background: rgba(255,255,255,.04); border-radius: 14px; padding: 16px; margin-bottom: 12px; border-left: 4px solid #4ECDC4; }
-.card .row { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 13px; }
+.card.warn { border-left-color: #FFD93D; }
+.card .row { display: flex; justify-content: space-between; margin-bottom: 6px; font-size: 13px; gap: 10px; flex-wrap: wrap; }
 .card .actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 .btn { padding: 8px 14px; border: none; border-radius: 8px; cursor: pointer; font-weight: 700; font-size: 12px; }
 .btn-green { background: #25D366; color: #fff; }
 .btn-blue { background: #4ECDC4; color: #000; }
 .btn-red { background: #FF4757; color: #fff; }
+.btn-yellow { background: #FFD93D; color: #000; }
 .login-box { max-width: 350px; margin: 100px auto; background: rgba(255,255,255,.05); padding: 30px; border-radius: 20px; text-align: center; }
 .login-box input { width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #fff; }
 .login-box button { width: 100%; padding: 12px; background: #FF6B35; border: none; border-radius: 10px; color: #fff; font-weight: 700; cursor: pointer; }
@@ -31,6 +33,14 @@ body { font-family: 'Inter', sans-serif; background: #0f0c29; color: #fff; paddi
 .stat { background: rgba(255,255,255,.05); border-radius: 12px; padding: 14px; text-align: center; }
 .stat .num { font-size: 22px; font-weight: 800; color: #4ECDC4; }
 .stat .label { font-size: 11px; color: rgba(255,255,255,.5); }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 12px; font-size: 10px; font-weight: 800; }
+.badge-pending { background: rgba(255,217,61,.15); color: #FFD93D; }
+.badge-active { background: rgba(78,205,196,.15); color: #4ECDC4; }
+.badge-inactive { background: rgba(255,71,87,.15); color: #FF4757; }
+.prod-item { font-size: 12px; color: rgba(255,255,255,.7); margin-top: 4px; }
+.form-group { margin-bottom: 12px; }
+.form-group label { font-size: 11px; font-weight: 700; color: rgba(255,255,255,.5); display: block; margin-bottom: 6px; text-transform: uppercase; }
+.form-group input, .form-group textarea { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #fff; font-size: 13px; outline: none; }
 </style>
 </head>
 <body>
@@ -41,9 +51,10 @@ body { font-family: 'Inter', sans-serif; background: #0f0c29; color: #fff; paddi
     <div class="login-box">
         <h2 style="margin-bottom:15px;">🔐 Admin Login</h2>
         <input type="email" id="adminEmail" placeholder="Admin Email">
-        <input type="password" id="adminPass" placeholder="Password">
+        <input type="password" id="adminPass" placeholder="Password (min 8 chars)">
         <button onclick="adminLogin()">Login</button>
         <div id="loginError" style="color:#FF4757;font-size:12px;margin-top:8px;"></div>
+        <p style="font-size:10px;color:rgba(255,255,255,.3);margin-top:12px;">🔒 Only authorized admin can access</p>
     </div>
 </div>
 
@@ -57,12 +68,30 @@ body { font-family: 'Inter', sans-serif; background: #0f0c29; color: #fff; paddi
         <div class="summary" id="summaryDiv"></div>
         <div class="tabs">
             <button class="tab active" onclick="switchTab('orders', this)">Orders</button>
+            <button class="tab" onclick="switchTab('manual', this)">Manual Leads</button>
             <button class="tab" onclick="switchTab('businesses', this)">Businesses</button>
             <button class="tab" onclick="switchTab('settlements', this)">Settlements</button>
+            <button class="tab" onclick="switchTab('broadcast', this)">Broadcast</button>
         </div>
         <div id="tab-orders"></div>
+        <div id="tab-manual" class="hidden"></div>
         <div id="tab-businesses" class="hidden"></div>
         <div id="tab-settlements" class="hidden"></div>
+        <div id="tab-broadcast" class="hidden">
+            <div class="card" style="max-width:600px;">
+                <div style="font-size:15px;font-weight:800;color:#FF6B35;margin-bottom:12px;">📢 Broadcast Message (Customer App Banner)</div>
+                <div class="form-group">
+                    <label>Message (links automatically clickable ho jayenge)</label>
+                    <textarea id="broadcastMsg" rows="4" placeholder="Jaise: 🎉 NnlGharPro Launch Offer! Aaj order karein aur paayein instant discount. Details: https://wa.me/919588562553"></textarea>
+                </div>
+                <div style="font-size:11px;color:rgba(255,255,255,.5);margin-bottom:10px;">
+                    Tip: Message mein `https://` se link daalein to app mein wo automatically clickable ban jayega.
+                </div>
+                <button class="btn btn-green" onclick="saveBroadcast()" style="width:100%;padding:12px;font-size:14px;">Save & Send Broadcast</button>
+                <button class="btn btn-red" onclick="clearBroadcast()" style="width:100%;padding:10px;margin-top:8px;">Clear Broadcast (Banner Hatao)</button>
+                <div id="broadcastCurrent" style="margin-top:14px;padding:10px;background:rgba(78,205,196,.08);border-radius:8px;font-size:12px;color:rgba(255,255,255,.7);"></div>
+            </div>
+        </div>
     </div>
 </div>
 
@@ -86,29 +115,58 @@ const auth = firebase.auth();
 function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 3000); }
 
 window.adminLogin = async function() {
-    const email = document.getElementById('adminEmail').value.trim(), pass = document.getElementById('adminPass').value.trim();
+    const email = document.getElementById('adminEmail').value.trim();
+    const pass = document.getElementById('adminPass').value.trim();
+    const errEl = document.getElementById('loginError');
+    errEl.textContent = '';
+    if (email !== ADMIN_EMAIL) { errEl.textContent = '❌ Unauthorized email'; return; }
+    if (pass.length < 8) { errEl.textContent = '❌ Password min 8 chars required'; return; }
     try {
         const cred = await auth.signInWithEmailAndPassword(email, pass);
-        if (cred.user.email !== ADMIN_EMAIL) { await auth.signOut(); document.getElementById('loginError').textContent = '❌ Not admin'; return; }
+        if (cred.user.email !== ADMIN_EMAIL) { await auth.signOut(); errEl.textContent = '❌ Unauthorized access'; return; }
         initAdmin();
-    } catch (e) { document.getElementById('loginError').textContent = '❌ ' + e.message; }
+    } catch (e) { errEl.textContent = '❌ ' + e.message; }
 };
 window.adminLogout = function() { auth.signOut(); location.reload(); };
 auth.onAuthStateChanged(user => { if (user && user.email === ADMIN_EMAIL) initAdmin(); });
 
-let allOrders = [], allBusinesses = [];
+let adminInitialized = false;
+let allOrders = [], allBusinesses = [], allManual = [];
 
 function initAdmin() {
+    if (adminInitialized) return;
+    adminInitialized = true;
     document.getElementById('loginDiv').classList.add('hidden');
     document.getElementById('adminPanel').classList.remove('hidden');
+
     db.collection('orders').orderBy('createdAt', 'desc').onSnapshot(snap => {
         allOrders = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         renderOrders(); renderSummary(); renderSettlements();
+    });
+    db.collection('manual_orders').orderBy('createdAt', 'desc').onSnapshot(snap => {
+        allManual = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderManualLeads(); renderSummary();
     });
     db.collection('business_providers').onSnapshot(snap => {
         allBusinesses = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         renderBusinesses();
     });
+    db.collection('broadcast').doc('current').onSnapshot(doc => {
+        const box = document.getElementById('broadcastCurrent');
+        if (doc.exists && doc.data().message) {
+            document.getElementById('broadcastMsg').value = doc.data().message;
+            box.innerHTML = `✅ Currently active broadcast: <br><strong>${doc.data().message}</strong>`;
+        } else {
+            document.getElementById('broadcastMsg').value = '';
+            box.innerHTML = '⚠️ No broadcast set currently.';
+        }
+    });
+}
+
+function itemsToText(items) {
+    if (!items) return 'N/A';
+    if (Array.isArray(items)) return items.map(i => `${i.name} x${i.qty || 1} (@₹${i.price || 0})`).join(', ');
+    return String(items);
 }
 
 function renderSummary() {
@@ -116,9 +174,10 @@ function renderSummary() {
     const totalAmount = allOrders.reduce((s, o) => s + (o.totalAmount || 0), 0);
     const totalCommission = allOrders.reduce((s, o) => s + (o.commissionAmount || 0), 0);
     const pendingSettle = allOrders.filter(o => o.settlementStatus === 'pending').reduce((s, o) => s + (o.businessPayout || 0), 0);
+    const manualLeads = allManual.length;
     document.getElementById('summaryDiv').innerHTML = `
-        <div class="stat"><div class="num">${totalOrders}</div><div class="label">Total Orders</div></div>
-        <div class="stat"><div class="num">₹${totalAmount}</div><div class="label">Total Amount</div></div>
+        <div class="stat"><div class="num">${totalOrders}</div><div class="label">Paid Orders</div></div>
+        <div class="stat"><div class="num">${manualLeads}</div><div class="label">Manual Leads</div></div>
         <div class="stat"><div class="num">₹${totalCommission}</div><div class="label">Commission (7%)</div></div>
         <div class="stat"><div class="num">₹${pendingSettle}</div><div class="label">Pending Payout</div></div>
     `;
@@ -130,7 +189,7 @@ function renderOrders() {
             <div class="row"><strong>${o.businessName}</strong><span style="color:#FFD93D;">₹${o.totalAmount}</span></div>
             <div class="row"><span>👤 ${o.customerName} (${o.customerPhone})</span><span>📅 ${o.createdAt?.toDate().toLocaleString() || 'N/A'}</span></div>
             <div class="row"><span>📍 ${o.customerAddress}</span></div>
-            <div class="row"><span>🍽️ ${o.items}</span></div>
+            <div class="row"><span>🍽️ ${itemsToText(o.items)}</span></div>
             <div class="row"><span style="color:#4ECDC4;">Commission: ₹${o.commissionAmount} | Payout: ₹${o.businessPayout}</span></div>
             <div class="row"><span>Status: <b>${o.status}</b> | Settlement: <b>${o.settlementStatus}</b></span></div>
             <div class="actions">
@@ -139,25 +198,50 @@ function renderOrders() {
                 <button class="btn btn-red" onclick="deleteOrder('${o.id}')">Delete</button>
             </div>
         </div>
-    `).join('') : '<p style="color:rgba(255,255,255,.5);">Koi order nahi hai.</p>';
+    `).join('') : '<p style="color:rgba(255,255,255,.5);">Koi paid order nahi hai.</p>';
+}
+
+function renderManualLeads() {
+    document.getElementById('tab-manual').innerHTML = allManual.length ? allManual.map(m => `
+        <div class="card warn">
+            <div class="row"><strong>${m.businessName}</strong><span class="badge badge-pending">UNREGISTERED LEAD</span></div>
+            <div class="row"><span>👤 ${m.customerName} (${m.customerPhone})</span><span>📅 ${m.createdAt?.toDate().toLocaleString() || 'N/A'}</span></div>
+            <div class="row"><span>📍 ${m.customerAddress}</span></div>
+            <div class="row"><span>🍽️ ${m.items}</span></div>
+            <div class="row"><span>💰 ${m.amount ? '₹' + m.amount : 'Amount not specified'}</span></div>
+            <div class="actions">
+                <button class="btn btn-green" onclick="callBusiness('${m.id}')"><i class="fab fa-whatsapp"></i> WhatsApp Customer</button>
+                <button class="btn btn-yellow" onclick="openAddBusinessWithData('${(m.businessName||'').replace(/'/g,"\\'")}', '${m.placeId}')">Convert to Registered</button>
+                <button class="btn btn-red" onclick="deleteManualLead('${m.id}')">Delete</button>
+            </div>
+        </div>
+    `).join('') : '<p style="color:rgba(255,255,255,.5);">Koi manual lead nahi hai.</p>';
 }
 
 function renderBusinesses() {
     document.getElementById('tab-businesses').innerHTML = `
-        <button class="btn btn-green" onclick="showAddBusiness()" style="margin-bottom:15px;">+ Add Business</button>
+        <button class="btn btn-green" onclick="showAddBusiness()" style="margin-bottom:15px;">+ Add Business Manually</button>
         <div id="addBusinessForm" style="display:none;margin-bottom:15px;background:rgba(255,255,255,.05);padding:15px;border-radius:12px;">
             <input id="bPlaceId" placeholder="Place ID (Google)" style="width:100%;padding:10px;margin-bottom:8px;border-radius:8px;border:none;background:rgba(255,255,255,.1);color:#fff;">
             <input id="bName" placeholder="Business Name" style="width:100%;padding:10px;margin-bottom:8px;border-radius:8px;border:none;background:rgba(255,255,255,.1);color:#fff;">
             <input id="bPhone" placeholder="WhatsApp Number (10 digit)" style="width:100%;padding:10px;margin-bottom:8px;border-radius:8px;border:none;background:rgba(255,255,255,.1);color:#fff;">
             <input id="bUpi" placeholder="UPI ID (e.g. shop@okaxis)" style="width:100%;padding:10px;margin-bottom:8px;border-radius:8px;border:none;background:rgba(255,255,255,.1);color:#fff;">
             <input id="bCategory" placeholder="Category" style="width:100%;padding:10px;margin-bottom:8px;border-radius:8px;border:none;background:rgba(255,255,255,.1);color:#fff;">
-            <button class="btn btn-blue" onclick="addBusiness()">Save Business</button>
+            <button class="btn btn-blue" onclick="addBusiness()">Save & Activate Business</button>
         </div>
         ${allBusinesses.map(b => `
             <div class="card">
-                <div class="row"><strong>${b.name}</strong><span>${b.category || ''}</span></div>
+                <div class="row">
+                    <strong>${b.name}</strong>
+                    <span class="badge ${b.isActive ? 'badge-active' : 'badge-pending'}">${b.isActive ? 'ACTIVE' : 'PENDING'}</span>
+                </div>
                 <div class="row"><span>📱 ${b.phone}</span><span>💳 ${b.upiId || 'N/A'}</span></div>
-                <div class="row"><span>Place ID: ${b.id}</span></div>
+                <div class="row"><span>📂 ${b.category || 'N/A'}</span><span>Place ID: ${b.id}</span></div>
+                <div class="prod-item">🛍️ Products: ${(b.products && b.products.length) ? b.products.map(p=>`${p.name} (₹${p.price})`).join(', ') : 'None'}</div>
+                <div class="actions">
+                    ${!b.isActive ? `<button class="btn btn-green" onclick="activateBusiness('${b.id}')">Verify & Activate</button>` : ''}
+                    ${b.isActive ? `<button class="btn btn-red" onclick="deactivateBusiness('${b.id}')">Deactivate</button>` : ''}
+                </div>
             </div>
         `).join('')}
     `;
@@ -188,17 +272,59 @@ function renderSettlements() {
 window.switchTab = function(tab, el) {
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
     el.classList.add('active');
-    ['orders', 'businesses', 'settlements'].forEach(t => document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab));
+    ['orders', 'manual', 'businesses', 'settlements', 'broadcast'].forEach(t => document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab));
 };
 
+// BROADCAST SAVE
+window.saveBroadcast = async function() {
+    const msg = document.getElementById('broadcastMsg').value.trim();
+    if (!msg) { showToast('⚠️ Message likhein'); return; }
+    await db.collection('broadcast').doc('current').set({
+        message: msg,
+        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+    }, { merge: true });
+    showToast('✅ Broadcast saved & live!');
+};
+
+window.clearBroadcast = async function() {
+    if (!confirm('Broadcast banner hata dein?')) return;
+    await db.collection('broadcast').doc('current').delete();
+    showToast('✅ Broadcast cleared');
+};
+
+// ACTIONS
 window.forwardToBusiness = function(orderId) {
     const o = allOrders.find(x => x.id === orderId);
     if (!o) return;
     const business = allBusinesses.find(b => b.id === o.placeId);
     if (!business || !business.phone) { showToast('Business registered nahi hai ya phone nahi hai!'); return; }
-    const msg = `🛒 *New Order - NnlGharPro*%0A%0A*Customer:* ${o.customerName} (${o.customerPhone})%0A*Address:* ${o.customerAddress}%0A*Items:* ${o.items}%0A*Amount:* ₹${o.totalAmount}%0A*Your Payout (93%):* ₹${o.businessPayout}%0A*Payment:* Prepaid ✅%0A%0AKripya order confirm karein aur customer ko contact karein.`;
+    const msg = `🛒 *New Order - NnlGharPro*%0A%0A*Customer:* ${o.customerName} (${o.customerPhone})%0A*Address:* ${o.customerAddress}%0A*Items:* ${itemsToText(o.items)}%0A*Amount:* ₹${o.totalAmount}%0A*Your Payout (93%):* ₹${o.businessPayout}%0A*Payment:* Prepaid ✅%0A%0AKripya order confirm karein aur customer ko contact karein.`;
     window.open(`https://wa.me/91${business.phone}?text=${msg}`, '_blank');
     db.collection('orders').doc(orderId).update({ status: 'sent_to_business' });
+};
+
+window.callBusiness = function(manualId) {
+    const m = allManual.find(x => x.id === manualId);
+    if (!m) return;
+    const msg = `📦 *Manual Order Lead*%0A%0A*Business:* ${m.businessName}%0A*Customer:* ${m.customerName} (${m.customerPhone})%0A*Address:* ${m.customerAddress}%0A*Items:* ${m.items}%0A*Amount:* ${m.amount ? '₹' + m.amount : 'Not specified'}`;
+    window.open(`https://wa.me/919588562553?text=${msg}`, '_blank');
+};
+
+window.openAddBusinessWithData = function(name, placeId) {
+    document.getElementById('addBusinessForm').style.display = 'block';
+    document.getElementById('bName').value = name;
+    document.getElementById('bPlaceId').value = placeId;
+};
+
+window.deleteManualLead = async function(id) { if (confirm('Delete manual lead?')) await db.collection('manual_orders').doc(id).delete(); };
+
+window.activateBusiness = async function(id) {
+    await db.collection('business_providers').doc(id).update({ isActive: true });
+    showToast('✅ Business activated!');
+};
+window.deactivateBusiness = async function(id) {
+    await db.collection('business_providers').doc(id).update({ isActive: false });
+    showToast('⚠️ Business deactivated');
 };
 
 window.markSettled = async function(orderId) {
@@ -214,9 +340,9 @@ window.showAddBusiness = function() { document.getElementById('addBusinessForm')
 window.addBusiness = async function() {
     const placeId = document.getElementById('bPlaceId').value.trim(), name = document.getElementById('bName').value.trim(), phone = document.getElementById('bPhone').value.trim(), upiId = document.getElementById('bUpi').value.trim(), category = document.getElementById('bCategory').value.trim();
     if (!placeId || !name || !phone) { showToast('PlaceId, Name, Phone zaroori hai!'); return; }
-    await db.collection('business_providers').doc(placeId).set({ name, phone, upiId, category, commissionRate: 0.07, isActive: true, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
+    await db.collection('business_providers').doc(placeId).set({ name, phone, upiId, category, commissionRate: 0.07, isActive: true, createdAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
     document.getElementById('addBusinessForm').style.display = 'none';
-    showToast('✅ Business added!');
+    showToast('✅ Business added & activated!');
 };
 </script>
 </body>
