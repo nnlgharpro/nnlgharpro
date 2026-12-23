@@ -165,7 +165,7 @@ function initAdmin() {
 
 function itemsToText(items) {
     if (!items) return 'N/A';
-    if (Array.isArray(items)) return items.map(i => `${i.name} x${i.qty || 1} (@₹${i.price || 0})`).join(', ');
+    if (Array.isArray(items)) return items.map(i => `${i.name} x${i.qty || 1} (@₹${i.price || 0})${i.condition ? ' ['+i.condition+']' : ''}`).join(', ');
     return String(items);
 }
 
@@ -191,7 +191,7 @@ function renderOrders() {
             <div class="row"><span>📍 ${o.customerAddress}</span></div>
             <div class="row"><span>🍽️ ${itemsToText(o.items)}</span></div>
             <div class="row"><span style="color:#4ECDC4;">Commission: ₹${o.commissionAmount} | Payout: ₹${o.businessPayout}</span></div>
-            <div class="row"><span>Status: <b>${o.status}</b> | Settlement: <b>${o.settlementStatus}</b></span></div>
+            <div class="row"><span>Status: <b>${o.status}</b> | Settlement: <b>${o.settlementStatus}</b>${o.source ? ' | Source: '+o.source : ''}</span></div>
             <div class="actions">
                 <button class="btn btn-green" onclick="forwardToBusiness('${o.id}')"><i class="fab fa-whatsapp"></i> Forward to Business</button>
                 ${o.settlementStatus === 'pending' ? `<button class="btn btn-blue" onclick="markSettled('${o.id}')">Mark Settled</button>` : ''}
@@ -224,6 +224,7 @@ function renderBusinesses() {
         <div id="addBusinessForm" style="display:none;margin-bottom:15px;background:rgba(255,255,255,.05);padding:15px;border-radius:12px;">
             <input id="bPlaceId" placeholder="Place ID (Google)" style="width:100%;padding:10px;margin-bottom:8px;border-radius:8px;border:none;background:rgba(255,255,255,.1);color:#fff;">
             <input id="bName" placeholder="Business Name" style="width:100%;padding:10px;margin-bottom:8px;border-radius:8px;border:none;background:rgba(255,255,255,.1);color:#fff;">
+            <input id="bAddress" placeholder="Shop Address" style="width:100%;padding:10px;margin-bottom:8px;border-radius:8px;border:none;background:rgba(255,255,255,.1);color:#fff;">
             <input id="bPhone" placeholder="WhatsApp Number (10 digit)" style="width:100%;padding:10px;margin-bottom:8px;border-radius:8px;border:none;background:rgba(255,255,255,.1);color:#fff;">
             <input id="bUpi" placeholder="UPI ID (e.g. shop@okaxis)" style="width:100%;padding:10px;margin-bottom:8px;border-radius:8px;border:none;background:rgba(255,255,255,.1);color:#fff;">
             <input id="bCategory" placeholder="Category" style="width:100%;padding:10px;margin-bottom:8px;border-radius:8px;border:none;background:rgba(255,255,255,.1);color:#fff;">
@@ -236,8 +237,9 @@ function renderBusinesses() {
                     <span class="badge ${b.isActive ? 'badge-active' : 'badge-pending'}">${b.isActive ? 'ACTIVE' : 'PENDING'}</span>
                 </div>
                 <div class="row"><span>📱 ${b.phone}</span><span>💳 ${b.upiId || 'N/A'}</span></div>
+                <div class="row"><span>📍 ${b.address || 'N/A'}</span></div>
                 <div class="row"><span>📂 ${b.category || 'N/A'}</span><span>Place ID: ${b.id}</span></div>
-                <div class="prod-item">🛍️ Products: ${(b.products && b.products.length) ? b.products.map(p=>`${p.name} (₹${p.price})`).join(', ') : 'None'}</div>
+                <div class="prod-item">🛍️ Products: ${(b.products && b.products.length) ? b.products.map(p=>`${p.name} (₹${p.price})${p.qty ? ' - Stock: '+p.qty : ''}${p.condition ? ' ['+p.condition+']' : ''}`).join(', ') : 'None'}</div>
                 <div class="actions">
                     ${!b.isActive ? `<button class="btn btn-green" onclick="activateBusiness('${b.id}')">Verify & Activate</button>` : ''}
                     ${b.isActive ? `<button class="btn btn-red" onclick="deactivateBusiness('${b.id}')">Deactivate</button>` : ''}
@@ -338,9 +340,9 @@ window.deleteOrder = async function(orderId) { if (confirm('Delete karein?')) aw
 
 window.showAddBusiness = function() { document.getElementById('addBusinessForm').style.display = 'block'; };
 window.addBusiness = async function() {
-    const placeId = document.getElementById('bPlaceId').value.trim(), name = document.getElementById('bName').value.trim(), phone = document.getElementById('bPhone').value.trim(), upiId = document.getElementById('bUpi').value.trim(), category = document.getElementById('bCategory').value.trim();
+    const placeId = document.getElementById('bPlaceId').value.trim(), name = document.getElementById('bName').value.trim(), phone = document.getElementById('bPhone').value.trim(), upiId = document.getElementById('bUpi').value.trim(), category = document.getElementById('bCategory').value.trim(), address = document.getElementById('bAddress').value.trim();
     if (!placeId || !name || !phone) { showToast('PlaceId, Name, Phone zaroori hai!'); return; }
-    await db.collection('business_providers').doc(placeId).set({ name, phone, upiId, category, commissionRate: 0.07, isActive: true, createdAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+    await db.collection('business_providers').doc(placeId).set({ name, address, phone, upiId, category, commissionRate: 0.07, isActive: true, createdAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
     document.getElementById('addBusinessForm').style.display = 'none';
     showToast('✅ Business added & activated!');
 };
