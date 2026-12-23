@@ -99,8 +99,6 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
 .footer-links a:hover { color: #4ECDC4; }
 .footer .contact-info { margin-top: 12px; font-size: 11px; color: rgba(255,255,255,0.4); }
 .footer .contact-info a { color: #4ECDC4; text-decoration: none; }
-
-/* INSURANCE GRID */
 .ins-category { margin-bottom: 14px; }
 .ins-cat-title { font-size: 12px; font-weight: 800; color: #4ECDC4; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 4px; }
 .ins-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -108,12 +106,7 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
 .ins-card:hover { border-color: #4ECDC4; background: rgba(78,205,196,.1); transform: translateY(-2px); }
 .ins-icon { font-size: 22px; margin-bottom: 4px; display: block; }
 .ins-name { font-size: 10px; font-weight: 700; color: #fff; line-height: 1.2; }
-
-/* iOS DOWNLOAD GATE */
-#iosGate {
-    position: fixed; inset: 0; z-index: 99999; background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
-    display: none; flex-direction: column; justify-content: center; align-items: center; padding: 24px; text-align: center;
-}
+#iosGate { position: fixed; inset: 0; z-index: 99999; background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); display: none; flex-direction: column; justify-content: center; align-items: center; padding: 24px; text-align: center; }
 #iosGate .gate-logo { font-size: 28px; font-weight: 900; background: linear-gradient(135deg,#FF6B35,#FFD93D); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 14px; }
 #iosGate .gate-title { font-size: 20px; font-weight: 800; margin-bottom: 8px; }
 #iosGate .gate-sub { font-size: 13px; color: rgba(255,255,255,.65); line-height: 1.6; margin-bottom: 22px; max-width: 340px; }
@@ -121,7 +114,6 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
 #iosGate .dl-btn { background: linear-gradient(135deg,#FF6B35,#FF8C42); color: #fff; }
 #iosGate .web-btn { background: rgba(255,255,255,.06); color: #4ECDC4; border: 1px solid rgba(78,205,196,.3); font-size: 13px; padding: 12px; }
 #iosGate .gate-note { font-size: 11px; color: rgba(255,255,255,.4); margin-top: 10px; }
-
 @media (max-width:600px) {
     .service-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .service-btn { min-height: 70px; padding: 12px 2px; font-size: 9px; }
@@ -136,9 +128,9 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
     <div class="gate-logo">🏠 NnlGharPro</div>
     <div class="gate-title">Download NnlGharPro App</div>
     <div class="gate-sub">Best experience ke liye NnlGharPro app download karein. Order, Recharge aur Insurance sab kuch ek app mein!</div>
-    <button class="gate-btn dl-btn" onclick="goToAppDownload()"><i class="fab fa-apple"></i> Download App for iOS</button>
+    <button class="gate-btn dl-btn" onclick="goToAppDownload()"><i class="fab fa-google-play"></i> Download NnlGharPro App</button>
     <button class="gate-btn web-btn" onclick="continueInBrowser()">Continue in Browser</button>
-    <div class="gate-note">iOS 15+ supported • Free Download</div>
+    <div class="gate-note">Play Store available • iOS coming soon</div>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -204,13 +196,13 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
         <div class="service-btn s-health" onclick="handleCategoryClick('Health & Wellness')"><i class="fas fa-heartbeat"></i> Health</div>
         <div class="service-btn s-gift" onclick="handleCategoryClick('Gift Cards')"><i class="fas fa-gift"></i> Gift Cards</div>
         <div class="service-btn s-food-restaurant" onclick="handleCategoryClick('Food & Restaurant')"><i class="fas fa-utensils"></i> Food</div>
-        <div class="service-btn s-mobility" onclick="handleCategoryClick('Mobility & Taxi')"><i class="fas fa-taxi"></i> Taxi</div>
+        <div class="service-btn s-mobility" onclick="openAffiliateLink('https://kiwitaxi.tp.st/pStXEaav')"><i class="fas fa-taxi"></i> Taxi</div>
         <div class="service-btn s-financial" onclick="handleCategoryClick('Financial Services')"><i class="fas fa-chart-line"></i> Finance</div>
-        <div class="service-btn s-cinema" onclick="handleCategoryClick('Cinema')"><i class="fas fa-film"></i> Cinema</div>
+        <div class="service-btn s-cinema" onclick="openAffiliateLink('https://clnk.in/Fjeo')"><i class="fas fa-film"></i> Cinema</div>
         <div class="service-btn s-mobile-deals" onclick="handleCategoryClick('Mobile Deals')"><i class="fas fa-mobile-screen"></i> Mobile Deals</div>
         <div class="service-btn s-lab" onclick="handleCategoryClick('Lab')"><i class="fas fa-flask"></i> Lab</div>
         <div class="service-btn s-school" onclick="handleCategoryClick('School')"><i class="fas fa-school"></i> School</div>
-        <div class="service-btn s-hotel" onclick="handleCategoryClick('Hotel')"><i class="fas fa-hotel"></i> Hotel</div>
+        <div class="service-btn s-hotel" onclick="openAffiliateLink('https://klook.tp.st/A2w9Daf5')"><i class="fas fa-hotel"></i> Hotel</div>
         <div class="service-btn s-insurance" onclick="openInsuranceSection()"><i class="fas fa-shield-alt"></i> Insurance</div>
         <div class="service-btn s-immigration" onclick="handleCategoryClick('Immigration')"><i class="fas fa-passport"></i> Immigration</div>
         <div class="service-btn s-services" onclick="handleCategoryClick('Services')"><i class="fas fa-tools"></i> Services</div>
@@ -339,6 +331,9 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
 <script>
 const WORKER_URL = 'https://nnlgharpro-backend.nnlgharpro.workers.dev';
+const PLAY_STORE_LINK = 'https://play.google.com/store/apps/details?id=com.mycompagaganjeetsinghny.nnlgharpro';
+const APP_STORE_LINK = '';
+
 const firebaseConfig = {
     apiKey: "AIzaSyCBa8UmWUB-djAksNNvp14qoCY2y0HISoE",
     authDomain: "gharproindia.firebaseapp.com",
@@ -363,8 +358,14 @@ function initIOSGate() {
     }
 }
 window.goToAppDownload = function() {
-    const APP_STORE_URL = 'https://apps.apple.com/';
-    window.location.href = APP_STORE_URL;
+    if (isIOSDevice() && APP_STORE_LINK) {
+        window.location.href = APP_STORE_LINK;
+    } else if (isIOSDevice() && !APP_STORE_LINK) {
+        showToast('ℹ️ iOS app coming soon. Continue in browser.', true);
+        return;
+    } else {
+        window.location.href = PLAY_STORE_LINK;
+    }
 };
 window.continueInBrowser = function() {
     localStorage.setItem('nnl_ios_bypass', '1');
@@ -414,6 +415,13 @@ function updateDateTime() { const now = new Date(); document.getElementById('cur
 function updateWeather() { const data = [{ icon: '☀️', temp: 32 }, { icon: '⛅', temp: 28 }, { icon: '🌤️', temp: 30 }]; const w = data[Math.floor(Math.random() * data.length)]; document.getElementById('weatherIcon').textContent = w.icon; document.getElementById('weatherTemp').textContent = w.temp + '°C'; }
 async function loadBroadcast() { try { const doc = await db.collection('broadcast').doc('current').get(); if (doc.exists && doc.data().message) { document.getElementById('broadcastMessage').innerHTML = doc.data().message.replace(/(https?:\/\/[^\s]+)/g, url => `<a href="${url}" target="_blank">${url}</a>`); document.getElementById('broadcastBanner').classList.add('show'); } } catch (e) {} }
 window.closeBroadcast = function() { document.getElementById('broadcastBanner').classList.remove('show'); };
+
+// AFFILIATE LINK OPENER (Taxi/Hotel/Cinema)
+window.openAffiliateLink = function(url) {
+    if (!currentUser) { showToast('Please login first!', true); return; }
+    window.open(url, '_blank');
+    showToast('ℹ️ Booking page khul raha hai...');
+};
 
 // AREA / PINCODE
 window.checkPincodeArea = function() {
@@ -516,10 +524,8 @@ window.selectBusiness = async function(placeId, name, address) {
     const doc = await db.collection('business_providers').doc(placeId).get();
     
     if (doc.exists && doc.data().isActive && doc.data().products && doc.data().products.length > 0) {
-        // Registered business with products → Order with product prices
         openOrderForm(placeId, name, address, doc.data().products, doc.data().ownerUid || null);
     } else {
-        // Unregistered or no products → Manual order (WhatsApp only, no order payment)
         openManualOrderForm(placeId, name, address);
     }
 };
@@ -532,15 +538,17 @@ function openOrderForm(placeId, businessName, businessAddress, products, bizOwne
         productsHtml = `
             <div style="background:rgba(255,255,255,.03); border-radius:10px; padding:10px; margin-bottom:10px;">
                 <div style="font-size:11px; font-weight:700; color:#4ECDC4; margin-bottom:8px;">Select Products:</div>
-                ${products.map((p, i) => `
-                    <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,.05);">
-                        <label style="font-size:13px; display:flex; align-items:center; gap:8px; cursor:pointer;">
-                            <input type="checkbox" class="prod-check" data-index="${i}" onchange="recalcTotal()" style="width:16px; height:16px;">
-                            ${p.name} - <strong style="color:#FFD93D;">₹${p.price}</strong>
+                ${products.map((p, i) => {
+                    const out = Number(p.qty) <= 0;
+                    return `
+                    <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,.05); ${out ? 'opacity:.45;' : ''}">
+                        <label style="font-size:13px; display:flex; align-items:center; gap:8px; cursor:${out ? 'not-allowed' : 'pointer'};">
+                            <input type="checkbox" class="prod-check" data-index="${i}" ${out ? 'disabled' : ''} onchange="recalcTotal()" style="width:16px; height:16px;">
+                            <span>${p.name} <small style="color:rgba(255,255,255,.55);">(${p.condition || 'New'})</small> - <strong style="color:#FFD93D;">₹${p.price}</strong> ${out ? '<span style="color:#FF4757; font-weight:800;">OUT</span>' : `<small style="color:rgba(255,255,255,.45);">Stock: ${p.qty}</small>`}</span>
                         </label>
-                        <input type="number" class="prod-qty" data-index="${i}" min="1" value="1" style="width:55px; padding:5px; border-radius:6px; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.05); color:#fff; text-align:center;" onchange="recalcTotal()">
-                    </div>
-                `).join('')}
+                        <input type="number" class="prod-qty" data-index="${i}" min="1" max="${p.qty || 1}" value="1" ${out ? 'disabled' : ''} style="width:55px; padding:5px; border-radius:6px; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.05); color:#fff; text-align:center;" onchange="recalcTotal()">
+                    </div>`;
+                }).join('')}
             </div>
         `;
     }
@@ -574,7 +582,9 @@ window.recalcTotal = function() {
     let total = 0;
     checks.forEach((c, i) => {
         if (c.checked && currentOrderProducts[i]) {
-            const q = parseFloat(qtys[i].value) || 1;
+            const maxStock = Number(currentOrderProducts[i].qty) || 0;
+            let q = parseFloat(qtys[i].value) || 1;
+            if (q > maxStock) { q = maxStock; qtys[i].value = maxStock; }
             total += currentOrderProducts[i].price * q;
         }
     });
@@ -599,13 +609,18 @@ window.submitOrder = async function(placeId, businessName, bizOwnerUid) {
     checks.forEach((c, i) => {
         if (c.checked && currentOrderProducts[i]) {
             const q = parseInt(qtys[i].value) || 1;
-            selectedItems.push({ name: currentOrderProducts[i].name, price: currentOrderProducts[i].price, qty: q });
+            selectedItems.push({
+                name: currentOrderProducts[i].name,
+                price: currentOrderProducts[i].price,
+                qty: q,
+                condition: currentOrderProducts[i].condition || 'New'
+            });
         }
     });
 
-    const itemsSummary = selectedItems.length > 0
-        ? selectedItems.map(i => `${i.name} x${i.qty} (@₹${i.price})`).join(', ')
-        : notes || 'Custom Order';
+    if (!selectedItems.length) { showToast('⚠️ Kam se kam 1 product select karein', true); return; }
+
+    const itemsSummary = selectedItems.map(i => `${i.name} x${i.qty} (@₹${i.price})`).join(', ');
 
     try {
         const orderRes = await fetch(`${WORKER_URL}/create-order`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ amount, receipt: 'order_' + Date.now() }) });
@@ -620,14 +635,24 @@ window.submitOrder = async function(placeId, businessName, bizOwnerUid) {
                 const businessPayout = Math.round(amount * 0.93);
                 await db.collection('orders').add({
                     placeId, businessName, customerName: name, customerPhone: phone, customerAddress: address,
-                    items: selectedItems.length ? selectedItems : [{ name: itemsSummary, price: amount, qty: 1 }],
-                    notes,
+                    items: selectedItems, notes,
                     totalAmount: amount, commissionRate: 0.07, commissionAmount, businessPayout,
                     paymentMode: 'Prepaid', paymentId: response.razorpay_payment_id, razorpayOrderId: orderData.order_id,
                     settlementStatus: 'pending', status: 'new', userId: currentUser.uid, userEmail: currentUser.email,
                     businessProviderUid: bizOwnerUid || null,
+                    source: 'app_search',
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
+
+                const newProds = currentOrderProducts.map(p => {
+                    const ordered = selectedItems.find(i => i.name === p.name);
+                    return ordered ? { ...p, qty: Math.max(0, Number(p.qty || 0) - ordered.qty) } : p;
+                });
+                try {
+                    await db.collection('business_providers').doc(placeId).update({ products: newProds });
+                    if (bizOwnerUid) await db.collection('providers').doc(bizOwnerUid).update({ products: newProds });
+                } catch(e) {}
+
                 const msg = `🛒 *New Order - NnlGharPro*%0A%0A*Business:* ${businessName}%0A*Customer:* ${name} (${phone})%0A*Address:* ${address}%0A*Items:* ${itemsSummary}%0A*Amount:* ₹${amount}%0A*Commission (7%):* ₹${commissionAmount}%0A*Payout (93%):* ₹${businessPayout}%0A*Payment ID:* ${response.razorpay_payment_id}`;
                 window.open(`https://wa.me/919588562553?text=${msg}`, '_blank');
                 document.getElementById('orderModal').remove();
@@ -639,7 +664,6 @@ window.submitOrder = async function(placeId, businessName, bizOwnerUid) {
     } catch (e) { showToast('❌ ' + e.message, true); }
 };
 
-// Manual Order Form for Unregistered Businesses (No order payment, only WhatsApp)
 function openManualOrderForm(placeId, businessName, businessAddress) {
     const html = `
         <div class="modal-overlay show" id="orderModal">
@@ -748,6 +772,18 @@ window.closeInfoModal = function() { document.getElementById('infoModal').classL
 
 function initDynamicStats() { const baseC = 10254, baseP = 512, baseB = 50891; const day = new Date().getDate(), hour = new Date().getHours(); document.getElementById('statCustomers').textContent = (baseC + (day * 37) + (hour * 3)).toLocaleString('en-IN') + '+'; document.getElementById('statProviders').textContent = (baseP + (day * 2)).toLocaleString('en-IN') + '+'; document.getElementById('statBookings').textContent = (baseB + (day * 121) + (hour * 15)).toLocaleString('en-IN') + '+'; }
 checkSession(); updateDateTime(); updateWeather(); initDynamicStats();
+</script>
+
+<!-- CUELINKS JAVASCRIPT (Auto-conversion for supported links) -->
+<script type='text/javascript'>
+      var cId = '304602';
+      (function(d, t) {
+        var s = document.createElement('script');
+        s.type = 'text/javascript';
+        s.async = true;
+        s.src = (document.location.protocol == 'https:' ? 'https://cdn0.cuelinks.com/js/' : 'http://cdn0.cuelinks.com/js/')  + 'cuelinksv2.js';
+        document.getElementsByTagName('body')[0].appendChild(s);
+      }());
 </script>
 </body>
 </html>
