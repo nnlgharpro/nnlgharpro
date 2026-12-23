@@ -2,102 +2,103 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NnlGharPro - Business Provider</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+<title>NnlGharPro - Shop Profile</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); color: #fff; padding: 15px; min-height: 100vh; }
-.container { max-width: 600px; margin: 0 auto; }
-.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-.logo { font-size: 22px; font-weight: 800; color: #4ECDC4; }
-.card { background: rgba(255,255,255,.04); border-radius: 14px; padding: 18px; margin-bottom: 14px; border: 1px solid rgba(255,255,255,.08); }
-.card-title { font-size: 15px; font-weight: 800; color: #FF6B35; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #0f0c29, #302b63, #24243e); color: #fff; min-height: 100vh; padding: 0 0 40px 0; }
+.wrap { max-width: 640px; margin: 0 auto; padding: 14px; }
+.topbar { display: flex; justify-content: space-between; align-items: center; padding: 10px 0 14px 0; }
+.brand { font-size: 20px; font-weight: 900; background: linear-gradient(135deg,#FF6B35,#FFD93D); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero { background: linear-gradient(135deg, rgba(255,107,53,.15), rgba(78,205,196,.1)); border: 1px solid rgba(255,107,53,.25); border-radius: 18px; padding: 20px; margin-bottom: 14px; }
+.hero h1 { font-size: 22px; font-weight: 900; margin-bottom: 6px; }
+.hero .cat { display: inline-block; background: rgba(78,205,196,.15); color: #4ECDC4; padding: 4px 12px; border-radius: 20px; font-size: 11px; font-weight: 800; margin-bottom: 8px; }
+.hero .addr { font-size: 12px; color: rgba(255,255,255,.6); }
+.sec-title { font-size: 15px; font-weight: 800; color: #FF6B35; margin: 14px 0 10px; display: flex; align-items: center; gap: 8px; }
+.prod { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 14px; margin-bottom: 10px; }
+.prod .top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.prod .name { font-size: 15px; font-weight: 800; }
+.prod .price { font-size: 16px; font-weight: 900; color: #FFD93D; white-space: nowrap; }
+.badge { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 10px; font-weight: 800; margin-top: 6px; }
+.b-new { background: rgba(37,211,102,.15); color: #25D366; }
+.b-open { background: rgba(255,217,61,.15); color: #FFD93D; }
+.b-refurb { background: rgba(78,205,196,.15); color: #4ECDC4; }
+.b-used { background: rgba(255,71,87,.15); color: #FF4757; }
+.prod .desc { font-size: 12px; color: rgba(255,255,255,.6); margin-top: 6px; line-height: 1.5; }
+.prod .stock { font-size: 11px; margin-top: 6px; color: rgba(255,255,255,.5); }
+.prod .stock.out { color: #FF4757; font-weight: 700; }
+.order-btn { width: 100%; padding: 16px; background: linear-gradient(135deg,#25D366,#128C7E); border: none; border-radius: 14px; color: #fff; font-weight: 900; font-size: 16px; cursor: pointer; margin-top: 16px; display: flex; align-items: center; justify-content: center; gap: 10px; }
+.order-btn:disabled { opacity: .5; cursor: not-allowed; }
+.note { font-size: 11px; color: rgba(255,255,255,.45); text-align: center; margin-top: 10px; line-height: 1.6; }
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.94); display: none; justify-content: center; align-items: center; z-index: 9999; padding: 16px; }
+.modal-overlay.show { display: flex; }
+.modal-box { background: #1a1a2e; padding: 22px; border-radius: 20px; max-width: 420px; width: 100%; max-height: 90vh; overflow-y: auto; border: 1px solid rgba(255,255,255,.08); }
+.m-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,.06); }
+.m-header h3 { font-size: 17px; display: flex; align-items: center; gap: 8px; }
+.close { background: none; border: none; color: rgba(255,255,255,.5); font-size: 22px; cursor: pointer; }
 .form-group { margin-bottom: 12px; }
 .form-group label { font-size: 11px; font-weight: 700; color: rgba(255,255,255,.5); display: block; margin-bottom: 6px; text-transform: uppercase; }
-.form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #fff; font-size: 14px; outline: none; }
-.btn { padding: 12px 18px; border: none; border-radius: 10px; cursor: pointer; font-weight: 800; font-size: 14px; }
-.btn-primary { width: 100%; background: linear-gradient(135deg,#FF6B35,#FF8C42); color: #fff; }
+.form-group input, .form-group textarea { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.04); color: #fff; font-size: 14px; outline: none; }
+.btn { padding: 12px 16px; border: none; border-radius: 10px; cursor: pointer; font-weight: 800; font-size: 14px; width: 100%; margin-top: 8px; }
 .btn-green { background: #25D366; color: #fff; }
+.btn-orange { background: linear-gradient(135deg,#FF6B35,#FF8C42); color: #fff; }
 .btn-blue { background: #4ECDC4; color: #000; }
-.btn-red { background: #FF4757; color: #fff; }
-.btn-sm { padding: 7px 12px; font-size: 12px; }
-.login-box { max-width: 360px; margin: 80px auto; background: rgba(255,255,255,.05); padding: 28px; border-radius: 20px; text-align: center; border: 1px solid rgba(255,255,255,.08); }
-.login-box input { width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #fff; }
-.login-box button { width: 100%; padding: 12px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; margin-bottom: 8px; }
-.hidden { display: none; }
-.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #000; padding: 12px 24px; border-radius: 30px; display: none; z-index: 10000; font-size: 13px; }
-.product-row { display: grid; grid-template-columns: 1fr 110px 40px; gap: 8px; margin-bottom: 8px; align-items: center; }
-.product-row input { padding: 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #fff; font-size: 13px; }
-.order-card { background: rgba(255,255,255,.03); border-radius: 12px; padding: 14px; margin-bottom: 10px; border-left: 3px solid #FF6B35; }
-.status-badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 10px; font-weight: 800; }
-.st-pending { background: rgba(255,217,61,.15); color: #FFD93D; }
-.st-verified { background: rgba(78,205,196,.15); color: #4ECDC4; }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,.92); padding: 12px 22px; border-radius: 30px; display: none; z-index: 10000; font-size: 13px; text-align: center; }
+.step-box { background: rgba(78,205,196,.1); border-left: 3px solid #4ECDC4; border-radius: 8px; padding: 12px; font-size: 12px; color: rgba(255,255,255,.8); line-height: 1.7; margin-bottom: 12px; }
+.download-box { background: rgba(255,107,53,.12); border: 1px solid rgba(255,107,53,.3); border-radius: 12px; padding: 14px; margin-bottom: 12px; text-align: center; }
+.download-box .dl-btn { display: block; width: 100%; padding: 13px; background: linear-gradient(135deg,#25D366,#128C7E); color: #fff; font-weight: 800; border-radius: 10px; text-decoration: none; margin-bottom: 8px; font-size: 14px; }
+.loader { text-align: center; padding: 40px 20px; color: rgba(255,255,255,.5); }
 </style>
 </head>
 <body>
+<div class="wrap">
+    <div class="topbar">
+        <div class="brand">🏠 NnlGharPro</div>
+        <div style="font-size:11px;color:rgba(255,255,255,.5);">Trusted Local Business</div>
+    </div>
+    <div id="shopContent"><div class="loader">⏳ Loading shop profile...</div></div>
+</div>
+
 <div class="toast" id="toast"></div>
 
-<!-- LOGIN / REGISTER -->
-<div id="authDiv">
-    <div class="login-box">
-        <h2 style="margin-bottom:6px;">🏪 Business Provider</h2>
-        <p style="font-size:12px;color:rgba(255,255,255,.5);margin-bottom:18px;">Register or login to manage your store</p>
-        <input type="email" id="provEmail" placeholder="Email Address">
-        <input type="password" id="provPass" placeholder="Password (min 6 chars)">
-        <button class="btn btn-primary" onclick="providerAuth(true)">Login</button>
-        <button class="btn btn-blue" onclick="providerAuth(false)">Create New Account</button>
-        <div id="authError" style="color:#FF4757;font-size:12px;margin-top:8px;"></div>
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+    <div class="modal-box">
+        <div class="m-header"><h3><i class="fas fa-lock"></i> Login to Order</h3><button class="close" onclick="closeLogin()">✕</button></div>
+        <div class="step-box">Order place karne ke liye login/signup zaroori hai. Aapka data safe hai.</div>
+        <div class="form-group"><label>Email</label><input type="email" id="loginEmail" placeholder="Email Address"></div>
+        <div class="form-group"><label>Password</label><input type="password" id="loginPass" placeholder="Min 6 chars"></div>
+        <button class="btn btn-orange" onclick="doLogin()">Login</button>
+        <button class="btn btn-blue" onclick="doSignup()">Create New Account</button>
+        <button class="btn" style="background:rgba(255,255,255,.08);color:#fff;" onclick="doGoogle()"><i class="fab fa-google" style="color:#EA4335;"></i> Continue with Google</button>
+        <div id="loginErr" style="color:#FF4757;font-size:12px;margin-top:8px;text-align:center;"></div>
     </div>
 </div>
 
-<!-- PROVIDER DASHBOARD -->
-<div id="dashDiv" class="hidden">
-    <div class="container">
-        <div class="header">
-            <div class="logo">🏪 Provider Portal</div>
-            <button class="btn btn-red btn-sm" onclick="logoutProvider()">Logout</button>
-        </div>
+<!-- DOWNLOAD / GUIDE MODAL -->
+<div class="modal-overlay" id="dlModal">
+    <div class="modal-box">
+        <div class="m-header"><h3><i class="fas fa-mobile-alt"></i> Order karne se pehle</h3><button class="close" onclick="closeDl()">✕</button></div>
+        <div id="dlContent"></div>
+    </div>
+</div>
 
-        <!-- BUSINESS PROFILE -->
-        <div class="card">
-            <div class="card-title"><i class="fas fa-store"></i> Business Profile</div>
-            <div class="form-group"><label>Business Name</label><input id="bizName" placeholder="e.g. Sharma Restaurant"></div>
-            <div class="form-group"><label>Google Place ID (App Search ke liye zaroori)</label><input id="bizPlaceId" placeholder="ChIJ... (app search mein se copy karein)"></div>
-            <div class="form-group"><label>WhatsApp Number (10 digit)</label><input id="bizPhone" maxlength="10" placeholder="9876543210"></div>
-            <div class="form-group"><label>UPI ID (Payout ke liye)</label><input id="bizUpi" placeholder="shop@okaxis"></div>
-            <div class="form-group"><label>Category</label>
-                <select id="bizCategory">
-                    <option>Food & Restaurant</option><option>Grocery</option><option>Pharma</option>
-                    <option>Electronics</option><option>Fashion</option><option>Beauty & Personal Care</option>
-                    <option>Health & Wellness</option><option>Home Decor</option><option>Services</option>
-                </select>
-            </div>
-            <button class="btn btn-primary" onclick="saveProfile()">Save Profile</button>
-            <div id="statusBadge" style="margin-top:10px;"></div>
-        </div>
-
-        <!-- PRODUCTS / MENU -->
-        <div class="card">
-            <div class="card-title"><i class="fas fa-list"></i> Your Products / Menu & Prices</div>
-            <div id="productsList"></div>
-            <button class="btn btn-blue btn-sm" onclick="addProductRow()" style="margin-top:8px;">+ Add Product</button>
-            <button class="btn btn-green" onclick="saveProducts()" style="width:100%;margin-top:10px;">Save Products</button>
-        </div>
-
-        <!-- ORDERS -->
-        <div class="card">
-            <div class="card-title"><i class="fas fa-shopping-bag"></i> Your Orders</div>
-            <div id="ordersList"><p style="font-size:12px;color:rgba(255,255,255,.5);">No orders yet.</p></div>
-        </div>
+<!-- ORDER MODAL (uses same flow as index) -->
+<div class="modal-overlay" id="orderModal">
+    <div class="modal-box">
+        <div class="m-header"><h3><i class="fas fa-shopping-bag"></i> Place Your Order</h3><button class="close" onclick="closeOrder()">✕</button></div>
+        <div id="orderContent"></div>
     </div>
 </div>
 
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <script>
+const WORKER_URL = 'https://nnlgharpro-backend.nnlgharpro.workers.dev';
 const firebaseConfig = {
     apiKey: "AIzaSyCBa8UmWUB-djAksNNvp14qoCY2y0HISoE",
     authDomain: "gharproindia.firebaseapp.com",
@@ -109,120 +110,234 @@ const firebaseConfig = {
 firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 const auth = firebase.auth();
-let currentUser = null, products = [];
+let bizData = null, bizId = null, products = [], currentUser = null;
 
-function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; setTimeout(()=>t.style.display='none',3000); }
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; setTimeout(()=>t.style.display='none',3500); }
 
-window.providerAuth = async function(isLogin){
-    const email=document.getElementById('provEmail').value.trim(), pass=document.getElementById('provPass').value.trim();
-    const err=document.getElementById('authError'); err.textContent='';
-    if(!email || pass.length<6){ err.textContent='Valid email aur min 6 char password daalein'; return; }
-    try{
-        if(isLogin) await auth.signInWithEmailAndPassword(email,pass);
-        else await auth.createUserWithEmailAndPassword(email,pass);
-    }catch(e){ err.textContent='❌ '+e.message; }
-};
-window.logoutProvider = function(){ auth.signOut(); location.reload(); };
-
-auth.onAuthStateChanged(async user=>{
-    if(!user) return;
-    currentUser = user;
-    document.getElementById('authDiv').classList.add('hidden');
-    document.getElementById('dashDiv').classList.remove('hidden');
-    await loadProfile();
-    loadOrders();
-});
-
-async function loadProfile(){
-    const snap = await db.collection('providers').doc(currentUser.uid).get();
-    if(snap.exists){
-        const d=snap.data();
-        document.getElementById('bizName').value=d.name||'';
-        document.getElementById('bizPlaceId').value=d.placeId||'';
-        document.getElementById('bizPhone').value=d.phone||'';
-        document.getElementById('bizUpi').value=d.upiId||'';
-        document.getElementById('bizCategory').value=d.category||'Food & Restaurant';
-        products = d.products || [];
-        const st = d.status || 'pending_verification';
-        document.getElementById('statusBadge').innerHTML = st==='verified'
-            ? `<span class="status-badge st-verified">✅ Verified & Live</span>`
-            : `<span class="status-badge st-pending">⏳ Pending Admin Verification</span>`;
+// Load business from query
+(async function init(){
+    const params = new URLSearchParams(location.search);
+    bizId = params.get('placeId');
+    if(!bizId){ document.getElementById('shopContent').innerHTML='<div class="loader">❌ Invalid shop link. Place ID missing.</div>'; return; }
+    try {
+        const doc = await db.collection('business_providers').doc(bizId).get();
+        if(!doc.exists){ document.getElementById('shopContent').innerHTML='<div class="loader">❌ Shop not found. Link galat hai ya shop abhi live nahi hai.</div>'; return; }
+        bizData = doc.data();
+        products = bizData.products || [];
+        renderShop();
+    } catch(e) {
+        document.getElementById('shopContent').innerHTML='<div class="loader">❌ Error loading shop: '+e.message+'</div>';
     }
-    renderProducts();
+})();
+
+function condBadge(c){
+    const map = { 'New':['b-new','🆕 New'], 'Open Box':['b-open','📦 Open Box'], 'Refurbished':['b-refurb','♻️ Refurbished'], 'Used':['b-used','🕒 Used'] };
+    const [cls, text] = map[c] || ['b-new','New'];
+    return `<span class="badge ${cls}">${text}</span>`;
 }
 
-window.saveProfile = async function(){
-    const name=document.getElementById('bizName').value.trim();
-    const placeId=document.getElementById('bizPlaceId').value.trim();
-    const phone=document.getElementById('bizPhone').value.trim();
-    const upiId=document.getElementById('bizUpi').value.trim();
-    const category=document.getElementById('bizCategory').value;
-    if(!name || !placeId || phone.length!==10){ toast('⚠️ Name, Place ID aur 10-digit phone zaroori hai'); return; }
-    await db.collection('providers').doc(currentUser.uid).set({
-        name, placeId, phone, upiId, category,
-        email: currentUser.email,
-        commissionRate: 0.07,
-        status: 'pending_verification',
-        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-    }, { merge: true });
-    // Also mirror to business_providers by placeId for app search
-    await db.collection('business_providers').doc(placeId).set({
-        name, phone, upiId, category, ownerUid: currentUser.uid,
-        commissionRate: 0.07, isActive: false, // Admin approve karega
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    }, { merge: true });
-    toast('✅ Profile saved! Admin verification ka wait karein.');
-    loadProfile();
-};
-
-function renderProducts(){
-    const box=document.getElementById('productsList');
-    box.innerHTML='';
-    if(!products.length){ box.innerHTML='<p style="font-size:12px;color:rgba(255,255,255,.4);margin-bottom:8px;">Koi product nahi. + Add Product dabayein.</p>'; }
-    products.forEach((p,i)=>{
-        const row=document.createElement('div'); row.className='product-row';
-        row.innerHTML = `
-            <input value="${(p.name||'').replace(/"/g,'&quot;')}" placeholder="Product name" onchange="updateProduct(${i},'name',this.value)">
-            <input type="number" value="${p.price||''}" placeholder="₹ Price" onchange="updateProduct(${i},'price',this.value)">
-            <button class="btn btn-red btn-sm" onclick="removeProduct(${i})">✕</button>
-        `;
-        box.appendChild(row);
-    });
-}
-window.addProductRow = function(){ products.push({name:'',price:''}); renderProducts(); };
-window.updateProduct = function(i, key, val){ products[i][key] = key==='price' ? parseFloat(val)||0 : val; };
-window.removeProduct = function(i){ products.splice(i,1); renderProducts(); };
-window.saveProducts = async function(){
-    const clean = products.filter(p=>p.name && p.price>0).map(p=>({name:p.name, price:Number(p.price)}));
-    await db.collection('providers').doc(currentUser.uid).update({ products: clean });
-    const placeId=document.getElementById('bizPlaceId').value.trim();
-    if(placeId){
-        await db.collection('business_providers').doc(placeId).update({ products: clean });
-    }
-    products=clean; renderProducts();
-    toast('✅ Products saved!');
-};
-
-function loadOrders(){
-    db.collection('orders').where('businessProviderUid','==',currentUser.uid).orderBy('createdAt','desc').onSnapshot(snap=>{
-        const box=document.getElementById('ordersList');
-        if(snap.empty){ box.innerHTML='<p style="font-size:12px;color:rgba(255,255,255,.5);">No orders yet.</p>'; return; }
-        box.innerHTML = snap.docs.map(d=>{
-            const o=d.data();
-            return `<div class="order-card">
-                <div style="display:flex;justify-content:space-between;"><strong>${o.customerName}</strong><span>₹${o.totalAmount}</span></div>
-                <div style="font-size:12px;color:rgba(255,255,255,.6);">📱 ${o.customerPhone} | 📍 ${o.customerAddress}</div>
-                <div style="font-size:12px;margin-top:4px;">${(o.items||[]).map(i=>`${i.name} x${i.qty||1}`).join(', ')}</div>
-                <div style="font-size:12px;color:#4ECDC4;margin-top:4px;">Your Payout: ₹${o.businessPayout} | Status: ${o.status}</div>
-                <div style="margin-top:8px;">
-                    <button class="btn btn-green btn-sm" onclick="updOrder('${d.id}','confirmed')">Confirm</button>
-                    <button class="btn btn-blue btn-sm" onclick="updOrder('${d.id}','delivered')">Delivered</button>
+function renderShop(){
+    const d = bizData;
+    const html = `
+        <div class="hero">
+            <div class="cat">${d.category || 'Business'}</div>
+            <h1>${d.name || 'Shop'}</h1>
+            <div class="addr">📍 ${d.address || 'Address not provided'}</div>
+        </div>
+        <div class="sec-title"><i class="fas fa-box"></i> Products (${products.length})</div>
+        ${products.length ? products.map(p => `
+            <div class="prod">
+                <div class="top">
+                    <div>
+                        <div class="name">${p.name}</div>
+                        ${condBadge(p.condition || 'New')}
+                    </div>
+                    <div class="price">₹${p.price}</div>
                 </div>
-            </div>`;
-        }).join('');
-    });
+                ${p.description ? `<div class="desc">${p.description}</div>` : ''}
+                <div class="stock ${Number(p.qty)<=0 ? 'out' : ''}">${Number(p.qty)>0 ? '✅ In Stock: '+p.qty+' available' : '❌ Out of Stock'}</div>
+            </div>
+        `).join('') : '<div class="note">Is shop ne abhi koi product add nahi kiya.</div>'}
+        <button class="order-btn" onclick="startOrderFlow()"><i class="fab fa-whatsapp"></i> Order Place Karein</button>
+        <div class="note">Order karne ke liye NnlGharPro app ya browser login zaroori hai.<br>Delivery & pickup shop handle karegi.</div>
+    `;
+    document.getElementById('shopContent').innerHTML = html;
 }
-window.updOrder = async function(id,status){ await db.collection('orders').doc(id).update({status}); toast('✅ Updated'); };
+
+auth.onAuthStateChanged(u => { currentUser = u; });
+
+window.startOrderFlow = function(){
+    // Step 1: Show app download / browser choice
+    const isAndroid = /Android/i.test(navigator.userAgent);
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    const playStoreLink = 'https://play.google.com/store/apps/details?id=com.mycompagaganjeetsinghny.nnlgharpro';
+
+    let dlHtml = '';
+    if(isAndroid){
+        dlHtml = `
+            <div class="download-box">
+                <div style="font-size:14px;font-weight:800;margin-bottom:8px;">📱 NnlGharPro App Download Karein</div>
+                <div style="font-size:12px;color:rgba(255,255,255,.65);margin-bottom:10px;">Fast & smooth order experience ke liye app install karein</div>
+                <a class="dl-btn" href="${playStoreLink}" target="_blank"><i class="fab fa-google-play"></i> Download from Play Store</a>
+                <button class="btn btn-blue" onclick="continueAfterDownload()">Continue in Browser</button>
+            </div>
+            <div class="step-box">
+                <strong>Kaise order karein:</strong><br>
+                1️⃣ Pincode daalein (jaise 123001)<br>
+                2️⃣ ${bizData.category} category tab select karein<br>
+                3️⃣ Apna item select karke order karein
+            </div>
+        `;
+    } else if(isIOS){
+        dlHtml = `
+            <div class="download-box">
+                <div style="font-size:14px;font-weight:800;margin-bottom:8px;">📱 iOS App Coming Soon</div>
+                <div style="font-size:12px;color:rgba(255,255,255,.65);margin-bottom:10px;">iPhone ke liye app jald hi aa raha hai. Tab tak browser mein order karein.</div>
+                <button class="btn btn-blue" onclick="continueAfterDownload()">Continue in Browser</button>
+            </div>
+            <div class="step-box">
+                <strong>Kaise order karein:</strong><br>
+                1️⃣ Pincode daalein (jaise 123001)<br>
+                2️⃣ ${bizData.category} category tab select karein<br>
+                3️⃣ Apna item select karke order karein
+            </div>
+        `;
+    } else {
+        // Desktop
+        continueAfterDownload();
+        return;
+    }
+    document.getElementById('dlContent').innerHTML = dlHtml;
+    document.getElementById('dlModal').classList.add('show');
+};
+
+window.closeDl = function(){ document.getElementById('dlModal').classList.remove('show'); };
+window.continueAfterDownload = function(){
+    document.getElementById('dlModal').classList.remove('show');
+    // Step 2: Login check
+    if(!currentUser){ document.getElementById('loginModal').classList.add('show'); return; }
+    openOrderModal();
+};
+
+window.closeLogin = function(){ document.getElementById('loginModal').classList.remove('show'); };
+window.doLogin = async function(){
+    const e=document.getElementById('loginEmail').value.trim(), p=document.getElementById('loginPass').value.trim();
+    try { await auth.signInWithEmailAndPassword(e,p); document.getElementById('loginModal').classList.remove('show'); openOrderModal(); }
+    catch(err){ document.getElementById('loginErr').textContent='❌ '+err.message; }
+};
+window.doSignup = async function(){
+    const e=document.getElementById('loginEmail').value.trim(), p=document.getElementById('loginPass').value.trim();
+    if(p.length<6){ document.getElementById('loginErr').textContent='Password min 6 chars'; return; }
+    try { await auth.createUserWithEmailAndPassword(e,p); document.getElementById('loginModal').classList.remove('show'); openOrderModal(); }
+    catch(err){ document.getElementById('loginErr').textContent='❌ '+err.message; }
+};
+window.doGoogle = async function(){
+    try { await auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); document.getElementById('loginModal').classList.remove('show'); openOrderModal(); }
+    catch(err){ document.getElementById('loginErr').textContent='❌ '+err.message; }
+};
+
+// ORDER MODAL
+function openOrderModal(){
+    const inStock = products.filter(p => Number(p.qty) > 0);
+    if(!inStock.length){ toast('❌ Koi product stock mein nahi hai'); return; }
+    const html = `
+        <div class="form-group"><label>Your Name</label><input type="text" id="oName" value="${currentUser.displayName||''}"></div>
+        <div class="form-group"><label>Phone Number (10 digit)</label><input type="tel" id="oPhone" maxlength="10"></div>
+        <div class="form-group"><label>Delivery Address</label><textarea id="oAddress" rows="2"></textarea></div>
+        <div class="form-group"><label>Select Products</label>
+            <div style="background:rgba(255,255,255,.03);border-radius:10px;padding:8px;">
+            ${products.map((p,i)=>{
+                const out = Number(p.qty)<=0;
+                return `<div style="display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);${out?'opacity:.4;':''}">
+                    <label style="font-size:13px;display:flex;align-items:center;gap:8px;cursor:${out?'not-allowed':'pointer'};">
+                        <input type="checkbox" class="pcheck" data-i="${i}" ${out?'disabled':''} onchange="calcTotal()">
+                        <span>${p.name} <small style="color:rgba(255,255,255,.5);">(${p.condition||'New'})</small> - <strong style="color:#FFD93D;">₹${p.price}</strong> ${out?'<span style="color:#FF4757;">OUT</span>':''}</span>
+                    </label>
+                    <input type="number" class="pqty" data-i="${i}" min="1" max="${p.qty||1}" value="1" ${out?'disabled':''} onchange="calcTotal()" style="width:52px;padding:4px;border-radius:6px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.05);color:#fff;text-align:center;">
+                </div>`;
+            }).join('')}
+            </div>
+        </div>
+        <div style="background:rgba(78,205,196,.1);padding:10px;border-radius:8px;font-size:14px;font-weight:800;color:#4ECDC4;display:flex;justify-content:space-between;margin-bottom:10px;">
+            <span>Total:</span><span>₹<span id="oTotal">0</span></span>
+        </div>
+        <button class="btn btn-green" onclick="submitShopOrder()"><i class="fas fa-lock"></i> Pay & Place Order</button>
+    `;
+    document.getElementById('orderContent').innerHTML = html;
+    document.getElementById('orderModal').classList.add('show');
+}
+window.closeOrder = function(){ document.getElementById('orderModal').classList.remove('show'); };
+
+window.calcTotal = function(){
+    const checks = document.querySelectorAll('.pcheck');
+    const qtys = document.querySelectorAll('.pqty');
+    let total = 0;
+    checks.forEach((c,i)=>{ if(c.checked){ const q=parseFloat(qtys[i].value)||1; total += products[i].price * q; } });
+    document.getElementById('oTotal').textContent = total;
+};
+
+window.submitShopOrder = async function(){
+    const name = document.getElementById('oName').value.trim();
+    const phone = document.getElementById('oPhone').value.trim();
+    const addr = document.getElementById('oAddress').value.trim();
+    if(!name || !addr || phone.length!==10){ toast('⚠️ Naam, 10-digit phone aur address bharein'); return; }
+
+    const checks = document.querySelectorAll('.pcheck');
+    const qtys = document.querySelectorAll('.pqty');
+    const items = [];
+    checks.forEach((c,i)=>{
+        if(c.checked){
+            const q = parseInt(qtys[i].value) || 1;
+            items.push({ name: products[i].name, price: products[i].price, qty: q, condition: products[i].condition || 'New' });
+        }
+    });
+    if(!items.length){ toast('⚠️ Kam se kam 1 product select karein'); return; }
+    const amount = items.reduce((s,i)=>s + i.price * i.qty, 0);
+
+    try {
+        const r = await fetch(`${WORKER_URL}/create-order`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ amount, receipt: 'shop_' + Date.now() }) });
+        const d = await r.json();
+        if(!d.success){ toast('❌ '+d.error); return; }
+
+        const options = {
+            key: d.key_id, amount: d.amount, currency: d.currency, order_id: d.order_id,
+            name: "NnlGharPro - Order", description: `Order from ${bizData.name}`,
+            handler: async (resp) => {
+                const commissionAmount = Math.round(amount * 0.07);
+                const businessPayout = Math.round(amount * 0.93);
+                await db.collection('orders').add({
+                    placeId: bizId, businessName: bizData.name,
+                    customerName: name, customerPhone: phone, customerAddress: addr,
+                    items, totalAmount: amount, commissionRate: 0.07, commissionAmount, businessPayout,
+                    paymentMode: 'Prepaid', paymentId: resp.razorpay_payment_id, razorpayOrderId: d.order_id,
+                    settlementStatus: 'pending', status: 'new',
+                    userId: currentUser.uid, userEmail: currentUser.email,
+                    businessProviderUid: bizData.ownerUid || null,
+                    source: 'shop_link',
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                // stock decrement
+                const newProds = products.map(p => {
+                    const ordered = items.find(i => i.name === p.name);
+                    return ordered ? { ...p, qty: Math.max(0, Number(p.qty||0) - ordered.qty) } : p;
+                });
+                try {
+                    await db.collection('business_providers').doc(bizId).update({ products: newProds });
+                    if(bizData.ownerUid) await db.collection('providers').doc(bizData.ownerUid).update({ products: newProds });
+                } catch(e){}
+
+                const msg = `🛒 *New Order (Shop Link) - NnlGharPro*%0A%0A*Business:* ${bizData.name}%0A*Customer:* ${name} (${phone})%0A*Address:* ${addr}%0A*Items:* ${items.map(i=>`${i.name} x${i.qty} (@₹${i.price})`).join(', ')}%0A*Amount:* ₹${amount}%0A*Commission:* ₹${commissionAmount}%0A*Payout:* ₹${businessPayout}%0A*Payment ID:* ${resp.razorpay_payment_id}`;
+                window.open(`https://wa.me/919588562553?text=${msg}`, '_blank');
+                document.getElementById('orderModal').classList.remove('show');
+                toast('✅ Order placed! Business confirm karega.');
+                setTimeout(()=>location.reload(), 1500);
+            },
+            prefill: { name, email: currentUser.email, contact: phone },
+            theme: { color: '#FF6B35' }
+        };
+        new Razorpay(options).open();
+    } catch(e){ toast('❌ '+e.message); }
+};
 </script>
 </body>
 </html>
