@@ -196,7 +196,7 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
     </div>
 </div>
 
-<!-- INSURANCE MODAL (same as before — unchanged) -->
+<!-- INSURANCE MODAL -->
 <div class="modal-overlay" id="insuranceSectionModal">
     <div class="modal-box" style="max-width:480px;">
         <div class="modal-header">
@@ -398,21 +398,36 @@ window.openAffiliateLink = function(url) {
     showToast('ℹ️ Booking page khul raha hai...');
 };
 
-// AREA / PINCODE
-window.checkPincodeArea = function() {
+// AREA / PINCODE — Updated to use Worker (All India pincodes)
+window.checkPincodeArea = async function() {
     if (!currentUser) { showToast('Please login first!', true); return; }
     const pincode = document.getElementById('pincode').value.trim();
     if (!/^\d{6}$/.test(pincode)) { showToast('⚠️ Enter valid 6-digit pincode', true); return; }
-    const cityMap = {
-        '123001': 'Narnaul (Haryana)', '110001': 'Delhi (Connaught Place)', '400001': 'Mumbai (Fort)',
-        '560001': 'Bengaluru (MG Road)', '600001': 'Chennai (Parrys)', '500001': 'Hyderabad (Abids)',
-        '302001': 'Jaipur (MI Road)', '226001': 'Lucknow (Hazratganj)', '700001': 'Kolkata (BBD Bagh)',
-        '380001': 'Ahmedabad (Lal Darwaja)', '141001': 'Ludhiana', '160001': 'Chandigarh'
-    };
-    const areaName = cityMap[pincode] || `Area (${pincode})`;
-    document.getElementById('areaText').textContent = `📍 Aap ${areaName} area mein hain`;
-    document.getElementById('areaMessage').style.display = 'block';
-    showToast(`✅ Area set: ${areaName}`);
+
+    showToast('🔍 Checking area...');
+    try {
+        const res = await fetch(`${WORKER_URL}/pincode-check`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ pincode })
+        });
+        const data = await res.json();
+
+        if (data.success) {
+            const areaName = `${data.district || data.name || 'Area'} (${data.state || ''})`.trim();
+            document.getElementById('areaText').textContent = `📍 Aap ${areaName} area mein hain`;
+            document.getElementById('areaMessage').style.display = 'block';
+            showToast(`✅ Area set: ${data.district || pincode}`);
+        } else {
+            document.getElementById('areaText').textContent = `📍 Area (${pincode})`;
+            document.getElementById('areaMessage').style.display = 'block';
+            showToast(`✅ Area set: ${pincode}`);
+        }
+    } catch (e) {
+        document.getElementById('areaText').textContent = `📍 Area (${pincode})`;
+        document.getElementById('areaMessage').style.display = 'block';
+        showToast(`✅ Area set: ${pincode}`);
+    }
 };
 
 window.handleCategoryClick = async function(serviceName) {
@@ -699,7 +714,7 @@ window.submitManualOrder = async function(placeId, businessName) {
     showToast('✅ Order bhej diya! Hum aapse WhatsApp par contact karenge.');
 };
 
-// RECHARGE (same as before)
+// RECHARGE
 let rcType = 'mobile', rcOperator = '';
 window.openRechargeModal = function() { if (!currentUser) { showToast('Login first', true); return; } document.getElementById('rechargeModal').classList.add('show'); document.getElementById('rechargeNumber').value = ''; document.getElementById('rechargeAmount').value = ''; rcOperator = ''; };
 window.closeRechargeModal = function() { document.getElementById('rechargeModal').classList.remove('show'); };
@@ -730,7 +745,7 @@ window.processRecharge = async function() {
     } catch (e) { showToast('❌ ' + e.message, true); }
 };
 
-// INSURANCE (same as before)
+// INSURANCE
 window.openInsuranceSection = function() {
     if (!currentUser) { showToast('Login first', true); return; }
     document.getElementById('insuranceSectionModal').classList.add('show');
