@@ -57,25 +57,13 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
 .service-btn i { font-size: 26px; margin-bottom: 8px; }
 .s-recharge { background: linear-gradient(135deg, #5F259F, #8B5CF6); }
 .s-grocery { background: linear-gradient(135deg, #0077b6, #00b4d8); }
-.s-fashion { background: linear-gradient(135deg, #f77f00, #fcbf49); }
 .s-electronics { background: linear-gradient(135deg, #2a9d8f, #52b788); }
 .s-home-decor { background: linear-gradient(135deg, #9b5de5, #f15bb5); }
-.s-beauty { background: linear-gradient(135deg, #ef476f, #ff6b6b); }
-.s-health { background: linear-gradient(135deg, #118ab2, #06d6a0); }
-.s-gift { background: linear-gradient(135deg, #264653, #2a9d8f); }
 .s-food-restaurant { background: linear-gradient(135deg, #e63946, #f4a261); }
-.s-mobility { background: linear-gradient(135deg, #1b4332, #40916c); }
 .s-financial { background: linear-gradient(135deg, #0077b6, #48cae4); }
-.s-cinema { background: linear-gradient(135deg, #6d597a, #b56576); }
 .s-mobile-deals { background: linear-gradient(135deg, #d90429, #ef233c); }
-.s-lab { background: linear-gradient(135deg, #3a0ca3, #7209b7); }
-.s-school { background: linear-gradient(135deg, #3d5a80, #98c1d9); }
-.s-hotel { background: linear-gradient(135deg, #e65100, #f57c00); }
 .s-insurance { background: linear-gradient(135deg, #0d47a1, #1976d2); }
-.s-immigration { background: linear-gradient(135deg, #1e3a8a, #3b82f6); }
 .s-services { background: linear-gradient(135deg, #e85d04, #dc2f02); }
-.s-onest { background: linear-gradient(135deg, #3a0ca3, #4361ee); }
-.s-toys { background: linear-gradient(135deg, #b5179e, #7209b7); }
 .s-pharma { background: linear-gradient(135deg, #0096c7, #023e8a); }
 .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.92); display: none; justify-content: center; align-items: center; z-index: 9999; padding: 16px; }
 .modal-overlay.show { display: flex; }
@@ -189,26 +177,14 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
     <div class="service-grid" id="serviceGrid">
         <div class="service-btn s-recharge" onclick="openRechargeModal()"><i class="fas fa-mobile-alt"></i> Recharge</div>
         <div class="service-btn s-grocery" onclick="handleCategoryClick('Grocery')"><i class="fas fa-shopping-basket"></i> Grocery</div>
-        <div class="service-btn s-fashion" onclick="handleCategoryClick('Fashion')"><i class="fas fa-tshirt"></i> Fashion</div>
-        <div class="service-btn s-electronics" onclick="handleCategoryClick('Electronics')"><i class="fas fa-laptop"></i> Electronics</div>
-        <div class="service-btn s-home-decor" onclick="handleCategoryClick('Home Decor')"><i class="fas fa-couch"></i> Home Decor</div>
-        <div class="service-btn s-beauty" onclick="handleCategoryClick('Beauty & Personal Care')"><i class="fas fa-spa"></i> Beauty</div>
-        <div class="service-btn s-health" onclick="handleCategoryClick('Health & Wellness')"><i class="fas fa-heartbeat"></i> Health</div>
-        <div class="service-btn s-gift" onclick="handleCategoryClick('Gift Cards')"><i class="fas fa-gift"></i> Gift Cards</div>
         <div class="service-btn s-food-restaurant" onclick="handleCategoryClick('Food & Restaurant')"><i class="fas fa-utensils"></i> Food</div>
-        <div class="service-btn s-mobility" onclick="openAffiliateLink('https://kiwitaxi.tp.st/pStXEaav')"><i class="fas fa-taxi"></i> Taxi</div>
-        <div class="service-btn s-financial" onclick="handleCategoryClick('Financial Services')"><i class="fas fa-chart-line"></i> Finance</div>
-        <div class="service-btn s-cinema" onclick="openAffiliateLink('https://clnk.in/Fjeo')"><i class="fas fa-film"></i> Cinema</div>
-        <div class="service-btn s-mobile-deals" onclick="handleCategoryClick('Mobile Deals')"><i class="fas fa-mobile-screen"></i> Mobile Deals</div>
-        <div class="service-btn s-lab" onclick="handleCategoryClick('Lab')"><i class="fas fa-flask"></i> Lab</div>
-        <div class="service-btn s-school" onclick="handleCategoryClick('School')"><i class="fas fa-school"></i> School</div>
-        <div class="service-btn s-hotel" onclick="openAffiliateLink('https://klook.tp.st/A2w9Daf5')"><i class="fas fa-hotel"></i> Hotel</div>
-        <div class="service-btn s-insurance" onclick="openInsuranceSection()"><i class="fas fa-shield-alt"></i> Insurance</div>
-        <div class="service-btn s-immigration" onclick="handleCategoryClick('Immigration')"><i class="fas fa-passport"></i> Immigration</div>
-        <div class="service-btn s-services" onclick="handleCategoryClick('Services')"><i class="fas fa-tools"></i> Services</div>
-        <div class="service-btn s-onest" onclick="handleCategoryClick('ONEST')"><i class="fas fa-graduation-cap"></i> ONEST</div>
-        <div class="service-btn s-toys" onclick="handleCategoryClick('Toys & Games')"><i class="fas fa-gamepad"></i> Toys</div>
         <div class="service-btn s-pharma" onclick="handleCategoryClick('Pharma')"><i class="fas fa-pills"></i> Pharma</div>
+        <div class="service-btn s-electronics" onclick="handleCategoryClick('Electronics')"><i class="fas fa-laptop"></i> Electronics</div>
+        <div class="service-btn s-mobile-deals" onclick="openRandhawaShop()"><i class="fas fa-mobile-screen"></i> Mobile & Laptop Deals</div>
+        <div class="service-btn s-services" onclick="handleCategoryClick('Services')"><i class="fas fa-tools"></i> Services</div>
+        <div class="service-btn s-insurance" onclick="openInsuranceSection()"><i class="fas fa-shield-alt"></i> Insurance</div>
+        <div class="service-btn s-financial" onclick="handleCategoryClick('Financial Services')"><i class="fas fa-chart-line"></i> Finance</div>
+        <div class="service-btn s-home-decor" onclick="handleCategoryClick('Home Decor')"><i class="fas fa-couch"></i> Home Decor</div>
     </div>
 
     <div class="footer">
@@ -220,14 +196,13 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
     </div>
 </div>
 
-<!-- INSURANCE CATEGORY MODAL -->
+<!-- INSURANCE MODAL (same as before — unchanged) -->
 <div class="modal-overlay" id="insuranceSectionModal">
     <div class="modal-box" style="max-width:480px;">
         <div class="modal-header">
             <h3><i class="fas fa-shield-alt"></i> Insurance & Financial Services</h3>
             <button class="close-btn" onclick="closeInsuranceSection()">✕</button>
         </div>
-        
         <div id="insuranceCategories">
             <div class="ins-category">
                 <div class="ins-cat-title"><i class="fas fa-motorcycle"></i> Motor Insurance</div>
@@ -273,7 +248,6 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
                 </div>
             </div>
         </div>
-
         <div style="background:rgba(255,255,255,.04);border-radius:12px;padding:14px;text-align:left;margin-top:16px;border:1px solid rgba(78,205,196,.2);">
             <div style="font-size:12px;font-weight:800;color:#4ECDC4;margin-bottom:8px;display:flex;align-items:center;gap:6px;">
                 <i class="fab fa-whatsapp"></i> Quote Link Share karein
@@ -333,6 +307,7 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
 const WORKER_URL = 'https://nnlgharpro-backend.nnlgharpro.workers.dev';
 const PLAY_STORE_LINK = 'https://play.google.com/store/apps/details?id=com.mycompagaganjeetsinghny.nnlgharpro';
 const APP_STORE_LINK = '';
+const RANDHAWA_PLACE_ID = 'YOUR_RANDHAWA_SHOP_PLACE_ID'; // <-- Apna Randhawa Mobile Shop Place ID yahan daalein
 
 const firebaseConfig = {
     apiKey: "AIzaSyCBa8UmWUB-djAksNNvp14qoCY2y0HISoE",
@@ -416,7 +391,7 @@ function updateWeather() { const data = [{ icon: '☀️', temp: 32 }, { icon: '
 async function loadBroadcast() { try { const doc = await db.collection('broadcast').doc('current').get(); if (doc.exists && doc.data().message) { document.getElementById('broadcastMessage').innerHTML = doc.data().message.replace(/(https?:\/\/[^\s]+)/g, url => `<a href="${url}" target="_blank">${url}</a>`); document.getElementById('broadcastBanner').classList.add('show'); } } catch (e) {} }
 window.closeBroadcast = function() { document.getElementById('broadcastBanner').classList.remove('show'); };
 
-// AFFILIATE LINK OPENER (Taxi/Hotel/Cinema)
+// AFFILIATE LINK OPENER (for future use / other links)
 window.openAffiliateLink = function(url) {
     if (!currentUser) { showToast('Please login first!', true); return; }
     window.open(url, '_blank');
@@ -515,6 +490,23 @@ function displayPlaces(places, serviceName, pincode) {
         </div>`;
     document.body.insertAdjacentHTML('beforeend', html);
 }
+
+// ═══════════════════════════════════════════════════════════
+// RANDHAWA MOBILE SHOP (Mobile & Laptop Deals — ₹10 fee nahi)
+// ═══════════════════════════════════════════════════════════
+window.openRandhawaShop = async function() {
+    if (!currentUser) { showToast('Please login first!', true); return; }
+    const pincode = document.getElementById('pincode').value.trim();
+    if (!/^\d{6}$/.test(pincode)) { showToast('⚠️ Pehle valid 6-digit pincode daalein', true); return; }
+    if (document.getElementById('areaMessage').style.display === 'none') checkPincodeArea();
+
+    const doc = await db.collection('business_providers').doc(RANDHAWA_PLACE_ID).get();
+    if (doc.exists && doc.data().isActive && doc.data().products && doc.data().products.length > 0) {
+        openOrderForm(RANDHAWA_PLACE_ID, doc.data().name || 'Randhawa Mobile & Laptop Shop', doc.data().address || '', doc.data().products, doc.data().ownerUid || null);
+    } else {
+        showToast('⚠️ Randhawa Mobile Shop abhi setup nahi hua. Admin se contact karein.', true);
+    }
+};
 
 // ═══════════════════════════════════════════════════════════
 // PRODUCTS & PRICE FLOW (Registered vs Unregistered)
@@ -640,7 +632,7 @@ window.submitOrder = async function(placeId, businessName, bizOwnerUid) {
                     paymentMode: 'Prepaid', paymentId: response.razorpay_payment_id, razorpayOrderId: orderData.order_id,
                     settlementStatus: 'pending', status: 'new', userId: currentUser.uid, userEmail: currentUser.email,
                     businessProviderUid: bizOwnerUid || null,
-                    source: 'app_search',
+                    source: placeId === RANDHAWA_PLACE_ID ? 'randhawa_shop' : 'app_search',
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
 
@@ -707,7 +699,7 @@ window.submitManualOrder = async function(placeId, businessName) {
     showToast('✅ Order bhej diya! Hum aapse WhatsApp par contact karenge.');
 };
 
-// RECHARGE
+// RECHARGE (same as before)
 let rcType = 'mobile', rcOperator = '';
 window.openRechargeModal = function() { if (!currentUser) { showToast('Login first', true); return; } document.getElementById('rechargeModal').classList.add('show'); document.getElementById('rechargeNumber').value = ''; document.getElementById('rechargeAmount').value = ''; rcOperator = ''; };
 window.closeRechargeModal = function() { document.getElementById('rechargeModal').classList.remove('show'); };
@@ -738,7 +730,7 @@ window.processRecharge = async function() {
     } catch (e) { showToast('❌ ' + e.message, true); }
 };
 
-// INSURANCE
+// INSURANCE (same as before)
 window.openInsuranceSection = function() {
     if (!currentUser) { showToast('Login first', true); return; }
     document.getElementById('insuranceSectionModal').classList.add('show');
@@ -772,18 +764,6 @@ window.closeInfoModal = function() { document.getElementById('infoModal').classL
 
 function initDynamicStats() { const baseC = 10254, baseP = 512, baseB = 50891; const day = new Date().getDate(), hour = new Date().getHours(); document.getElementById('statCustomers').textContent = (baseC + (day * 37) + (hour * 3)).toLocaleString('en-IN') + '+'; document.getElementById('statProviders').textContent = (baseP + (day * 2)).toLocaleString('en-IN') + '+'; document.getElementById('statBookings').textContent = (baseB + (day * 121) + (hour * 15)).toLocaleString('en-IN') + '+'; }
 checkSession(); updateDateTime(); updateWeather(); initDynamicStats();
-</script>
-
-<!-- CUELINKS JAVASCRIPT (Auto-conversion for supported links) -->
-<script type='text/javascript'>
-      var cId = '304602';
-      (function(d, t) {
-        var s = document.createElement('script');
-        s.type = 'text/javascript';
-        s.async = true;
-        s.src = (document.location.protocol == 'https:' ? 'https://cdn0.cuelinks.com/js/' : 'http://cdn0.cuelinks.com/js/')  + 'cuelinksv2.js';
-        document.getElementsByTagName('body')[0].appendChild(s);
-      }());
 </script>
 </body>
 </html>
