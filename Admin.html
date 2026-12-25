@@ -24,6 +24,7 @@ body { font-family: 'Inter', sans-serif; background: #0f0c29; color: #fff; paddi
 .btn-blue { background: #4ECDC4; color: #000; }
 .btn-red { background: #FF4757; color: #fff; }
 .btn-yellow { background: #FFD93D; color: #000; }
+.btn-purple { background: #9b5de5; color: #fff; }
 .login-box { max-width: 350px; margin: 100px auto; background: rgba(255,255,255,.05); padding: 30px; border-radius: 20px; text-align: center; }
 .login-box input { width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #fff; font-size: 14px; outline: none; }
 .login-box input:-webkit-autofill { -webkit-box-shadow: 0 0 0 1000px #1a1a2e inset !important; -webkit-text-fill-color: #fff !important; }
@@ -97,6 +98,25 @@ body { font-family: 'Inter', sans-serif; background: #0f0c29; color: #fff; paddi
     </div>
 </div>
 
+<!-- EDIT BUSINESS MODAL -->
+<div class="modal-overlay" id="editBusinessModal" style="position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;justify-content:center;align-items:center;z-index:99999;padding:16px;">
+    <div style="background:#1a1a2e;padding:24px;border-radius:20px;max-width:420px;width:100%;max-height:90vh;overflow-y:auto;border:1px solid rgba(255,255,255,.08);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.05);">
+            <h3 style="font-size:18px;margin:0;">✏️ Edit Business</h3>
+            <button onclick="closeEditBusiness()" style="background:none;border:none;color:rgba(255,255,255,.4);font-size:22px;cursor:pointer;">✕</button>
+        </div>
+        <div class="form-group"><label>Business Name</label><input id="eName"></div>
+        <div class="form-group"><label>Place ID (cannot change)</label><input id="ePlaceId" disabled></div>
+        <div class="form-group"><label>Address</label><input id="eAddress"></div>
+        <div class="form-group"><label>Pincode</label><input id="ePincode" maxlength="6"></div>
+        <div class="form-group"><label>Phone (10 digit)</label><input id="ePhone" maxlength="10"></div>
+        <div class="form-group"><label>UPI ID</label><input id="eUpi"></div>
+        <div class="form-group"><label>Website</label><input id="eWebsite"></div>
+        <div class="form-group"><label>Category</label><input id="eCategory"></div>
+        <button class="btn btn-green" onclick="saveEditBusiness()" style="width:100%;padding:12px;font-size:14px;">Save Changes</button>
+    </div>
+</div>
+
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-auth-compat.js"></script>
@@ -118,6 +138,7 @@ function showToast(msg) { const t = document.getElementById('toast'); t.textCont
 
 let adminInitialized = false;
 let allOrders = [], allBusinesses = [], allManual = [];
+let editingBusinessId = null;
 
 window.adminLogin = async function() {
     const email = document.getElementById('adminEmail').value.trim();
@@ -271,6 +292,8 @@ function renderBusinesses() {
                 <div class="actions">
                     ${!b.isActive ? `<button class="btn btn-green" onclick="activateBusiness('${b.id}')">Verify & Activate</button>` : ''}
                     ${b.isActive ? `<button class="btn btn-red" onclick="deactivateBusiness('${b.id}')">Deactivate</button>` : ''}
+                    <button class="btn btn-purple" onclick="editBusiness('${b.id}')"><i class="fas fa-edit"></i> Edit</button>
+                    <button class="btn btn-red" onclick="deleteBusiness('${b.id}')"><i class="fas fa-trash"></i> Delete</button>
                 </div>
             </div>
         `).join('')}
@@ -355,6 +378,74 @@ window.activateBusiness = async function(id) {
 window.deactivateBusiness = async function(id) {
     await db.collection('business_providers').doc(id).update({ isActive: false });
     showToast('⚠️ Business deactivated');
+};
+
+// BUSINESS EDIT
+window.editBusiness = function(id) {
+    const b = allBusinesses.find(x => x.id === id);
+    if (!b) return;
+    editingBusinessId = id;
+    document.getElementById('eName').value = b.name || '';
+    document.getElementById('ePlaceId').value = b.id;
+    document.getElementById('eAddress').value = b.address || '';
+    document.getElementById('ePincode').value = b.pincode || '';
+    document.getElementById('ePhone').value = b.phone || '';
+    document.getElementById('eUpi').value = b.upiId || '';
+    document.getElementById('eWebsite').value = b.website || '';
+    document.getElementById('eCategory').value = b.category || '';
+    document.getElementById('editBusinessModal').style.display = 'flex';
+};
+window.closeEditBusiness = function() {
+    document.getElementById('editBusinessModal').style.display = 'none';
+    editingBusinessId = null;
+};
+window.saveEditBusiness = async function() {
+    if (!editingBusinessId) return;
+    const name = document.getElementById('eName').value.trim();
+    const address = document.getElementById('eAddress').value.trim();
+    const pincode = document.getElementById('ePincode').value.trim();
+    const phone = document.getElementById('ePhone').value.trim();
+    const upiId = document.getElementById('eUpi').value.trim();
+    const website = document.getElementById('eWebsite').value.trim();
+    const category = document.getElementById('eCategory').value.trim();
+    if (!name || phone.length !== 10) { showToast('⚠️ Name aur 10-digit phone zaroori hai'); return; }
+    try {
+        await db.collection('business_providers').doc(editingBusinessId).update({
+            name, address, pincode, phone, upiId, website, category,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        });
+        // Update providers collection if ownerUid exists
+        const b = allBusinesses.find(x => x.id === editingBusinessId);
+        if (b && b.ownerUid) {
+            try {
+                await db.collection('providers').doc(b.ownerUid).update({ name, address, pincode, phone, upiId, website, category });
+            } catch(e) {}
+        }
+        showToast('✅ Business updated!');
+        closeEditBusiness();
+    } catch(e) {
+        showToast('❌ Error: ' + e.message);
+    }
+};
+
+// BUSINESS DELETE (Firestore se bhi delete hoga)
+window.deleteBusiness = async function(id) {
+    const b = allBusinesses.find(x => x.id === id);
+    if (!b) return;
+    if (!confirm(`Delete business "${b.name}"? Ye Firestore se permanently delete ho jayega, wapas nahi aayega.`)) return;
+    try {
+        // Delete from business_providers
+        await db.collection('business_providers').doc(id).delete();
+        // Also delete provider doc if ownerUid exists
+        if (b.ownerUid) {
+            try {
+                await db.collection('providers').doc(b.ownerUid).delete();
+            } catch(e) {}
+        }
+        showToast('✅ Business deleted from Firestore!');
+    } catch(e) {
+        showToast('❌ Error: ' + e.message);
+    }
 };
 
 window.markSettled = async function(orderId) {
