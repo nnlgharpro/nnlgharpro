@@ -206,21 +206,53 @@ window.saveProfile = async function(){
     const website=document.getElementById('bizWebsite').value.trim();
     const category=document.getElementById('bizCategory').value;
     if(!name || !placeId || phone.length!==10){ toast('⚠️ Name, Place ID aur 10-digit phone zaroori hai'); return; }
-    await db.collection('providers').doc(currentUser.uid).set({
-        name, placeId, address, pincode, phone, upiId, website, category,
-        email: currentUser.email,
-        commissionRate: 0.07,
-        status: 'pending_verification',
-        updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-    }, { merge: true });
-    await db.collection('business_providers').doc(placeId).set({
-        name, address, pincode, phone, upiId, website, category, ownerUid: currentUser.uid,
-        commissionRate: 0.07, isActive: false,
-        createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    }, { merge: true });
-    toast('✅ Profile saved! Admin verification ka wait karein.');
-    showShopLink(placeId);
-    loadProfile();
+    
+    try {
+        // Save to providers (own doc - always allowed)
+        await db.collection('providers').doc(currentUser.uid).set({
+            name, placeId, address, pincode, phone, upiId, website, category,
+            email: currentUser.email,
+            commissionRate: 0.07,
+            status: 'pending_verification',
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        }, { merge: true });
+        
+        // Save to business_providers (check if exists first)
+        const bpRef = db.collection('business_providers').doc(placeId);
+        const bpSnap = await bpRef.get();
+        
+        if (bpSnap.exists) {
+            // Doc exists - check if ownerUid matches (provider can update own doc)
+            const existing = bpSnap.data();
+            if (existing.ownerUid === currentUser.uid || !existing.ownerUid) {
+                // Allowed to update
+                await bpRef.set({
+                    name, address, pincode, phone, upiId, website, category,
+                    ownerUid: currentUser.uid,
+                    updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+                }, { merge: true });
+            } else {
+                // Doc exists with different owner - admin must have added it
+                // Try to update only non-protected fields, or skip
+                toast('⚠️ Ye Place ID pehle se registered hai. Admin se contact karein.');
+                return;
+            }
+        } else {
+            // Doc doesn't exist - create new
+            await bpRef.set({
+                name, address, pincode, phone, upiId, website, category,
+                ownerUid: currentUser.uid,
+                commissionRate: 0.07, isActive: false,
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+        }
+        
+        toast('✅ Profile saved! Admin verification ka wait karein.');
+        showShopLink(placeId);
+        loadProfile();
+    } catch(e) {
+        toast('❌ Error: ' + e.message);
+    }
 };
 
 function renderProducts(){
@@ -263,13 +295,23 @@ window.saveProducts = async function(){
         name:p.name, price:Number(p.price), qty:Number(p.qty)||0,
         condition:p.condition||'New', description:p.description||''
     }));
-    await db.collection('providers').doc(currentUser.uid).update({ products: clean });
-    const placeId=document.getElementById('bizPlaceId').value.trim();
-    if(placeId){
-        await db.collection('business_providers').doc(placeId).update({ products: clean });
+    try {
+        await db.collection('providers').doc(currentUser.uid).update({ products: clean });
+        const placeId=document.getElementById('bizPlaceId').value.trim();
+        if(placeId){
+            try {
+                const bpRef = db.collection('business_providers').doc(placeId);
+                const bpSnap = await bpRef.get();
+                if (bpSnap.exists && bpSnap.data().ownerUid === currentUser.uid) {
+                    await bpRef.update({ products: clean });
+                }
+            } catch(e) {}
+        }
+        products=clean; renderProducts();
+        toast('✅ Products saved!');
+    } catch(e) {
+        toast('❌ Error: ' + e.message);
     }
-    products=clean; renderProducts();
-    toast('✅ Products saved!');
 };
 
 function loadOrders(){
