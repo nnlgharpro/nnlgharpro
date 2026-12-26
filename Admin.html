@@ -44,6 +44,9 @@ body { font-family: 'Inter', sans-serif; background: #0f0c29; color: #fff; paddi
 .form-group { margin-bottom: 12px; }
 .form-group label { font-size: 11px; font-weight: 700; color: rgba(255,255,255,.5); display: block; margin-bottom: 6px; text-transform: uppercase; }
 .form-group input, .form-group textarea { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #fff; font-size: 13px; outline: none; }
+.product-row { display: grid; grid-template-columns: 1fr 80px 70px 100px 30px; gap: 6px; margin-bottom: 8px; align-items: center; }
+.product-row input, .product-row select { padding: 7px; border-radius: 6px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #fff; font-size: 12px; width: 100%; }
+.product-row button { background: #FF4757; border: none; color: #fff; border-radius: 6px; padding: 7px; cursor: pointer; }
 </style>
 </head>
 <body>
@@ -98,9 +101,9 @@ body { font-family: 'Inter', sans-serif; background: #0f0c29; color: #fff; paddi
     </div>
 </div>
 
-<!-- EDIT BUSINESS MODAL -->
-<div class="modal-overlay" id="editBusinessModal" style="position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;justify-content:center;align-items:center;z-index:99999;padding:16px;">
-    <div style="background:#1a1a2e;padding:24px;border-radius:20px;max-width:420px;width:100%;max-height:90vh;overflow-y:auto;border:1px solid rgba(255,255,255,.08);">
+<!-- EDIT BUSINESS MODAL (with Products editor) -->
+<div class="modal-overlay" id="editBusinessModal" style="position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;justify-content:center;align-items:center;z-index:99999;padding:16px;overflow-y:auto;">
+    <div style="background:#1a1a2e;padding:24px;border-radius:20px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;border:1px solid rgba(255,255,255,.08);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.05);">
             <h3 style="font-size:18px;margin:0;">✏️ Edit Business</h3>
             <button onclick="closeEditBusiness()" style="background:none;border:none;color:rgba(255,255,255,.4);font-size:22px;cursor:pointer;">✕</button>
@@ -113,6 +116,11 @@ body { font-family: 'Inter', sans-serif; background: #0f0c29; color: #fff; paddi
         <div class="form-group"><label>UPI ID</label><input id="eUpi"></div>
         <div class="form-group"><label>Website</label><input id="eWebsite"></div>
         <div class="form-group"><label>Category</label><input id="eCategory"></div>
+        <div class="form-group">
+            <label>Products (Naam, Price, Qty, Condition, Description)</label>
+            <div id="eProductsList"></div>
+            <button class="btn btn-blue btn-sm" onclick="addEditProduct()" style="margin-top:6px;">+ Add Product</button>
+        </div>
         <button class="btn btn-green" onclick="saveEditBusiness()" style="width:100%;padding:12px;font-size:14px;">Save Changes</button>
     </div>
 </div>
@@ -139,6 +147,7 @@ function showToast(msg) { const t = document.getElementById('toast'); t.textCont
 let adminInitialized = false;
 let allOrders = [], allBusinesses = [], allManual = [];
 let editingBusinessId = null;
+let editProducts = [];
 
 window.adminLogin = async function() {
     const email = document.getElementById('adminEmail').value.trim();
@@ -380,11 +389,12 @@ window.deactivateBusiness = async function(id) {
     showToast('⚠️ Business deactivated');
 };
 
-// BUSINESS EDIT
+// EDIT BUSINESS + PRODUCTS
 window.editBusiness = function(id) {
     const b = allBusinesses.find(x => x.id === id);
     if (!b) return;
     editingBusinessId = id;
+    editProducts = b.products ? JSON.parse(JSON.stringify(b.products)) : [];
     document.getElementById('eName').value = b.name || '';
     document.getElementById('ePlaceId').value = b.id;
     document.getElementById('eAddress').value = b.address || '';
@@ -393,11 +403,45 @@ window.editBusiness = function(id) {
     document.getElementById('eUpi').value = b.upiId || '';
     document.getElementById('eWebsite').value = b.website || '';
     document.getElementById('eCategory').value = b.category || '';
+    renderEditProducts();
     document.getElementById('editBusinessModal').style.display = 'flex';
 };
 window.closeEditBusiness = function() {
     document.getElementById('editBusinessModal').style.display = 'none';
     editingBusinessId = null;
+    editProducts = [];
+};
+function renderEditProducts() {
+    const box = document.getElementById('eProductsList');
+    box.innerHTML = '';
+    editProducts.forEach((p, i) => {
+        const row = document.createElement('div'); row.className = 'product-row';
+        row.innerHTML = `
+            <input value="${(p.name||'').replace(/"/g,'&quot;')}" placeholder="Name" onchange="editProdField(${i},'name',this.value)">
+            <input type="number" value="${p.price||''}" placeholder="₹" onchange="editProdField(${i},'price',this.value)">
+            <input type="number" value="${p.qty||0}" placeholder="Qty" onchange="editProdField(${i},'qty',this.value)">
+            <select onchange="editProdField(${i},'condition',this.value)">
+                <option value="New" ${p.condition==='New'?'selected':''}>New</option>
+                <option value="Open Box" ${p.condition==='Open Box'?'selected':''}>Open Box</option>
+                <option value="Refurbished" ${p.condition==='Refurbished'?'selected':''}>Refurbished</option>
+                <option value="Used" ${p.condition==='Used'?'selected':''}>Used</option>
+            </select>
+            <button onclick="removeEditProduct(${i})">✕</button>
+        `;
+        box.appendChild(row);
+    });
+}
+window.editProdField = function(i, key, val) {
+    if (key === 'price' || key === 'qty') editProducts[i][key] = parseFloat(val) || 0;
+    else editProducts[i][key] = val;
+};
+window.addEditProduct = function() {
+    editProducts.push({ name: '', price: 0, qty: 1, condition: 'New', description: '' });
+    renderEditProducts();
+};
+window.removeEditProduct = function(i) {
+    editProducts.splice(i, 1);
+    renderEditProducts();
 };
 window.saveEditBusiness = async function() {
     if (!editingBusinessId) return;
@@ -412,13 +456,13 @@ window.saveEditBusiness = async function() {
     try {
         await db.collection('business_providers').doc(editingBusinessId).update({
             name, address, pincode, phone, upiId, website, category,
+            products: editProducts,
             updatedAt: firebase.firestore.FieldValue.serverTimestamp()
         });
-        // Update providers collection if ownerUid exists
         const b = allBusinesses.find(x => x.id === editingBusinessId);
         if (b && b.ownerUid) {
             try {
-                await db.collection('providers').doc(b.ownerUid).update({ name, address, pincode, phone, upiId, website, category });
+                await db.collection('providers').doc(b.ownerUid).update({ name, address, pincode, phone, upiId, website, category, products: editProducts });
             } catch(e) {}
         }
         showToast('✅ Business updated!');
@@ -428,24 +472,18 @@ window.saveEditBusiness = async function() {
     }
 };
 
-// BUSINESS DELETE (Firestore se bhi delete hoga)
+// DELETE BUSINESS
 window.deleteBusiness = async function(id) {
     const b = allBusinesses.find(x => x.id === id);
     if (!b) return;
-    if (!confirm(`Delete business "${b.name}"? Ye Firestore se permanently delete ho jayega, wapas nahi aayega.`)) return;
+    if (!confirm(`Delete business "${b.name}"? Ye Firestore se permanently delete ho jayega.`)) return;
     try {
-        // Delete from business_providers
         await db.collection('business_providers').doc(id).delete();
-        // Also delete provider doc if ownerUid exists
         if (b.ownerUid) {
-            try {
-                await db.collection('providers').doc(b.ownerUid).delete();
-            } catch(e) {}
+            try { await db.collection('providers').doc(b.ownerUid).delete(); } catch(e) {}
         }
-        showToast('✅ Business deleted from Firestore!');
-    } catch(e) {
-        showToast('❌ Error: ' + e.message);
-    }
+        showToast('✅ Business deleted!');
+    } catch(e) { showToast('❌ Error: ' + e.message); }
 };
 
 window.markSettled = async function(orderId) {
