@@ -60,11 +60,12 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
 .s-electronics { background: linear-gradient(135deg, #2a9d8f, #52b788); }
 .s-home-decor { background: linear-gradient(135deg, #9b5de5, #f15bb5); }
 .s-food-restaurant { background: linear-gradient(135deg, #e63946, #f4a261); }
-.s-financial { background: linear-gradient(135deg, #0077b6, #48cae4); }
+.s-hospital { background: linear-gradient(135deg, #e63946, #ff6b6b); }
 .s-mobile-deals { background: linear-gradient(135deg, #d90429, #ef233c); }
 .s-insurance { background: linear-gradient(135deg, #0d47a1, #1976d2); }
 .s-services { background: linear-gradient(135deg, #e85d04, #dc2f02); }
 .s-pharma { background: linear-gradient(135deg, #0096c7, #023e8a); }
+.s-lab { background: linear-gradient(135deg, #3a0ca3, #7209b7); }
 .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.92); display: none; justify-content: center; align-items: center; z-index: 9999; padding: 16px; }
 .modal-overlay.show { display: flex; }
 .modal-box { background: #1a1a2e; padding: 24px; border-radius: 20px; max-width: 420px; width: 100%; max-height: 90vh; overflow-y: auto; border: 1px solid rgba(255,255,255,0.08); }
@@ -182,8 +183,9 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
         <div class="service-btn s-electronics" onclick="handleCategoryClick('Electronics')"><i class="fas fa-laptop"></i> Electronics</div>
         <div class="service-btn s-mobile-deals" onclick="openRandhawaShop()"><i class="fas fa-mobile-screen"></i> Mobile & Laptop Deals</div>
         <div class="service-btn s-services" onclick="handleCategoryClick('Services')"><i class="fas fa-tools"></i> Services</div>
+        <div class="service-btn s-hospital" onclick="openHospitalModal()"><i class="fas fa-hospital"></i> Hospital</div>
+        <div class="service-btn s-lab" onclick="handleCategoryClick('Lab')"><i class="fas fa-flask"></i> Lab</div>
         <div class="service-btn s-insurance" onclick="openInsuranceSection()"><i class="fas fa-shield-alt"></i> Insurance</div>
-        <div class="service-btn s-financial" onclick="handleCategoryClick('Financial Services')"><i class="fas fa-chart-line"></i> Finance</div>
         <div class="service-btn s-home-decor" onclick="handleCategoryClick('Home Decor')"><i class="fas fa-couch"></i> Home Decor</div>
     </div>
 
@@ -263,12 +265,38 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
     </div>
 </div>
 
+<!-- HOSPITAL SPECIALIST MODAL -->
+<div class="modal-overlay" id="hospitalSectionModal">
+    <div class="modal-box" style="max-width:480px;">
+        <div class="modal-header">
+            <h3><i class="fas fa-hospital"></i> Hospital - Specialist</h3>
+            <button class="close-btn" onclick="closeHospitalSection()">✕</button>
+        </div>
+        <div class="ins-category">
+            <div class="ins-cat-title"><i class="fas fa-user-md"></i> Select Specialist</div>
+            <div class="ins-grid" style="grid-template-columns:repeat(2,1fr);">
+                <div class="ins-card" onclick="handleHospitalClick('Cardiologist')"><span class="ins-icon">❤️</span><span class="ins-name">Cardiologist</span></div>
+                <div class="ins-card" onclick="handleHospitalClick('Orthopedic')"><span class="ins-icon">🦴</span><span class="ins-name">Orthopedic</span></div>
+                <div class="ins-card" onclick="handleHospitalClick('Pediatrician')"><span class="ins-icon">👶</span><span class="ins-name">Pediatrician</span></div>
+                <div class="ins-card" onclick="handleHospitalClick('Gynecologist')"><span class="ins-icon">👩‍⚕️</span><span class="ins-name">Gynecologist</span></div>
+                <div class="ins-card" onclick="handleHospitalClick('Neurologist')"><span class="ins-icon">🧠</span><span class="ins-name">Neurologist</span></div>
+                <div class="ins-card" onclick="handleHospitalClick('Dermatologist')"><span class="ins-icon">🧴</span><span class="ins-name">Dermatologist</span></div>
+                <div class="ins-card" onclick="handleHospitalClick('ENT')"><span class="ins-icon">👂</span><span class="ins-name">ENT</span></div>
+                <div class="ins-card" onclick="handleHospitalClick('General Physician')"><span class="ins-icon">🩺</span><span class="ins-name">General Physician</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- RECHARGE MODAL -->
 <div class="modal-overlay" id="rechargeModal">
     <div class="modal-box">
         <div class="modal-header"><h3><i class="fas fa-bolt"></i> Recharge</h3><button class="close-btn" onclick="closeRechargeModal()">✕</button></div>
         <div style="background:rgba(255,217,61,.12); border:1px solid #FFD93D; border-radius:10px; padding:10px 12px; margin-bottom:14px; font-size:12px; color:#FFD93D; line-height:1.5;">
             <i class="fas fa-info-circle"></i> <strong>Dhyan dein:</strong> Yahan sirf <strong>Pack Recharge</strong> hota hai. Data Add-ons (extra data vouchers) ka recharge nahi hota.
+        </div>
+        <div style="background:rgba(78,205,196,.12); border:1px solid #4ECDC4; border-radius:10px; padding:10px 12px; margin-bottom:14px; font-size:12px; color:#4ECDC4; line-height:1.5;">
+            <i class="fab fa-whatsapp"></i> <strong>Payment ke baad WhatsApp par message bhejna zaroori hai</strong> — warna recharge pending rahega.
         </div>
         <div style="display:flex;gap:8px;margin-bottom:16px;">
             <button id="mobileRechargeBtn" onclick="switchRechargeType('mobile')" style="flex:1;padding:12px;background:linear-gradient(135deg,#4ECDC4,#44B3A8);border:none;border-radius:12px;color:#fff;font-weight:700;cursor:pointer;">Mobile</button>
@@ -307,7 +335,8 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
 const WORKER_URL = 'https://nnlgharpro-backend.nnlgharpro.workers.dev';
 const PLAY_STORE_LINK = 'https://play.google.com/store/apps/details?id=com.mycompagaganjeetsinghny.nnlgharpro';
 const APP_STORE_LINK = '';
-const RANDHAWA_PLACE_ID = 'ChIJol0bFUG1EjkRbT9nilK7qxE'; // <-- Apna Randhawa Mobile Shop Place ID yahan daalein
+// Updated exact ID from Firestore Console
+const RANDHAWA_PLACE_ID = 'ChIJol0bFUG1EjkRbT9nilK7qxE';
 
 const firebaseConfig = {
     apiKey: "AIzaSyCBa8UmWUB-djAksNNvp14qoCY2y0HISoE",
@@ -391,19 +420,18 @@ function updateWeather() { const data = [{ icon: '☀️', temp: 32 }, { icon: '
 async function loadBroadcast() { try { const doc = await db.collection('broadcast').doc('current').get(); if (doc.exists && doc.data().message) { document.getElementById('broadcastMessage').innerHTML = doc.data().message.replace(/(https?:\/\/[^\s]+)/g, url => `<a href="${url}" target="_blank">${url}</a>`); document.getElementById('broadcastBanner').classList.add('show'); } } catch (e) {} }
 window.closeBroadcast = function() { document.getElementById('broadcastBanner').classList.remove('show'); };
 
-// AFFILIATE LINK OPENER (for future use / other links)
+// AFFILIATE LINK OPENER
 window.openAffiliateLink = function(url) {
     if (!currentUser) { showToast('Please login first!', true); return; }
     window.open(url, '_blank');
     showToast('ℹ️ Booking page khul raha hai...');
 };
 
-// AREA / PINCODE — Updated to use Worker (All India pincodes)
+// AREA / PINCODE
 window.checkPincodeArea = async function() {
     if (!currentUser) { showToast('Please login first!', true); return; }
     const pincode = document.getElementById('pincode').value.trim();
     if (!/^\d{6}$/.test(pincode)) { showToast('⚠️ Enter valid 6-digit pincode', true); return; }
-
     showToast('🔍 Checking area...');
     try {
         const res = await fetch(`${WORKER_URL}/pincode-check`, {
@@ -412,7 +440,6 @@ window.checkPincodeArea = async function() {
             body: JSON.stringify({ pincode })
         });
         const data = await res.json();
-
         if (data.success) {
             const areaName = `${data.district || data.name || 'Area'} (${data.state || ''})`.trim();
             document.getElementById('areaText').textContent = `📍 Aap ${areaName} area mein hain`;
@@ -453,8 +480,15 @@ window.handleCategoryClick = async function(serviceName) {
                         body: JSON.stringify({ category: serviceName, pincode })
                     });
                     const data = await res.json();
-                    if (data.success && data.places && data.places.length > 0) displayPlaces(data.places, serviceName, pincode);
-                    else showNoBusinessModal(serviceName, pincode);
+                    if (data.success && data.places && data.places.length > 0) {
+                        // Prepend registered businesses first
+                        await displayPlacesWithPriority(data.places, serviceName, pincode);
+                    } else {
+                        // Check registered businesses even if Google returned none
+                        const registered = await getRegisteredBusinesses(serviceName, pincode);
+                        if (registered.length > 0) displayPlaces(registered, serviceName, pincode);
+                        else showNoBusinessModal(serviceName, pincode);
+                    }
                 } catch (e) { showToast('❌ Error fetching places', true); }
             },
             prefill: { name: currentUser.displayName || "Customer", email: currentUser.email },
@@ -463,6 +497,77 @@ window.handleCategoryClick = async function(serviceName) {
         new Razorpay(options).open();
     } catch (e) { showToast('❌ ' + e.message, true); }
 };
+
+// Services category — merge plumber, electrician, painter
+async function getExtraServicesPlaces(pincode) {
+    const queries = ['plumber', 'electrician', 'painter'];
+    let all = [];
+    for (const q of queries) {
+        try {
+            const res = await fetch(`${WORKER_URL}/nearby-places`, {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ category: q, pincode })
+            });
+            const data = await res.json();
+            if (data.success && data.places) all = all.concat(data.places);
+        } catch(e) {}
+    }
+    return all;
+}
+
+// Electronics — merge mobile & laptop shops
+async function getExtraElectronicsPlaces(pincode) {
+    const queries = ['mobile phone shop', 'computer store'];
+    let all = [];
+    for (const q of queries) {
+        try {
+            const res = await fetch(`${WORKER_URL}/nearby-places`, {
+                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ category: q, pincode })
+            });
+            const data = await res.json();
+            if (data.success && data.places) all = all.concat(data.places);
+        } catch(e) {}
+    }
+    return all;
+}
+
+// Registered businesses from Firestore (pincode + category match)
+async function getRegisteredBusinesses(serviceName, pincode) {
+    try {
+        const snap = await db.collection('business_providers').where('isActive', '==', true).get();
+        const all = [];
+        snap.forEach(doc => {
+            const d = doc.data();
+            if (d.pincode === pincode || (d.category && d.category.toLowerCase().includes(serviceName.toLowerCase()))) {
+                all.push({ placeId: doc.id, name: d.name, address: d.address || '' });
+            }
+        });
+        return all;
+    } catch(e) { return []; }
+}
+
+async function displayPlacesWithPriority(places, serviceName, pincode) {
+    let finalPlaces = [...places];
+    // Add extra services for Services tab
+    if (serviceName === 'Services') {
+        const extra = await getExtraServicesPlaces(pincode);
+        finalPlaces = finalPlaces.concat(extra);
+    }
+    // Add extra electronics for Electronics tab
+    if (serviceName === 'Electronics') {
+        const extra = await getExtraElectronicsPlaces(pincode);
+        finalPlaces = finalPlaces.concat(extra);
+    }
+    // Deduplicate by placeId
+    const seen = new Set();
+    finalPlaces = finalPlaces.filter(p => { if (seen.has(p.placeId)) return false; seen.add(p.placeId); return true; });
+    // Registered businesses first
+    const registered = await getRegisteredBusinesses(serviceName, pincode);
+    const regIds = new Set(registered.map(r => r.placeId));
+    finalPlaces.sort((a,b) => (regIds.has(b.placeId)?1:0) - (regIds.has(a.placeId)?1:0));
+    displayPlaces(finalPlaces, serviceName, pincode);
+}
 
 function showNoBusinessModal(serviceName, pincode) {
     const html = `
@@ -496,7 +601,7 @@ function displayPlaces(places, serviceName, pincode) {
                         <div style="background:rgba(255,255,255,.03); padding:12px; border-radius:12px; margin-bottom:8px; border-left:3px solid #4ECDC4;">
                             <div style="font-weight:700;">${p.name}</div>
                             <div style="font-size:12px; color:rgba(255,255,255,.5); margin-top:4px;">📍 ${p.address}</div>
-                            <button onclick="selectBusiness('${p.placeId}', '${p.name.replace(/'/g, "\\'")}', '${p.address.replace(/'/g, "\\'")}')"
+                            <button onclick="selectBusiness('${p.placeId}', '${p.name.replace(/'/g, "\\'")}', '${(p.address||'').replace(/'/g, "\\'")}')"
                                 style="margin-top:8px; background:#25D366; border:none; padding:6px 12px; border-radius:8px; color:#fff; font-weight:600; cursor:pointer;">Select & Order</button>
                         </div>
                     `).join('')}
@@ -507,29 +612,75 @@ function displayPlaces(places, serviceName, pincode) {
 }
 
 // ═══════════════════════════════════════════════════════════
-// RANDHAWA MOBILE SHOP (Mobile & Laptop Deals — ₹10 fee nahi)
+// RANDHAWA MOBILE SHOP (₹10 fee nahi)
 // ═══════════════════════════════════════════════════════════
 window.openRandhawaShop = async function() {
     if (!currentUser) { showToast('Please login first!', true); return; }
     const pincode = document.getElementById('pincode').value.trim();
     if (!/^\d{6}$/.test(pincode)) { showToast('⚠️ Pehle valid 6-digit pincode daalein', true); return; }
     if (document.getElementById('areaMessage').style.display === 'none') checkPincodeArea();
-
-    const doc = await db.collection('business_providers').doc(RANDHAWA_PLACE_ID).get();
-    if (doc.exists && doc.data().isActive && doc.data().products && doc.data().products.length > 0) {
-        openOrderForm(RANDHAWA_PLACE_ID, doc.data().name || 'Randhawa Mobile & Laptop Shop', doc.data().address || '', doc.data().products, doc.data().ownerUid || null);
-    } else {
-        showToast('⚠️ Randhawa Mobile Shop abhi setup nahi hua. Admin se contact karein.', true);
+    try {
+        const doc = await db.collection('business_providers').doc(RANDHAWA_PLACE_ID).get();
+        if (doc.exists && doc.data().isActive && doc.data().products && doc.data().products.length > 0) {
+            openOrderForm(RANDHAWA_PLACE_ID, doc.data().name || 'Randhawa Mobile & Laptop Shop', doc.data().address || '', doc.data().products, doc.data().ownerUid || null);
+        } else {
+            showToast('⚠️ Randhawa Mobile Shop abhi setup nahi hua. Admin se contact karein.', true);
+        }
+    } catch(e) {
+        showToast('❌ Error: ' + e.message, true);
     }
 };
 
+// HOSPITAL SECTION
+window.openHospitalModal = function() {
+    if (!currentUser) { showToast('Login first', true); return; }
+    const pincode = document.getElementById('pincode').value.trim();
+    if (!/^\d{6}$/.test(pincode)) { showToast('⚠️ Pehle valid 6-digit pincode daalein', true); return; }
+    document.getElementById('hospitalSectionModal').classList.add('show');
+};
+window.closeHospitalSection = function() {
+    document.getElementById('hospitalSectionModal').classList.remove('show');
+};
+window.handleHospitalClick = async function(specialist) {
+    if (!currentUser) { showToast('Please login first!', true); return; }
+    const pincode = document.getElementById('pincode').value.trim();
+    if (!/^\d{6}$/.test(pincode)) { showToast('⚠️ Pehle valid 6-digit pincode daalein', true); return; }
+    document.getElementById('hospitalSectionModal').classList.remove('show');
+    try {
+        const orderRes = await fetch(`${WORKER_URL}/create-order`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ amount: 10, receipt: 'hospital_' + Date.now() })
+        });
+        const orderData = await orderRes.json();
+        if (!orderData.success) { showToast('❌ ' + orderData.error, true); return; }
+        const options = {
+            key: orderData.key_id, amount: orderData.amount, currency: orderData.currency, order_id: orderData.order_id,
+            name: "NnlGharPro", description: `₹10 Platform Fee - ${specialist} Hospital Search`,
+            handler: async function () {
+                showToast('✅ Payment Successful! Searching...');
+                try {
+                    const res = await fetch(`${WORKER_URL}/nearby-places`, {
+                        method: 'POST', headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ category: specialist + ' hospital', pincode })
+                    });
+                    const data = await res.json();
+                    if (data.success && data.places && data.places.length > 0) displayPlaces(data.places, specialist + ' Hospital', pincode);
+                    else showNoBusinessModal(specialist + ' Hospital', pincode);
+                } catch (e) { showToast('❌ Error fetching places', true); }
+            },
+            prefill: { name: currentUser.displayName || "Customer", email: currentUser.email },
+            theme: { color: "#FF6B35" }
+        };
+        new Razorpay(options).open();
+    } catch(e) { showToast('❌ ' + e.message, true); }
+};
+
 // ═══════════════════════════════════════════════════════════
-// PRODUCTS & PRICE FLOW (Registered vs Unregistered)
+// PRODUCTS & PRICE FLOW
 // ═══════════════════════════════════════════════════════════
 window.selectBusiness = async function(placeId, name, address) {
     document.getElementById('placesModal').remove();
     const doc = await db.collection('business_providers').doc(placeId).get();
-    
     if (doc.exists && doc.data().isActive && doc.data().products && doc.data().products.length > 0) {
         openOrderForm(placeId, name, address, doc.data().products, doc.data().ownerUid || null);
     } else {
@@ -605,11 +756,9 @@ window.submitOrder = async function(placeId, businessName, bizOwnerUid) {
     const address = document.getElementById('orderAddress').value.trim();
     const notes = document.getElementById('orderNotes').value.trim();
     const amount = parseFloat(document.getElementById('orderAmount').value);
-
     if (!name || !phone || !address) { showToast('⚠️ Naam, phone aur address zaroori hai', true); return; }
     if (phone.length !== 10) { showToast('⚠️ 10-digit phone daalein', true); return; }
     if (!amount || amount < 10) { showToast('⚠️ Kam se kam 1 product select karein', true); return; }
-
     const selectedItems = [];
     const checks = document.querySelectorAll('.prod-check');
     const qtys = document.querySelectorAll('.prod-qty');
@@ -624,16 +773,12 @@ window.submitOrder = async function(placeId, businessName, bizOwnerUid) {
             });
         }
     });
-
     if (!selectedItems.length) { showToast('⚠️ Kam se kam 1 product select karein', true); return; }
-
     const itemsSummary = selectedItems.map(i => `${i.name} x${i.qty} (@₹${i.price})`).join(', ');
-
     try {
         const orderRes = await fetch(`${WORKER_URL}/create-order`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ amount, receipt: 'order_' + Date.now() }) });
         const orderData = await orderRes.json();
         if (!orderData.success) { showToast('❌ ' + orderData.error, true); return; }
-
         const options = {
             key: orderData.key_id, amount: orderData.amount, currency: orderData.currency, order_id: orderData.order_id,
             name: "NnlGharPro - Order Payment", description: `Order from ${businessName}`,
@@ -650,7 +795,6 @@ window.submitOrder = async function(placeId, businessName, bizOwnerUid) {
                     source: placeId === RANDHAWA_PLACE_ID ? 'randhawa_shop' : 'app_search',
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
-
                 const newProds = currentOrderProducts.map(p => {
                     const ordered = selectedItems.find(i => i.name === p.name);
                     return ordered ? { ...p, qty: Math.max(0, Number(p.qty || 0) - ordered.qty) } : p;
@@ -659,7 +803,6 @@ window.submitOrder = async function(placeId, businessName, bizOwnerUid) {
                     await db.collection('business_providers').doc(placeId).update({ products: newProds });
                     if (bizOwnerUid) await db.collection('providers').doc(bizOwnerUid).update({ products: newProds });
                 } catch(e) {}
-
                 const msg = `🛒 *New Order - NnlGharPro*%0A%0A*Business:* ${businessName}%0A*Customer:* ${name} (${phone})%0A*Address:* ${address}%0A*Items:* ${itemsSummary}%0A*Amount:* ₹${amount}%0A*Commission (7%):* ₹${commissionAmount}%0A*Payout (93%):* ₹${businessPayout}%0A*Payment ID:* ${response.razorpay_payment_id}`;
                 window.open(`https://wa.me/919588562553?text=${msg}`, '_blank');
                 document.getElementById('orderModal').remove();
@@ -697,17 +840,14 @@ window.submitManualOrder = async function(placeId, businessName) {
     const address = document.getElementById('orderAddress').value.trim();
     const items = document.getElementById('orderItems').value.trim();
     const amount = document.getElementById('orderAmountManual').value.trim();
-
     if (!name || !phone || !address || !items) { showToast('⚠️ Naam, phone, address aur items bharein', true); return; }
     if (phone.length !== 10) { showToast('⚠️ 10-digit phone daalein', true); return; }
-
     await db.collection('manual_orders').add({
         placeId, businessName, customerName: name, customerPhone: phone, customerAddress: address,
         items, amount: amount || null, status: 'new_lead',
         userId: currentUser.uid, userEmail: currentUser.email,
         createdAt: firebase.firestore.FieldValue.serverTimestamp()
     });
-
     const msg = `📦 *New Business Lead - NnlGharPro*%0A%0A*Business:* ${businessName}%0A*Customer:* ${name} (${phone})%0A*Address:* ${address}%0A*Items:* ${items}%0A*Amount:* ${amount ? '₹' + amount : 'Not specified'}%0A%0A⚠️ Ye business abhi registered nahi hai. Aap isko call karke NnlGharPro par register karwayein.`;
     window.open(`https://wa.me/919588562553?text=${msg}`, '_blank');
     document.getElementById('orderModal').remove();
