@@ -335,7 +335,6 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
 const WORKER_URL = 'https://nnlgharpro-backend.nnlgharpro.workers.dev';
 const PLAY_STORE_LINK = 'https://play.google.com/store/apps/details?id=com.mycompagaganjeetsinghny.nnlgharpro';
 const APP_STORE_LINK = '';
-// Updated exact ID from Firestore Console
 const RANDHAWA_PLACE_ID = 'randhawa_mobile_shop';
 
 const firebaseConfig = {
@@ -481,10 +480,8 @@ window.handleCategoryClick = async function(serviceName) {
                     });
                     const data = await res.json();
                     if (data.success && data.places && data.places.length > 0) {
-                        // Prepend registered businesses first
                         await displayPlacesWithPriority(data.places, serviceName, pincode);
                     } else {
-                        // Check registered businesses even if Google returned none
                         const registered = await getRegisteredBusinesses(serviceName, pincode);
                         if (registered.length > 0) displayPlaces(registered, serviceName, pincode);
                         else showNoBusinessModal(serviceName, pincode);
@@ -532,7 +529,7 @@ async function getExtraElectronicsPlaces(pincode) {
     return all;
 }
 
-// Registered businesses from Firestore (pincode + category match)
+// Registered businesses from Firestore (pincode + category match) — SIRF ACTIVE
 async function getRegisteredBusinesses(serviceName, pincode) {
     try {
         const snap = await db.collection('business_providers').where('isActive', '==', true).get();
@@ -549,20 +546,16 @@ async function getRegisteredBusinesses(serviceName, pincode) {
 
 async function displayPlacesWithPriority(places, serviceName, pincode) {
     let finalPlaces = [...places];
-    // Add extra services for Services tab
     if (serviceName === 'Services') {
         const extra = await getExtraServicesPlaces(pincode);
         finalPlaces = finalPlaces.concat(extra);
     }
-    // Add extra electronics for Electronics tab
     if (serviceName === 'Electronics') {
         const extra = await getExtraElectronicsPlaces(pincode);
         finalPlaces = finalPlaces.concat(extra);
     }
-    // Deduplicate by placeId
     const seen = new Set();
     finalPlaces = finalPlaces.filter(p => { if (seen.has(p.placeId)) return false; seen.add(p.placeId); return true; });
-    // Registered businesses first
     const registered = await getRegisteredBusinesses(serviceName, pincode);
     const regIds = new Set(registered.map(r => r.placeId));
     finalPlaces.sort((a,b) => (regIds.has(b.placeId)?1:0) - (regIds.has(a.placeId)?1:0));
@@ -612,7 +605,7 @@ function displayPlaces(places, serviceName, pincode) {
 }
 
 // ═══════════════════════════════════════════════════════════
-// RANDHAWA MOBILE SHOP (₹10 fee nahi)
+// RANDHAWA MOBILE SHOP (Auto-fallback to any active Mobile Deals shop)
 // ═══════════════════════════════════════════════════════════
 window.openRandhawaShop = async function() {
     if (!currentUser) { showToast('Please login first!', true); return; }
@@ -620,11 +613,22 @@ window.openRandhawaShop = async function() {
     if (!/^\d{6}$/.test(pincode)) { showToast('⚠️ Pehle valid 6-digit pincode daalein', true); return; }
     if (document.getElementById('areaMessage').style.display === 'none') checkPincodeArea();
     try {
-        const doc = await db.collection('business_providers').doc(RANDHAWA_PLACE_ID).get();
+        // 1. Try fixed doc ID
+        let doc = await db.collection('business_providers').doc(RANDHAWA_PLACE_ID).get();
+        // 2. Fallback: find first active Mobile Deals shop
+        if (!doc.exists || !doc.data().isActive || !doc.data().products || doc.data().products.length === 0) {
+            const snap = await db.collection('business_providers').where('isActive', '==', true).get();
+            const candidates = snap.docs.filter(d => {
+                const dd = d.data();
+                return dd.products && dd.products.length > 0 && (dd.category || '').toLowerCase().includes('mobile');
+            });
+            if (candidates.length > 0) doc = candidates[0];
+        }
         if (doc.exists && doc.data().isActive && doc.data().products && doc.data().products.length > 0) {
-            openOrderForm(RANDHAWA_PLACE_ID, doc.data().name || 'Randhawa Mobile & Laptop Shop', doc.data().address || '', doc.data().products, doc.data().ownerUid || null);
+            const d = doc.data();
+            openOrderForm(doc.id, d.name || 'Randhawa Mobile & Laptop Shop', d.address || '', d.products, d.ownerUid || null);
         } else {
-            showToast('⚠️ Randhawa Mobile Shop abhi setup nahi hua. Admin se contact karein.', true);
+            showToast('⚠️ Mobile & Laptop Deals shop abhi setup nahi hui. Admin se contact karein.', true);
         }
     } catch(e) {
         showToast('❌ Error: ' + e.message, true);
@@ -906,15 +910,103 @@ window.shareQuoteToWhatsApp = function() {
     closeInsuranceSection();
 };
 
-// INFO
+// INFO (Professional Descriptions)
 const INFO_CONTENT = {
-    about: { title: 'About NnlGharPro', html: `<p>NnlGharPro ek online service booking platform hai. Managed by Randhawa Enterprises, Narnaul, Haryana - 123001.</p>` },
-    contact: { title: 'Contact Us', html: `<p>📱 <a href="tel:+919588562553">+91 95885 62553</a></p><p>📧 nnlgharpro@gmail.com</p>` },
-    privacy: { title: 'Privacy Policy', html: `<p>Hum aapka data securely store karte hain.</p>` },
-    terms: { title: 'Terms & Conditions', html: `<h4>Order Types</h4><ul><li><strong>Prepaid Only:</strong> Customer online payment karega.</li><li><strong>Delivery:</strong> Respective business ki zimmedari hai. NnlGharPro sirf order booking platform hai.</li><li><strong>Commission:</strong> 7% platform fee, 93% business payout.</li><li><strong>Search Fee:</strong> Har category tab search par ₹10 platform fee lagti hai.</li></ul>` },
-    support: { title: 'Support', html: `<p>📱 WhatsApp: <a href="https://wa.me/919588562553">+91 95885 62553</a></p>` }
+    about: { 
+        title: 'About NnlGharPro', 
+        html: `
+            <h4>🏠 NnlGharPro Kya Hai?</h4>
+            <p>NnlGharPro ek <strong>All India local business & services booking platform</strong> hai jo aapke shehar ke local businesses (restaurants, grocery, pharmacy, electronics, mobile shops, labs, hospitals, home services) ko ek hi app par laata hai.</p>
+            <h4>🎯 Hamara Mission</h4>
+            <p>Chhote aur bade businesses ko digital customers tak pahunchana — bina kisi upfront fee ke. Sirf successful order par 7% platform commission.</p>
+            <h4>🏢 Managed By</h4>
+            <p><strong>Randhawa Enterprises</strong><br>Narnaul, Haryana - 123001</p>
+            <h4>🌐 Kahan Kaam Karte Hain</h4>
+            <p>Poore India mein — kisi bhi 6-digit pincode par.</p>
+        `
+    },
+    contact: { 
+        title: 'Contact Us', 
+        html: `
+            <h4>📱 Customer Support</h4>
+            <p><a href="tel:+919588562553">+91 95885 62553</a></p>
+            <p>WhatsApp: <a href="https://wa.me/919588562553" target="_blank">Chat karein</a></p>
+            <p>📧 <a href="mailto:nnlgharpro@gmail.com">nnlgharpro@gmail.com</a></p>
+            <h4>🏢 Office</h4>
+            <p>Randhawa Enterprises<br>Narnaul, Haryana - 123001</p>
+            <h4>🕒 Support Hours</h4>
+            <p>Monday - Saturday: 9:00 AM - 8:00 PM<br>Sunday: 10:00 AM - 6:00 PM</p>
+            <h4>🌐 Website</h4>
+            <p><a href="https://www.nnlgharpro.in" target="_blank">www.nnlgharpro.in</a></p>
+        `
+    },
+    privacy: { 
+        title: 'Privacy Policy', 
+        html: `
+            <h4>🔒 Aapka Data Safe Hai</h4>
+            <p>Hum aapka data securely store karte hain. Aapki personal info (naam, phone, address) sirf order fulfillment ke liye use hoti hai.</p>
+            <h4>📋 Kya Collect Karte Hain</h4>
+            <ul>
+                <li>Naam, email, phone number</li>
+                <li>Delivery address</li>
+                <li>Order details (items, amount)</li>
+                <li>Payment transaction ID (Razorpay se)</li>
+            </ul>
+            <h4>🤝 Kiske Saath Share Karte Hain</h4>
+            <ul>
+                <li>Business owner (sirf order fulfill karne ke liye)</li>
+                <li>Razorpay (payment process ke liye)</li>
+                <li>Koi third-party marketing ko nahi</li>
+            </ul>
+            <h4>📞 Privacy Concerns</h4>
+            <p>Contact: <a href="mailto:nnlgharpro@gmail.com">nnlgharpro@gmail.com</a></p>
+        `
+    },
+    terms: { 
+        title: 'Terms & Conditions', 
+        html: `
+            <h4>📜 Order Policy</h4>
+            <ul>
+                <li><strong>Prepaid Only:</strong> Customer online payment (Razorpay) karega. COD available nahi hai.</li>
+                <li><strong>Search Fee:</strong> Har category tab search par ₹10 platform fee lagti hai.</li>
+                <li><strong>Commission:</strong> Successful order par 7% platform fee, business ko 93% payout.</li>
+                <li><strong>Delivery:</strong> Delivery/pickup ki zimmedari respective business ki hai. NnlGharPro sirf order booking platform hai.</li>
+                <li><strong>Cancellation:</strong> Order place hone ke baad cancellation business owner se contact karke karein.</li>
+                <li><strong>Refund:</strong> Agar business order fulfill nahi kar pata, to refund 3-5 working days mein process hota hai.</li>
+                <li><strong>Dispute:</strong> Kisi bhi dispute ke liye NnlGharPro support team se contact karein.</li>
+            </ul>
+            <h4>🔐 Payment Security</h4>
+            <p>Saare payments Razorpay (India's trusted payment gateway) se securely process hote hain. Hum aapka card/bank details store nahi karte.</p>
+            <h4>🌐 Service Area</h4>
+            <p>Poore India mein — kisi bhi 6-digit pincode par.</p>
+        `
+    },
+    support: { 
+        title: 'Support', 
+        html: `
+            <h4>📱 Help Chahiye?</h4>
+            <p>Hum yahan hain aapki madad ke liye!</p>
+            <h4>💬 WhatsApp (Fastest)</h4>
+            <p><a href="https://wa.me/91958856253" target="_blank">+91 95885 62553</a> — 24/7 available</p>
+            <h4>📧 Email</h4>
+            <p><a href="mailto:nnlgharpro@gmail.com">nnlgharpro@gmail.com</a> — 24 hours mein reply</p>
+            <h4>🛒 Order Issue?</h4>
+            <ul>
+                <li>Order status jaanne ke liye business owner se contact karein</li>
+                <li>Payment fail hone par 5-7 days mein refund</li>
+                <li>Wrong item delivery par NnlGharPro support se contact karein</li>
+            </ul>
+            <h4>🏪 Business Registration</h4>
+            <p>Apna business register karne ke liye: <a href="https://www.nnlgharpro.in/provider.html" target="_blank">www.nnlgharpro.in/provider.html</a></p>
+        `
+    }
 };
-window.openInfoModal = function(type) { const c = INFO_CONTENT[type]; if (!c) return; document.getElementById('infoModalTitle').innerHTML = c.title; document.getElementById('infoModalContent').innerHTML = c.html; document.getElementById('infoModal').classList.add('show'); };
+window.openInfoModal = function(type) { 
+    const c = INFO_CONTENT[type]; if (!c) return; 
+    document.getElementById('infoModalTitle').innerHTML = `<i class="fas fa-info-circle" style="color:#FF6B35;"></i> ${c.title}`; 
+    document.getElementById('infoModalContent').innerHTML = c.html; 
+    document.getElementById('infoModal').classList.add('show'); 
+};
 window.closeInfoModal = function() { document.getElementById('infoModal').classList.remove('show'); };
 
 function initDynamicStats() { const baseC = 10254, baseP = 512, baseB = 50891; const day = new Date().getDate(), hour = new Date().getHours(); document.getElementById('statCustomers').textContent = (baseC + (day * 37) + (hour * 3)).toLocaleString('en-IN') + '+'; document.getElementById('statProviders').textContent = (baseP + (day * 2)).toLocaleString('en-IN') + '+'; document.getElementById('statBookings').textContent = (baseB + (day * 121) + (hour * 15)).toLocaleString('en-IN') + '+'; }
