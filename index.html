@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
-<title>NnlGharPro - Book Trusted Services</title>
+<title>NnlGharPro - Book Trusted Services Directory</title>
 <meta name="google-site-verification" content="w6qm7tonraRh8hHgflqJmZaubqzFv7_CYz-vrh1Zbmw" />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
@@ -128,7 +128,7 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
 <div class="login-overlay" id="loginOverlay">
     <div class="login-box">
         <h2>🏠 NnlGharPro</h2>
-        <p style="color:rgba(255,255,255,0.5); margin-bottom:20px;">Login to book trusted services</p>
+        <p style="color:rgba(255,255,255,0.5); margin-bottom:20px;">Login to book trusted services directory</p>
         <input type="email" id="loginEmail" placeholder="Email Address">
         <input type="password" id="loginPassword" placeholder="Password (min 6 chars)">
         <button class="btn-primary" id="loginBtn" onclick="loginUser()"><i class="fas fa-lock"></i> Login</button>
@@ -155,7 +155,7 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
     <div class="broadcast-banner" id="broadcastBanner"><i class="fas fa-bullhorn"></i><div class="b-content" id="broadcastMessage"></div><div class="b-close" onclick="closeBroadcast()">✕</div></div>
     <div class="trust-section">
         <div class="stars">⭐⭐⭐⭐⭐</div>
-        <div class="trust-title">Thousands of Customers Trust Us</div>
+        <div class="trust-title">Thousands of Customers Trust Our Services Directory</div>
         <div class="trust-stats">
             <div class="trust-stat"><div class="stat-num" id="statCustomers">10,000+</div><div class="stat-label">Happy Customers</div></div>
             <div class="trust-stat"><div class="stat-num" id="statProviders">500+</div><div class="stat-label">Verified Providers</div></div>
@@ -178,11 +178,11 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
     <div class="service-grid" id="serviceGrid">
         <div class="service-btn s-recharge" onclick="openRechargeModal()"><i class="fas fa-mobile-alt"></i> Recharge</div>
         <div class="service-btn s-grocery" onclick="handleCategoryClick('Grocery')"><i class="fas fa-shopping-basket"></i> Grocery</div>
-        <div class="service-btn s-food-restaurant" onclick="handleCategoryClick('Food & Restaurant')"><i class="fas fa-utensils"></i> Food</div>
+        <div class="service-btn s-food-restaurant" onclick="openFoodCategoryModal()"><i class="fas fa-utensils"></i> Food</div>
         <div class="service-btn s-pharma" onclick="handleCategoryClick('Pharma')"><i class="fas fa-pills"></i> Pharma</div>
         <div class="service-btn s-electronics" onclick="handleCategoryClick('Electronics')"><i class="fas fa-laptop"></i> Electronics</div>
-        <div class="service-btn s-mobile-deals" onclick="openRandhawaShop()"><i class="fas fa-mobile-screen"></i> Mobile & Laptop Deals</div>
-        <div class="service-btn s-services" onclick="handleCategoryClick('Services')"><i class="fas fa-tools"></i> Services</div>
+        <div class="service-btn s-mobile-deals" onclick="openMobileDealsModal()"><i class="fas fa-mobile-screen"></i> Mobile & Laptop Deals</div>
+        <div class="service-btn s-services" onclick="openServicesCategoryModal()"><i class="fas fa-tools"></i> Services</div>
         <div class="service-btn s-hospital" onclick="openHospitalModal()"><i class="fas fa-hospital"></i> Hospital</div>
         <div class="service-btn s-lab" onclick="handleCategoryClick('Lab')"><i class="fas fa-flask"></i> Lab</div>
         <div class="service-btn s-insurance" onclick="openInsuranceSection()"><i class="fas fa-shield-alt"></i> Insurance</div>
@@ -283,6 +283,70 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
                 <div class="ins-card" onclick="handleHospitalClick('Dermatologist')"><span class="ins-icon">🧴</span><span class="ins-name">Dermatologist</span></div>
                 <div class="ins-card" onclick="handleHospitalClick('ENT')"><span class="ins-icon">👂</span><span class="ins-name">ENT</span></div>
                 <div class="ins-card" onclick="handleHospitalClick('General Physician')"><span class="ins-icon">🩺</span><span class="ins-name">General Physician</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FOOD CATEGORY MODAL -->
+<div class="modal-overlay" id="foodCategoryModal">
+    <div class="modal-box" style="max-width:480px;">
+        <div class="modal-header">
+            <h3><i class="fas fa-utensils"></i> Food & Restaurant</h3>
+            <button class="close-btn" onclick="closeFoodCategoryModal()">✕</button>
+        </div>
+        <div class="ins-category">
+            <div class="ins-cat-title"><i class="fas fa-list"></i> Select Food Category</div>
+            <div class="ins-grid" style="grid-template-columns:repeat(2,1fr);">
+                <div class="ins-card" onclick="handleFoodCategoryClick('Pizza Shop')"><span class="ins-icon">🍕</span><span class="ins-name">Pizza Shop</span></div>
+                <div class="ins-card" onclick="handleFoodCategoryClick('Restaurant')"><span class="ins-icon">🍽️</span><span class="ins-name">Restaurant</span></div>
+                <div class="ins-card" onclick="handleFoodCategoryClick('Coffee Shop')"><span class="ins-icon">☕</span><span class="ins-name">Coffee Shop</span></div>
+                <div class="ins-card" onclick="handleFoodCategoryClick('Cake & Bakery')"><span class="ins-icon">🎂</span><span class="ins-name">Cake & Bakery</span></div>
+                <div class="ins-card" onclick="handleFoodCategoryClick('Fast Food')"><span class="ins-icon">🍔</span><span class="ins-name">Fast Food</span></div>
+                <div class="ins-card" onclick="handleFoodCategoryClick('Chinese')"><span class="ins-icon">🥡</span><span class="ins-name">Chinese</span></div>
+                <div class="ins-card" onclick="handleFoodCategoryClick('South Indian')"><span class="ins-icon">🥘</span><span class="ins-name">South Indian</span></div>
+                <div class="ins-card" onclick="handleFoodCategoryClick('Ice Cream')"><span class="ins-icon">🍦</span><span class="ins-name">Ice Cream</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- SERVICES CATEGORY MODAL -->
+<div class="modal-overlay" id="servicesCategoryModal">
+    <div class="modal-box" style="max-width:480px;">
+        <div class="modal-header">
+            <h3><i class="fas fa-tools"></i> Home Services</h3>
+            <button class="close-btn" onclick="closeServicesCategoryModal()">✕</button>
+        </div>
+        <div class="ins-category">
+            <div class="ins-cat-title"><i class="fas fa-list"></i> Select Service Category</div>
+            <div class="ins-grid" style="grid-template-columns:repeat(2,1fr);">
+                <div class="ins-card" onclick="handleServiceCategoryClick('Electrician')"><span class="ins-icon">⚡</span><span class="ins-name">Electrician</span></div>
+                <div class="ins-card" onclick="handleServiceCategoryClick('Plumber')"><span class="ins-icon">🔧</span><span class="ins-name">Plumber</span></div>
+                <div class="ins-card" onclick="handleServiceCategoryClick('RO Water Purifier Service')"><span class="ins-icon">💧</span><span class="ins-name">RO Water Purifier</span></div>
+                <div class="ins-card" onclick="handleServiceCategoryClick('AC Services')"><span class="ins-icon">❄️</span><span class="ins-name">AC Services</span></div>
+                <div class="ins-card" onclick="handleServiceCategoryClick('Painter')"><span class="ins-icon">🎨</span><span class="ins-name">Painter</span></div>
+                <div class="ins-card" onclick="handleServiceCategoryClick('Carpenter')"><span class="ins-icon">🪚</span><span class="ins-name">Carpenter</span></div>
+                <div class="ins-card" onclick="handleServiceCategoryClick('Pest Control')"><span class="ins-icon">🐜</span><span class="ins-name">Pest Control</span></div>
+                <div class="ins-card" onclick="handleServiceCategoryClick('Home Cleaning')"><span class="ins-icon">🧹</span><span class="ins-name">Home Cleaning</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- MOBILE & LAPTOP DEALS TYPE MODAL -->
+<div class="modal-overlay" id="mobileDealsTypeModal">
+    <div class="modal-box" style="max-width:400px;">
+        <div class="modal-header">
+            <h3><i class="fas fa-mobile-screen"></i> Mobile & Laptop Deals</h3>
+            <button class="close-btn" onclick="closeMobileDealsModal()">✕</button>
+        </div>
+        <div class="ins-category">
+            <div class="ins-cat-title"><i class="fas fa-list"></i> Select Product Type</div>
+            <div class="ins-grid" style="grid-template-columns:repeat(3,1fr);">
+                <div class="ins-card" onclick="handleMobileDealsType('iPhone')"><span class="ins-icon">📱</span><span class="ins-name">iPhone</span></div>
+                <div class="ins-card" onclick="handleMobileDealsType('Android Phone')"><span class="ins-icon">🤖</span><span class="ins-name">Android Phone</span></div>
+                <div class="ins-card" onclick="handleMobileDealsType('Laptop')"><span class="ins-icon">💻</span><span class="ins-name">Laptop</span></div>
             </div>
         </div>
     </div>
@@ -605,13 +669,24 @@ function displayPlaces(places, serviceName, pincode) {
 }
 
 // ═══════════════════════════════════════════════════════════
-// RANDHAWA MOBILE SHOP (Auto-fallback to any active Mobile Deals shop)
+// MOBILE & LAPTOP DEALS
 // ═══════════════════════════════════════════════════════════
-window.openRandhawaShop = async function() {
+window.openMobileDealsModal = function() {
     if (!currentUser) { showToast('Please login first!', true); return; }
     const pincode = document.getElementById('pincode').value.trim();
     if (!/^\d{6}$/.test(pincode)) { showToast('⚠️ Pehle valid 6-digit pincode daalein', true); return; }
-    if (document.getElementById('areaMessage').style.display === 'none') checkPincodeArea();
+    document.getElementById('mobileDealsTypeModal').classList.add('show');
+};
+
+window.closeMobileDealsModal = function() {
+    document.getElementById('mobileDealsTypeModal').classList.remove('show');
+};
+
+window.handleMobileDealsType = async function(productType) {
+    if (!currentUser) { showToast('Please login first!', true); return; }
+    const pincode = document.getElementById('pincode').value.trim();
+    if (!/^\d{6}$/.test(pincode)) { showToast('⚠️ Pehle valid 6-digit pincode daalein', true); return; }
+    document.getElementById('mobileDealsTypeModal').classList.remove('show');
     try {
         // 1. Try fixed doc ID
         let doc = await db.collection('business_providers').doc(RANDHAWA_PLACE_ID).get();
@@ -626,7 +701,19 @@ window.openRandhawaShop = async function() {
         }
         if (doc.exists && doc.data().isActive && doc.data().products && doc.data().products.length > 0) {
             const d = doc.data();
-            openOrderForm(doc.id, d.name || 'Randhawa Mobile & Laptop Shop', d.address || '', d.products, d.ownerUid || null);
+            // Filter products by type
+            const filteredProducts = d.products.filter(p => {
+                const pType = (p.type || '').toLowerCase();
+                if (productType === 'iPhone') return pType.includes('iphone') || (p.name || '').toLowerCase().includes('iphone');
+                if (productType === 'Android Phone') return pType.includes('android') || pType.includes('phone');
+                if (productType === 'Laptop') return pType.includes('laptop');
+                return true;
+            });
+            if (filteredProducts.length > 0) {
+                openOrderForm(doc.id, d.name || 'Randhawa Mobile & Laptop Shop', d.address || '', filteredProducts, d.ownerUid || null, productType);
+            } else {
+                showToast(`⚠️ ${productType} ke products abhi available nahi hain. Admin se contact karein.`, true);
+            }
         } else {
             showToast('⚠️ Mobile & Laptop Deals shop abhi setup nahi hui. Admin se contact karein.', true);
         }
@@ -680,6 +767,98 @@ window.handleHospitalClick = async function(specialist) {
 };
 
 // ═══════════════════════════════════════════════════════════
+// FOOD CATEGORY SECTION
+// ═══════════════════════════════════════════════════════════
+window.openFoodCategoryModal = function() {
+    if (!currentUser) { showToast('Login first', true); return; }
+    const pincode = document.getElementById('pincode').value.trim();
+    if (!/^\d{6}$/.test(pincode)) { showToast('⚠️ Pehle valid 6-digit pincode daalein', true); return; }
+    document.getElementById('foodCategoryModal').classList.add('show');
+};
+window.closeFoodCategoryModal = function() {
+    document.getElementById('foodCategoryModal').classList.remove('show');
+};
+window.handleFoodCategoryClick = async function(foodCategory) {
+    if (!currentUser) { showToast('Please login first!', true); return; }
+    const pincode = document.getElementById('pincode').value.trim();
+    if (!/^\d{6}$/.test(pincode)) { showToast('⚠️ Pehle valid 6-digit pincode daalein', true); return; }
+    document.getElementById('foodCategoryModal').classList.remove('show');
+    try {
+        const orderRes = await fetch(`${WORKER_URL}/create-order`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ amount: 10, receipt: 'food_' + Date.now() })
+        });
+        const orderData = await orderRes.json();
+        if (!orderData.success) { showToast('❌ ' + orderData.error, true); return; }
+        const options = {
+            key: orderData.key_id, amount: orderData.amount, currency: orderData.currency, order_id: orderData.order_id,
+            name: "NnlGharPro", description: `₹10 Platform Fee - ${foodCategory} Search`,
+            handler: async function () {
+                showToast('✅ Payment Successful! Searching...');
+                try {
+                    const res = await fetch(`${WORKER_URL}/nearby-places`, {
+                        method: 'POST', headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ category: foodCategory, pincode })
+                    });
+                    const data = await res.json();
+                    if (data.success && data.places && data.places.length > 0) displayPlaces(data.places, foodCategory, pincode);
+                    else showNoBusinessModal(foodCategory, pincode);
+                } catch (e) { showToast('❌ Error fetching places', true); }
+            },
+            prefill: { name: currentUser.displayName || "Customer", email: currentUser.email },
+            theme: { color: "#FF6B35" }
+        };
+        new Razorpay(options).open();
+    } catch(e) { showToast('❌ ' + e.message, true); }
+};
+
+// ═══════════════════════════════════════════════════════════
+// SERVICES CATEGORY SECTION
+// ═══════════════════════════════════════════════════════════
+window.openServicesCategoryModal = function() {
+    if (!currentUser) { showToast('Login first', true); return; }
+    const pincode = document.getElementById('pincode').value.trim();
+    if (!/^\d{6}$/.test(pincode)) { showToast('⚠️ Pehle valid 6-digit pincode daalein', true); return; }
+    document.getElementById('servicesCategoryModal').classList.add('show');
+};
+window.closeServicesCategoryModal = function() {
+    document.getElementById('servicesCategoryModal').classList.remove('show');
+};
+window.handleServiceCategoryClick = async function(serviceCategory) {
+    if (!currentUser) { showToast('Please login first!', true); return; }
+    const pincode = document.getElementById('pincode').value.trim();
+    if (!/^\d{6}$/.test(pincode)) { showToast('⚠️ Pehle valid 6-digit pincode daalein', true); return; }
+    document.getElementById('servicesCategoryModal').classList.remove('show');
+    try {
+        const orderRes = await fetch(`${WORKER_URL}/create-order`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ amount: 10, receipt: 'service_' + Date.now() })
+        });
+        const orderData = await orderRes.json();
+        if (!orderData.success) { showToast('❌ ' + orderData.error, true); return; }
+        const options = {
+            key: orderData.key_id, amount: orderData.amount, currency: orderData.currency, order_id: orderData.order_id,
+            name: "NnlGharPro", description: `₹10 Platform Fee - ${serviceCategory} Search`,
+            handler: async function () {
+                showToast('✅ Payment Successful! Searching...');
+                try {
+                    const res = await fetch(`${WORKER_URL}/nearby-places`, {
+                        method: 'POST', headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ category: serviceCategory, pincode })
+                    });
+                    const data = await res.json();
+                    if (data.success && data.places && data.places.length > 0) displayPlaces(data.places, serviceCategory, pincode);
+                    else showNoBusinessModal(serviceCategory, pincode);
+                } catch (e) { showToast('❌ Error fetching places', true); }
+            },
+            prefill: { name: currentUser.displayName || "Customer", email: currentUser.email },
+            theme: { color: "#FF6B35" }
+        };
+        new Razorpay(options).open();
+    } catch(e) { showToast('❌ ' + e.message, true); }
+};
+
+// ═══════════════════════════════════════════════════════════
 // PRODUCTS & PRICE FLOW
 // ═══════════════════════════════════════════════════════════
 window.selectBusiness = async function(placeId, name, address) {
@@ -693,13 +872,13 @@ window.selectBusiness = async function(placeId, name, address) {
 };
 
 let currentOrderProducts = [];
-function openOrderForm(placeId, businessName, businessAddress, products, bizOwnerUid) {
+function openOrderForm(placeId, businessName, businessAddress, products, bizOwnerUid, productTypeLabel) {
     currentOrderProducts = products;
     let productsHtml = '';
     if (products && products.length > 0) {
         productsHtml = `
             <div style="background:rgba(255,255,255,.03); border-radius:10px; padding:10px; margin-bottom:10px;">
-                <div style="font-size:11px; font-weight:700; color:#4ECDC4; margin-bottom:8px;">Select Products:</div>
+                <div style="font-size:11px; font-weight:700; color:#4ECDC4; margin-bottom:8px;">Select Products ${productTypeLabel ? '(' + productTypeLabel + ')' : ''}:</div>
                 ${products.map((p, i) => {
                     const out = Number(p.qty) <= 0;
                     return `
@@ -807,7 +986,7 @@ window.submitOrder = async function(placeId, businessName, bizOwnerUid) {
                     await db.collection('business_providers').doc(placeId).update({ products: newProds });
                     if (bizOwnerUid) await db.collection('providers').doc(bizOwnerUid).update({ products: newProds });
                 } catch(e) {}
-                const msg = `🛒 *New Order - NnlGharPro*%0A%0A*Business:* ${businessName}%0A*Customer:* ${name} (${phone})%0A*Address:* ${address}%0A*Items:* ${itemsSummary}%0A*Amount:* ₹${amount}%0A*Commission (7%):* ₹${commissionAmount}%0A*Payout (93%):* ₹${businessPayout}%0A*Payment ID:* ${response.razorpay_payment_id}`;
+                const msg = `🛒 *New Order - NnlGharPro*%0A%0A*Business:* ${businessName}%0A*Customer:* ${name} (${phone})%0A*Address:* ${address}%0A*Items:* ${itemsSummary}%0A*Amount:* ₹${amount}%0A*Payment ID:* ${response.razorpay_payment_id}`;
                 window.open(`https://wa.me/919588562553?text=${msg}`, '_blank');
                 document.getElementById('orderModal').remove();
                 showToast('✅ Order placed! Business confirm karega.');
@@ -916,9 +1095,9 @@ const INFO_CONTENT = {
         title: 'About NnlGharPro', 
         html: `
             <h4>🏠 NnlGharPro Kya Hai?</h4>
-            <p>NnlGharPro ek <strong>All India local business & services booking platform</strong> hai jo aapke shehar ke local businesses (restaurants, grocery, pharmacy, electronics, mobile shops, labs, hospitals, home services) ko ek hi app par laata hai.</p>
+            <p>NnlGharPro ek <strong>All India local business & services booking directory</strong> hai jo aapke shehar ke local businesses (restaurants, grocery, pharmacy, electronics, mobile shops, labs, hospitals, home services) ko ek hi app par laata hai.</p>
             <h4>🎯 Hamara Mission</h4>
-            <p>Chhote aur bade businesses ko digital customers tak pahunchana — bina kisi upfront fee ke. Sirf successful order par 7% platform commission.</p>
+            <p>Chhote aur bade businesses ko digital customers tak pahunchana — bina kisi upfront fee ke. Sirf successful order par platform fee lagti hai.</p>
             <h4>🏢 Managed By</h4>
             <p><strong>Randhawa Enterprises</strong><br>Narnaul, Haryana - 123001</p>
             <h4>🌐 Kahan Kaam Karte Hain</h4>
@@ -969,7 +1148,6 @@ const INFO_CONTENT = {
             <ul>
                 <li><strong>Prepaid Only:</strong> Customer online payment (Razorpay) karega. COD available nahi hai.</li>
                 <li><strong>Search Fee:</strong> Har category tab search par ₹10 platform fee lagti hai.</li>
-                <li><strong>Commission:</strong> Successful order par 7% platform fee, business ko 93% payout.</li>
                 <li><strong>Delivery:</strong> Delivery/pickup ki zimmedari respective business ki hai. NnlGharPro sirf order booking platform hai.</li>
                 <li><strong>Cancellation:</strong> Order place hone ke baad cancellation business owner se contact karke karein.</li>
                 <li><strong>Refund:</strong> Agar business order fulfill nahi kar pata, to refund 3-5 working days mein process hota hai.</li>
