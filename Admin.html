@@ -45,7 +45,7 @@ body { font-family: 'Inter', sans-serif; background: #0f0c29; color: #fff; paddi
 .form-group { margin-bottom: 12px; }
 .form-group label { font-size: 11px; font-weight: 700; color: rgba(255,255,255,.5); display: block; margin-bottom: 6px; text-transform: uppercase; }
 .form-group input, .form-group textarea { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #fff; font-size: 13px; outline: none; }
-.product-row { display: grid; grid-template-columns: 1fr 80px 70px 100px 30px; gap: 6px; margin-bottom: 8px; align-items: center; }
+.product-row { display: grid; grid-template-columns: 1fr 80px 70px 110px 120px 30px; gap: 6px; margin-bottom: 8px; align-items: center; }
 .product-row input, .product-row select { padding: 7px; border-radius: 6px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #fff; font-size: 12px; width: 100%; }
 .product-row button { background: #FF4757; border: none; color: #fff; border-radius: 6px; padding: 7px; cursor: pointer; }
 .owner-num-input { width: 180px; padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #fff; font-size: 12px; outline: none; }
@@ -107,7 +107,7 @@ body { font-family: 'Inter', sans-serif; background: #0f0c29; color: #fff; paddi
 
 <!-- EDIT BUSINESS MODAL (with Products editor) -->
 <div class="modal-overlay" id="editBusinessModal" style="position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;justify-content:center;align-items:center;z-index:99999;padding:16px;overflow-y:auto;">
-    <div style="background:#1a1a2e;padding:24px;border-radius:20px;max-width:600px;width:100%;max-height:90vh;overflow-y:auto;border:1px solid rgba(255,255,255,.08);">
+    <div style="background:#1a1a2e;padding:24px;border-radius:20px;max-width:650px;width:100%;max-height:90vh;overflow-y:auto;border:1px solid rgba(255,255,255,.08);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.05);">
             <h3 style="font-size:18px;margin:0;">✏️ Edit Business</h3>
             <button onclick="closeEditBusiness()" style="background:none;border:none;color:rgba(255,255,255,.4);font-size:22px;cursor:pointer;">✕</button>
@@ -121,7 +121,7 @@ body { font-family: 'Inter', sans-serif; background: #0f0c29; color: #fff; paddi
         <div class="form-group"><label>Website</label><input id="eWebsite"></div>
         <div class="form-group"><label>Category</label><input id="eCategory"></div>
         <div class="form-group">
-            <label>Products (Naam, Price, Qty, Condition, Description)</label>
+            <label>Products (Name, Price, Qty, Condition, Type, Description)</label>
             <div id="eProductsList"></div>
             <button class="btn btn-blue btn-sm" onclick="addEditProduct()" style="margin-top:6px;">+ Add Product</button>
         </div>
@@ -232,7 +232,6 @@ function initAdmin() {
     db.collection('business_providers').onSnapshot(snap => {
         allBusinesses = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         renderBusinesses();
-        // Randhawa products sync
         const r = snap.docs.find(d => d.id === RANDHAWA_PLACE_ID);
         if (r) { randhawaProducts = r.data().products || []; renderRandhawaProducts(); }
         else { randhawaProducts = []; renderRandhawaProducts(); }
@@ -331,7 +330,7 @@ function renderBusinesses() {
                 <div class="row"><span>📱 ${b.phone}</span><span>💳 ${b.upiId || 'N/A'}</span></div>
                 <div class="row"><span>📍 ${b.address || 'N/A'}${b.pincode ? ' - ' + b.pincode : ''}</span></div>
                 <div class="row"><span>📂 ${b.category || 'N/A'}</span><span>Place ID: ${b.id}</span></div>
-                <div class="prod-item">🛍️ Products: ${(b.products && b.products.length) ? b.products.map(p=>`${p.name} (₹${p.price})${p.qty ? ' - Stock: '+p.qty : ''}${p.condition ? ' ['+p.condition+']' : ''}`).join(', ') : 'None'}</div>
+                <div class="prod-item">🛍️ Products: ${(b.products && b.products.length) ? b.products.map(p=>`${p.name} (₹${p.price})${p.type ? ' ['+p.type+']' : ''}${p.qty ? ' - Stock: '+p.qty : ''}${p.condition ? ' ['+p.condition+']' : ''}`).join(', ') : 'None'}</div>
                 <div class="row" style="margin-top:8px;">
                     <button class="btn btn-blue btn-sm" onclick="copyShopLink('${b.id}')"><i class="fas fa-link"></i> Copy Shop Link</button>
                     <button class="btn btn-green btn-sm" onclick="shareShopWhatsApp('${b.id}', '${(b.name||'').replace(/'/g,"\\'")}')"><i class="fab fa-whatsapp"></i> Share on WhatsApp</button>
@@ -386,11 +385,17 @@ function renderRProducts() {
     randhawaProducts.forEach((p, i) => {
         const row = document.createElement('div');
         row.className = 'product-row';
-        row.style.gridTemplateColumns = '1fr 80px 70px 110px 120px 30px';
+        row.style.gridTemplateColumns = '1fr 80px 70px 110px 130px 120px 30px';
         row.innerHTML = `
             <input value="${(p.name||'').replace(/"/g,'&quot;')}" placeholder="Product Name" onchange="rProdField(${i},'name',this.value)">
             <input type="number" value="${p.price||''}" placeholder="₹ Price" onchange="rProdField(${i},'price',this.value)">
             <input type="number" value="${p.qty||0}" placeholder="Qty" onchange="rProdField(${i},'qty',this.value)">
+            <select onchange="rProdField(${i},'type',this.value)">
+                <option value="" ${!p.type?'selected':''}>Type...</option>
+                <option value="iPhone" ${p.type==='iPhone'?'selected':''}>iPhone</option>
+                <option value="Android Phone" ${p.type==='Android Phone'?'selected':''}>Android Phone</option>
+                <option value="Laptop" ${p.type==='Laptop'?'selected':''}>Laptop</option>
+            </select>
             <select onchange="rProdField(${i},'condition',this.value)">
                 <option value="New" ${p.condition==='New'?'selected':''}>New</option>
                 <option value="Open Box" ${p.condition==='Open Box'?'selected':''}>Open Box</option>
@@ -409,7 +414,7 @@ window.rProdField = function(i, key, val) {
     else randhawaProducts[i][key] = val;
 };
 window.addRandhawaProduct = function() {
-    randhawaProducts.push({ name: '', price: 0, qty: 1, condition: 'New', description: '' });
+    randhawaProducts.push({ name: '', price: 0, qty: 1, type: '', condition: 'New', description: '' });
     renderRProducts();
 };
 window.removeRandhawaProduct = function(i) {
@@ -419,7 +424,7 @@ window.removeRandhawaProduct = function(i) {
 window.saveRandhawaProducts = async function() {
     const clean = randhawaProducts.filter(p => p.name && p.price > 0).map(p => ({
         name: p.name, price: Number(p.price), qty: Number(p.qty) || 0,
-        condition: p.condition || 'New', description: p.description || ''
+        type: p.type || '', condition: p.condition || 'New', description: p.description || ''
     }));
     try {
         await db.collection('business_providers').doc(RANDHAWA_PLACE_ID).set({
@@ -503,7 +508,7 @@ window.inviteBusinessOwner = function(manualId) {
     const numEl = document.getElementById('ownerNum-' + manualId);
     const ownerNum = numEl ? numEl.value.trim() : '';
     if (ownerNum.length !== 10) { showToast('⚠️ Business owner ka 10-digit WhatsApp number daalein'); return; }
-    const msg = `🏪 *NnlGharPro se Invitation*%0A%0ANamaste 🙏%0A%0AHume aapke business ke liye ek customer order mila hai!%0A%0A*Order Details:*%0A👤 Customer: ${m.customerName} (${m.customerPhone})%0A📍 Area: ${m.customerAddress}%0A🍽️ Items: ${m.items}%0A💰 Amount: ${m.amount ? '₹' + m.amount : 'Not specified'}%0A%0A*Hum aapse request karte hain:*%0A1️⃣ Ye order accept karein aur customer se contact karein%0A2️⃣ NnlGharPro par apna business *FREE* register karein%0A%0A*NnlGharPro kya hai?*%0A✅ Poora India mein local business + services booking platform%0A✅ Aapke business tak naye customers pahunchate hain%0A✅ Aapko koi upfront fees nahi — sirf successful order par 7% commission%0A✅ Payment 100% online (prepaid) — koi cash handling nahi%0A✅ Aapka apna shop link — WhatsApp/social media par share karein%0A%0A*Terms & Conditions:*%0A• Platform fee: 7% per order (aapko 93% payout)%0A• Customer prepaid order — payment security guaranteed%0A• Delivery/pickup aapki zimmedari%0A• Dispute resolution: NnlGharPro support team%0A• Aap kisi bhi waqt apni listing deactivate kar sakte hain%0A%0A*Register karne ke liye:*%0A🌐 https://www.nnlgharpro.in/provider.html%0A%0A📞 Contact: +91 95885 62553%0A📧 nnlgharpro@gmail.com%0A🌐 www.nnlgharpro.in%0A%0A*NnlGharPro — Har Ghar Ki Zaroorat, Ek App Mein* 🏠`;
+    const msg = `🏪 *NnlGharPro se Invitation*%0A%0ANamaste 🙏%0A%0AHume aapke business ke liye ek customer order mila hai!%0A%0A*Order Details:*%0A👤 Customer: ${m.customerName} (${m.customerPhone})%0A📍 Area: ${m.customerAddress}%0A🍽️ Items: ${m.items}%0A💰 Amount: ${m.amount ? '₹' + m.amount : 'Not specified'}%0A%0A*Hum aapse request karte hain:*%0A1️⃣ Ye order accept karein aur customer se contact karein%0A2️⃣ NnlGharPro par apna business *FREE* register karein%0A%0A*NnlGharPro kya hai?*%0A✅ Poora India mein local business + services booking directory%0A✅ Aapke business tak naye customers pahunchate hain%0A✅ Aapko koi upfront fees nahi — sirf successful order par platform fee%0A✅ Payment 100% online (prepaid) — koi cash handling nahi%0A✅ Aapka apna shop link — WhatsApp/social media par share karein%0A%0A*Register karne ke liye:*%0A🌐 https://www.nnlgharpro.in/provider.html%0A%0A📞 Contact: +91 95885 62553%0A📧 nnlgharpro@gmail.com%0A🌐 www.nnlgharpro.in%0A%0A*NnlGharPro — Har Ghar Ki Zaroorat, Ek App Mein* 🏠`;
     window.open(`https://wa.me/91${ownerNum}?text=${msg}`, '_blank');
 };
 
@@ -563,11 +568,19 @@ function renderEditProducts() {
     const box = document.getElementById('eProductsList');
     box.innerHTML = '';
     editProducts.forEach((p, i) => {
-        const row = document.createElement('div'); row.className = 'product-row';
+        const row = document.createElement('div');
+        row.className = 'product-row';
+        row.style.gridTemplateColumns = '1fr 80px 70px 130px 110px 30px';
         row.innerHTML = `
             <input value="${(p.name||'').replace(/"/g,'&quot;')}" placeholder="Name" onchange="editProdField(${i},'name',this.value)">
             <input type="number" value="${p.price||''}" placeholder="₹" onchange="editProdField(${i},'price',this.value)">
             <input type="number" value="${p.qty||0}" placeholder="Qty" onchange="editProdField(${i},'qty',this.value)">
+            <select onchange="editProdField(${i},'type',this.value)">
+                <option value="" ${!p.type?'selected':''}>Type...</option>
+                <option value="iPhone" ${p.type==='iPhone'?'selected':''}>iPhone</option>
+                <option value="Android Phone" ${p.type==='Android Phone'?'selected':''}>Android Phone</option>
+                <option value="Laptop" ${p.type==='Laptop'?'selected':''}>Laptop</option>
+            </select>
             <select onchange="editProdField(${i},'condition',this.value)">
                 <option value="New" ${p.condition==='New'?'selected':''}>New</option>
                 <option value="Open Box" ${p.condition==='Open Box'?'selected':''}>Open Box</option>
@@ -584,7 +597,7 @@ window.editProdField = function(i, key, val) {
     else editProducts[i][key] = val;
 };
 window.addEditProduct = function() {
-    editProducts.push({ name: '', price: 0, qty: 1, condition: 'New', description: '' });
+    editProducts.push({ name: '', price: 0, qty: 1, type: '', condition: 'New', description: '' });
     renderEditProducts();
 };
 window.removeEditProduct = function(i) {
