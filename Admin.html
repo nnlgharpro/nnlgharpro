@@ -45,7 +45,7 @@ body { font-family: 'Inter', sans-serif; background: #0f0c29; color: #fff; paddi
 .form-group { margin-bottom: 12px; }
 .form-group label { font-size: 11px; font-weight: 700; color: rgba(255,255,255,.5); display: block; margin-bottom: 6px; text-transform: uppercase; }
 .form-group input, .form-group textarea { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #fff; font-size: 13px; outline: none; }
-.product-row { display: grid; grid-template-columns: 1fr 80px 70px 110px 120px 30px; gap: 6px; margin-bottom: 8px; align-items: center; }
+.product-row { display: grid; grid-template-columns: 1fr 80px 70px 110px 130px 120px 30px; gap: 6px; margin-bottom: 8px; align-items: center; }
 .product-row input, .product-row select { padding: 7px; border-radius: 6px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #fff; font-size: 12px; width: 100%; }
 .product-row button { background: #FF4757; border: none; color: #fff; border-radius: 6px; padding: 7px; cursor: pointer; }
 .owner-num-input { width: 180px; padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #fff; font-size: 12px; outline: none; }
@@ -121,7 +121,7 @@ body { font-family: 'Inter', sans-serif; background: #0f0c29; color: #fff; paddi
         <div class="form-group"><label>Website</label><input id="eWebsite"></div>
         <div class="form-group"><label>Category</label><input id="eCategory"></div>
         <div class="form-group">
-            <label>Products (Name, Price, Qty, Condition, Type, Description)</label>
+            <label>Products (Name, Price, Qty, Type, Condition)</label>
             <div id="eProductsList"></div>
             <button class="btn btn-blue btn-sm" onclick="addEditProduct()" style="margin-top:6px;">+ Add Product</button>
         </div>
@@ -154,6 +154,7 @@ let allOrders = [], allBusinesses = [], allManual = [];
 let editingBusinessId = null;
 let editProducts = [];
 let randhawaProducts = [];
+let stockCategoryFilter = 'All'; // All | iPhone | Android Phone | Laptop
 
 window.adminLogin = async function() {
     const email = document.getElementById('adminEmail').value.trim();
@@ -233,8 +234,13 @@ function initAdmin() {
         allBusinesses = snap.docs.map(d => ({ id: d.id, ...d.data() }));
         renderBusinesses();
         const r = snap.docs.find(d => d.id === RANDHAWA_PLACE_ID);
-        if (r) { randhawaProducts = r.data().products || []; renderRandhawaProducts(); }
-        else { randhawaProducts = []; renderRandhawaProducts(); }
+        if (r) {
+            randhawaProducts = (r.data().products || []).filter(p => p && typeof p === 'object');
+            renderRandhawaProducts();
+        } else {
+            randhawaProducts = [];
+            renderRandhawaProducts();
+        }
     });
     db.collection('broadcast').doc('current').onSnapshot(doc => {
         const box = document.getElementById('broadcastCurrent');
@@ -365,6 +371,19 @@ function renderRandhawaProducts() {
             <div style="background:rgba(78,205,196,.08);padding:10px;border-radius:8px;font-size:11px;color:rgba(255,255,255,.7);margin-bottom:12px;word-break:break-all;">
                 🔗 Shop link: <span style="color:#4ECDC4;font-family:monospace;">https://www.nnlgharpro.in/shop.html?placeId=${RANDHAWA_PLACE_ID}</span>
             </div>
+
+            <!-- CATEGORY FILTER -->
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;align-items:center;">
+                <span style="font-size:11px;font-weight:800;color:rgba(255,255,255,.6);">STOCK CATEGORY:</span>
+                <button class="btn btn-sm ${stockCategoryFilter==='All'?'btn-purple':'btn-blue'}" onclick="setStockCategory('All')">All</button>
+                <button class="btn btn-sm ${stockCategoryFilter==='iPhone'?'btn-purple':'btn-blue'}" onclick="setStockCategory('iPhone')">iPhone</button>
+                <button class="btn btn-sm ${stockCategoryFilter==='Android Phone'?'btn-purple':'btn-blue'}" onclick="setStockCategory('Android Phone')">Android Phone</button>
+                <button class="btn btn-sm ${stockCategoryFilter==='Laptop'?'btn-purple':'btn-blue'}" onclick="setStockCategory('Laptop')">Laptop</button>
+            </div>
+            <div style="font-size:11px;color:rgba(255,255,255,.5);margin-bottom:10px;">
+                ➕ "+ Add Product" dabane par product isi selected category mein add hoga: <strong style="color:#4ECDC4;">${stockCategoryFilter}</strong>
+            </div>
+
             <div id="rProductsList"></div>
             <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
                 <button class="btn btn-blue btn-sm" onclick="addRandhawaProduct()">+ Add Product</button>
@@ -375,17 +394,29 @@ function renderRandhawaProducts() {
     renderRProducts();
 }
 
+window.setStockCategory = function(cat) {
+    stockCategoryFilter = cat;
+    renderRandhawaProducts();
+};
+
 function renderRProducts() {
     const box = document.getElementById('rProductsList');
     if (!box) return;
     box.innerHTML = '';
-    if (!randhawaProducts.length) {
-        box.innerHTML = '<p style="font-size:12px;color:rgba(255,255,255,.5);margin-bottom:8px;">Koi product nahi. "+ Add Product" dabayein.</p>';
-    }
+
+    // Index mapping: keep original index for editing/saving
+    const visible = [];
     randhawaProducts.forEach((p, i) => {
+        if (stockCategoryFilter === 'All' || (p.type || '') === stockCategoryFilter) visible.push({ p, i });
+    });
+
+    if (!visible.length) {
+        box.innerHTML = `<p style="font-size:12px;color:rgba(255,255,255,.5);margin-bottom:8px;">${stockCategoryFilter === 'All' ? 'Koi product nahi. "+ Add Product" dabayein.' : stockCategoryFilter + ' mein koi product nahi. "+ Add Product" dabayein.'}</p>`;
+    }
+
+    visible.forEach(({ p, i }) => {
         const row = document.createElement('div');
         row.className = 'product-row';
-        row.style.gridTemplateColumns = '1fr 80px 70px 110px 130px 120px 30px';
         row.innerHTML = `
             <input value="${(p.name||'').replace(/"/g,'&quot;')}" placeholder="Product Name" onchange="rProdField(${i},'name',this.value)">
             <input type="number" value="${p.price||''}" placeholder="₹ Price" onchange="rProdField(${i},'price',this.value)">
@@ -403,29 +434,38 @@ function renderRProducts() {
                 <option value="Used" ${p.condition==='Used'?'selected':''}>Used</option>
             </select>
             <input value="${(p.description||'').replace(/"/g,'&quot;')}" placeholder="Description" onchange="rProdField(${i},'description',this.value)">
-            <button onclick="removeRandhawaProduct(${i})">✕</button>
+            <button onclick="removeRandhawaProduct(${i})" title="Delete product">✕</button>
         `;
         box.appendChild(row);
     });
 }
 
 window.rProdField = function(i, key, val) {
+    if (!randhawaProducts[i]) return;
     if (key === 'price' || key === 'qty') randhawaProducts[i][key] = parseFloat(val) || 0;
     else randhawaProducts[i][key] = val;
 };
 window.addRandhawaProduct = function() {
-    randhawaProducts.push({ name: '', price: 0, qty: 1, type: '', condition: 'New', description: '' });
+    const defaultType = (stockCategoryFilter === 'All') ? '' : stockCategoryFilter;
+    randhawaProducts.push({ name: '', price: 0, qty: 1, type: defaultType, condition: 'New', description: '' });
     renderRProducts();
 };
 window.removeRandhawaProduct = function(i) {
+    if (!confirm('Delete this product?')) return;
     randhawaProducts.splice(i, 1);
     renderRProducts();
 };
 window.saveRandhawaProducts = async function() {
-    const clean = randhawaProducts.filter(p => p.name && p.price > 0).map(p => ({
-        name: p.name, price: Number(p.price), qty: Number(p.qty) || 0,
-        type: p.type || '', condition: p.condition || 'New', description: p.description || ''
-    }));
+    const clean = randhawaProducts
+        .filter(p => p && p.name && Number(p.price) > 0)
+        .map(p => ({
+            name: p.name,
+            price: Number(p.price),
+            qty: Number(p.qty) || 0,
+            type: p.type || '',
+            condition: p.condition || 'New',
+            description: p.description || ''
+        }));
     try {
         await db.collection('business_providers').doc(RANDHAWA_PLACE_ID).set({
             products: clean,
@@ -433,7 +473,7 @@ window.saveRandhawaProducts = async function() {
             updatedAt: firebase.firestore.FieldValue.serverTimestamp()
         }, { merge: true });
         randhawaProducts = clean;
-        renderRProducts();
+        renderRandhawaProducts();
         showToast('✅ Products saved! Customer app mein turant dikhenge.');
     } catch(e) { showToast('❌ ' + e.message); }
 };
@@ -547,7 +587,7 @@ window.editBusiness = function(id) {
     const b = allBusinesses.find(x => x.id === id);
     if (!b) return;
     editingBusinessId = id;
-    editProducts = b.products ? JSON.parse(JSON.stringify(b.products)) : [];
+    editProducts = (b.products || []).filter(p => p && typeof p === 'object').map(p => ({ ...p }));
     document.getElementById('eName').value = b.name || '';
     document.getElementById('ePlaceId').value = b.id;
     document.getElementById('eAddress').value = b.address || '';
@@ -593,6 +633,7 @@ function renderEditProducts() {
     });
 }
 window.editProdField = function(i, key, val) {
+    if (!editProducts[i]) return;
     if (key === 'price' || key === 'qty') editProducts[i][key] = parseFloat(val) || 0;
     else editProducts[i][key] = val;
 };
