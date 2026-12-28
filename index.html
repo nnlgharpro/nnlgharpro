@@ -66,15 +66,15 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
 .s-services { background: linear-gradient(135deg, #e85d04, #dc2f02); }
 .s-pharma { background: linear-gradient(135deg, #0096c7, #023e8a); }
 .s-lab { background: linear-gradient(135deg, #3a0ca3, #7209b7); }
-.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.92); display: none; justify-content: center; align-items: center; z-index: 9999; padding: 16px; }
+.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.92); display: none; justify-content: center; align-items: center; z-index: 9999; padding: 12px; }
 .modal-overlay.show { display: flex; }
-.modal-box { background: #1a1a2e; padding: 24px; border-radius: 20px; max-width: 420px; width: 100%; max-height: 90vh; overflow-y: auto; border: 1px solid rgba(255,255,255,0.08); }
-.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.05); }
-.modal-header h3 { font-size: 18px; display: flex; align-items: center; gap: 8px; }
+.modal-box { background: #1a1a2e; padding: 16px; border-radius: 18px; max-width: 420px; width: 100%; max-height: 90vh; overflow-y: auto; border: 1px solid rgba(255,255,255,0.08); }
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+.modal-header h3 { font-size: 16px; display: flex; align-items: center; gap: 8px; }
 .modal-header .close-btn { background: none; border: none; color: rgba(255,255,255,0.4); font-size: 22px; cursor: pointer; }
-.form-group { margin-bottom: 12px; }
-.form-group label { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.4); display: block; margin-bottom: 6px; text-transform: uppercase; }
-.form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px 14px; border: 2px solid rgba(255,255,255,0.08); border-radius: 12px; background: rgba(255,255,255,0.03); color: #fff; font-size: 14px; font-weight: 600; outline: none; }
+.form-group { margin-bottom: 9px; }
+.form-group label { font-size: 10px; font-weight: 700; color: rgba(255,255,255,0.4); display: block; margin-bottom: 4px; text-transform: uppercase; }
+.form-group input, .form-group textarea, .form-group select { width: 100%; padding: 9px 11px; border: 1.5px solid rgba(255,255,255,0.08); border-radius: 10px; background: rgba(255,255,255,0.03); color: #fff; font-size: 13px; font-weight: 600; outline: none; }
 .info-content { font-size: 13px; line-height: 1.7; color: rgba(255,255,255,0.8); }
 .info-content h4 { color: #4ECDC4; font-size: 14px; margin: 14px 0 6px; }
 .info-content a { color: #4ECDC4; text-decoration: none; }
@@ -88,7 +88,7 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
 .footer-links a:hover { color: #4ECDC4; }
 .footer .contact-info { margin-top: 12px; font-size: 11px; color: rgba(255,255,255,0.4); }
 .footer .contact-info a { color: #4ECDC4; text-decoration: none; }
-.ins-category { margin-bottom: 14px; }
+.ins-category { margin-bottom: 12px; }
 .ins-cat-title { font-size: 12px; font-weight: 800; color: #4ECDC4; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 4px; }
 .ins-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 .ins-card { background: linear-gradient(135deg, rgba(255,255,255,.05), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.08); border-radius: 10px; padding: 10px 4px; text-align: center; cursor: pointer; transition: all 0.2s; }
@@ -103,11 +103,39 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
 #iosGate .dl-btn { background: linear-gradient(135deg,#FF6B35,#FF8C42); color: #fff; }
 #iosGate .web-btn { background: rgba(255,255,255,.06); color: #4ECDC4; border: 1px solid rgba(78,205,196,.3); font-size: 13px; padding: 12px; }
 #iosGate .gate-note { font-size: 11px; color: rgba(255,255,255,.4); margin-top: 10px; }
-.brand-logo { width: 40px; height: 40px; object-fit: contain; margin-bottom: 6px; background: #fff; border-radius: 8px; padding: 4px; }
+
+/* COMPACT BRAND CARD (screenshot jaisa) */
+.brand-card { background: #f2f6f9; border-radius: 10px; padding: 10px 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; min-height: 78px; cursor: pointer; border: 1px solid rgba(0,0,0,.05); transition: transform .15s, box-shadow .15s; }
+.brand-card:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,.25); }
+.brand-card img { width: 44px; height: 34px; object-fit: contain; }
+.brand-card .b-fallback { display:none; font-weight: 900; font-size: 13px; color: #222; letter-spacing: -.5px; text-align:center; line-height:1.1; }
+.brand-card .b-name { font-size: 9px; font-weight: 800; color: #333; text-transform: uppercase; letter-spacing: .3px; }
+
+/* COMPACT PRODUCT ROW */
+.prod-list-wrap { background: rgba(255,255,255,.03); border-radius: 10px; padding: 6px 8px; margin-bottom: 8px; max-height: 220px; overflow-y: auto; }
+.prod-row { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px dashed rgba(255,255,255,.06); }
+.prod-row:last-child { border-bottom: none; }
+.prod-row.out { opacity: .42; }
+.prod-row input[type=checkbox] { width: 15px; height: 15px; accent-color: #4ECDC4; flex-shrink: 0; }
+.prod-info { flex: 1; min-width: 0; }
+.prod-name { font-size: 12px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.prod-meta { font-size: 9.5px; color: rgba(255,255,255,.5); margin-top: 2px; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+.prod-price { color: #FFD93D; font-weight: 800; font-size: 12px; }
+.prod-stock { font-size: 9px; padding: 1px 5px; border-radius: 6px; background: rgba(78,205,196,.12); color: #4ECDC4; font-weight: 700; }
+.prod-stock.out { background: rgba(255,71,87,.15); color: #FF4757; }
+.prod-qty { width: 42px; padding: 4px; border-radius: 6px; border: 1px solid rgba(255,255,255,.12); background: rgba(255,255,255,.05); color: #fff; text-align: center; font-size: 11px; font-weight: 700; flex-shrink: 0; }
+
+/* TOTAL BAR */
+.total-bar { background: linear-gradient(135deg, rgba(78,205,196,.14), rgba(78,205,196,.05)); border: 1px solid rgba(78,205,196,.25); padding: 8px 12px; border-radius: 10px; font-size: 13px; font-weight: 800; color: #4ECDC4; margin: 8px 0; display: flex; justify-content: space-between; align-items: center; }
+.pay-btn { width: 100%; padding: 12px; background: linear-gradient(135deg,#25D366,#128C7E); border: none; border-radius: 12px; color: #fff; font-weight: 800; font-size: 14px; cursor: pointer; }
+.pay-note { background: rgba(255,107,53,.1); border-left: 3px solid #FF6B35; padding: 7px 9px; border-radius: 8px; font-size: 10px; color: rgba(255,255,255,.7); margin-bottom: 8px; }
+
 @media (max-width:600px) {
     .service-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .service-btn { min-height: 70px; padding: 12px 2px; font-size: 9px; }
     .service-btn i { font-size: 20px; }
+    .brand-card { min-height: 72px; }
+    .brand-card img { width: 40px; height: 30px; }
 }
 </style>
 </head>
@@ -375,16 +403,16 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
     </div>
 </div>
 
-<!-- ANDROID BRAND MODAL -->
-<div class="modal-overlay" id="androidBrandModal">
+<!-- BRAND MODAL (Android + Laptop share) -->
+<div class="modal-overlay" id="brandModal">
     <div class="modal-box" style="max-width:480px;">
         <div class="modal-header">
-            <h3><i class="fab fa-android"></i> Select Android Brand</h3>
-            <button class="close-btn" onclick="closeAndroidBrandModal()">✕</button>
+            <h3 id="brandModalTitle"><i class="fas fa-building"></i> Select Brand</h3>
+            <button class="close-btn" onclick="closeBrandModal()">✕</button>
         </div>
         <div class="ins-category">
-            <div class="ins-cat-title"><i class="fas fa-building"></i> Company-wise Phones</div>
-            <div class="ins-grid" id="androidBrandGrid" style="grid-template-columns:repeat(3,1fr);"></div>
+            <div class="ins-cat-title"><i class="fas fa-tags"></i> Shop By Brand</div>
+            <div id="brandGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;"></div>
         </div>
     </div>
 </div>
@@ -437,7 +465,7 @@ const WORKER_URL = 'https://nnlgharpro-backend.nnlgharpro.workers.dev';
 const PLAY_STORE_LINK = 'https://play.google.com/store/apps/details?id=com.mycompagaganjeetsinghny.nnlgharpro';
 const APP_STORE_LINK = '';
 const RANDHAWA_PLACE_ID = 'randhawa_mobile_shop';
-const COMMISSION_RATE = 0.10; // 7% -> 10% commission (payout 90%)
+const COMMISSION_RATE = 0.10; // 10% commission (payout 90%)
 
 const firebaseConfig = {
     apiKey: "AIzaSyCBa8UmWUB-djAksNNvp14qoCY2y0HISoE",
@@ -707,7 +735,7 @@ function displayPlaces(places, serviceName, pincode) {
 }
 
 // ═══════════════════════════════════════════════════════════
-// MOBILE & LAPTOP DEALS
+// MOBILE & LAPTOP DEALS + BRAND CATEGORIES
 // ═══════════════════════════════════════════════════════════
 window.openMobileDealsModal = function() {
     if (!currentUser) { showToast('Please login first!', true); return; }
@@ -720,44 +748,72 @@ window.closeMobileDealsModal = function() {
     document.getElementById('mobileDealsTypeModal').classList.remove('show');
 };
 
-// Android brand list with logos (logo files must exist on server under /logos/)
+// Brand definitions (clean logo URLs; fallback to stylized name)
 const ANDROID_BRANDS = [
-    { name: 'OPPO', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Oppo_logo_2022.svg/120px-Oppo_logo_2022.svg.png' },
-    { name: 'VIVO', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Vivo_logo_2019.svg/120px-Vivo_logo_2019.svg.png' },
-    { name: 'Samsung', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Samsung_Logo.svg/120px-Samsung_Logo.svg.png' },
-    { name: 'Realme', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Realme_logo.svg/120px-Realme_logo.svg.png' },
-    { name: 'OnePlus', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/OnePlus_logo.svg/120px-OnePlus_logo.svg.png' },
     { name: 'Redmi', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Redmi_logo.svg/120px-Redmi_logo.svg.png' },
-    { name: 'Motorola', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Motorola_logo.svg/120px-Motorola_logo.svg.png' },
-    { name: 'Infinix', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Infinix_logo.svg/120px-Infinix_logo.svg.png' },
     { name: 'Google', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Google_2015_logo.svg/120px-Google_2015_logo.svg.png' },
-    { name: 'Pocco', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/POCO_logo.svg/120px-POCO_logo.svg.png' },
+    { name: 'Infinix', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Infinix_logo.svg/120px-Infinix_logo.svg.png' },
+    { name: 'iQOO', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/IOOO_logo.svg/120px-IOOO_logo.svg.png' },
+    { name: 'Motorola', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Motorola_logo.svg/120px-Motorola_logo.svg.png' },
+    { name: 'Nokia', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2d/Nokia_logo.svg/120px-Nokia_logo.svg.png' },
     { name: 'Nothing', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Nothing_logo.svg/120px-Nothing_logo.svg.png' },
-    { name: 'iQOO', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/IOOO_logo.svg/120px-IOOO_logo.svg.png' }
+    { name: 'Samsung', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Samsung_Logo.svg/120px-Samsung_Logo.svg.png' },
+    { name: 'OPPO', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Oppo_logo_2022.svg/120px-Oppo_logo_2022.svg.png' },
+    { name: 'POCO', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/POCO_logo.svg/120px-POCO_logo.svg.png' },
+    { name: 'Realme', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Realme_logo.svg/120px-Realme_logo.svg.png' },
+    { name: 'VIVO', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Vivo_logo_2019.svg/120px-Vivo_logo_2019.svg.png' },
+    { name: 'OnePlus', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/OnePlus_logo.svg/120px-OnePlus_logo.svg.png' }
 ];
 
-function renderAndroidBrands() {
-    const grid = document.getElementById('androidBrandGrid');
+const LAPTOP_BRANDS = [
+    { name: 'HP', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/HP_logo_2012.svg/120px-HP_logo_2012.svg.png' },
+    { name: 'Dell', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/18/Dell_logo_2016.svg/120px-Dell_logo_2016.svg.png' },
+    { name: 'Lenovo', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Lenovo_logo_2015.svg/120px-Lenovo_logo_2015.svg.png' },
+    { name: 'Asus', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2e/ASUS_Logo.svg/120px-ASUS_Logo.svg.png' },
+    { name: 'Acer', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Acer_2011.svg/120px-Acer_2011.svg.png' },
+    { name: 'Apple', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/f/fa/Apple_logo_black.svg/120px-Apple_logo_black.svg.png' },
+    { name: 'MSI', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/MSI_logo.svg/120px-MSI_logo.svg.png' },
+    { name: 'Samsung', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Samsung_Logo.svg/120px-Samsung_Logo.svg.png' },
+    { name: 'LG', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/LG_logo_%282015%29.svg/120px-LG_logo_%282015%29.svg.png' },
+    { name: 'Microsoft', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/44/Microsoft_logo.svg/120px-Microsoft_logo.svg.png' },
+    { name: 'Xiaomi', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/29/Xiaomi_logo.svg/120px-Xiaomi_logo.svg.png' },
+    { name: 'Realme', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Realme_logo.svg/120px-Realme_logo.svg.png' }
+];
+
+let currentBrandType = 'Android Phone';
+
+function renderBrandGrid(brands) {
+    const grid = document.getElementById('brandGrid');
     if (!grid) return;
-    grid.innerHTML = ANDROID_BRANDS.map(b => `
-        <div class="ins-card" onclick="handleAndroidBrandClick('${b.name.replace(/'/g, "\\'")}')">
-            <img src="${b.logo}" class="brand-logo" onerror="this.style.display='none'">
-            <span class="ins-name">${b.name}</span>
+    grid.innerHTML = brands.map(b => `
+        <div class="brand-card" onclick="handleBrandClick('${b.name.replace(/'/g, "\\'")}')">
+            <img src="${b.logo}" alt="${b.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+            <div class="b-fallback">${b.name}</div>
+            <div class="b-name">${b.name}</div>
         </div>
     `).join('');
 }
 
-window.openAndroidBrandModal = function() {
-    renderAndroidBrands();
-    document.getElementById('androidBrandModal').classList.add('show');
+window.openBrandModal = function(type) {
+    currentBrandType = type;
+    const title = document.getElementById('brandModalTitle');
+    const grid = document.getElementById('brandGrid');
+    if (type === 'Android Phone') {
+        title.innerHTML = '<i class="fab fa-android" style="color:#4ECDC4;"></i> Android — Shop By Brand';
+        renderBrandGrid(ANDROID_BRANDS);
+    } else {
+        title.innerHTML = '<i class="fas fa-laptop" style="color:#4ECDC4;"></i> Laptop — Shop By Brand';
+        renderBrandGrid(LAPTOP_BRANDS);
+    }
+    document.getElementById('brandModal').classList.add('show');
 };
-window.closeAndroidBrandModal = function() {
-    document.getElementById('androidBrandModal').classList.remove('show');
+window.closeBrandModal = function() {
+    document.getElementById('brandModal').classList.remove('show');
 };
 
-window.handleAndroidBrandClick = async function(brandName) {
-    document.getElementById('androidBrandModal').classList.remove('show');
-    await handleMobileDealsType('Android Phone', brandName);
+window.handleBrandClick = async function(brandName) {
+    document.getElementById('brandModal').classList.remove('show');
+    await handleMobileDealsType(currentBrandType, brandName);
 };
 
 window.handleMobileDealsType = async function(productType, brandName) {
@@ -766,16 +822,14 @@ window.handleMobileDealsType = async function(productType, brandName) {
     if (!/^\d{6}$/.test(pincode)) { showToast('⚠️ Pehle valid 6-digit pincode daalein', true); return; }
     document.getElementById('mobileDealsTypeModal').classList.remove('show');
 
-    // Android -> pehle brand select karwao
-    if (productType === 'Android Phone' && !brandName) {
-        openAndroidBrandModal();
+    // Android/Laptop -> brand select karwao
+    if ((productType === 'Android Phone' || productType === 'Laptop') && !brandName) {
+        openBrandModal(productType);
         return;
     }
 
     try {
-        // 1. Try fixed doc ID
         let doc = await db.collection('business_providers').doc(RANDHAWA_PLACE_ID).get();
-        // 2. Fallback: find first active Mobile Deals shop
         if (!doc.exists || !doc.data().isActive || !doc.data().products || doc.data().products.length === 0) {
             const snap = await db.collection('business_providers').where('isActive', '==', true).get();
             const candidates = snap.docs.filter(d => {
@@ -786,7 +840,6 @@ window.handleMobileDealsType = async function(productType, brandName) {
         }
         if (doc.exists && doc.data().isActive && doc.data().products && doc.data().products.length > 0) {
             const d = doc.data();
-            // Filter products by type
             let filteredProducts = d.products.filter(p => {
                 const pType = (p.type || '').toLowerCase();
                 if (productType === 'iPhone') return pType.includes('iphone') || (p.name || '').toLowerCase().includes('iphone');
@@ -794,8 +847,7 @@ window.handleMobileDealsType = async function(productType, brandName) {
                 if (productType === 'Laptop') return pType.includes('laptop');
                 return true;
             });
-            // Android brand filter
-            if (productType === 'Android Phone' && brandName) {
+            if (brandName) {
                 const bn = brandName.toLowerCase();
                 filteredProducts = filteredProducts.filter(p => {
                     const pBrand = (p.brand || '').toLowerCase();
@@ -804,10 +856,10 @@ window.handleMobileDealsType = async function(productType, brandName) {
                 });
             }
             if (filteredProducts.length > 0) {
-                const label = productType === 'Android Phone' ? `Android Phone - ${brandName}` : productType;
+                const label = brandName ? `${productType} - ${brandName}` : productType;
                 openOrderForm(doc.id, d.name || 'Randhawa Mobile & Laptop Shop', d.address || '', filteredProducts, d.ownerUid || null, label);
             } else {
-                showToast(`⚠️ ${brandName ? brandName + ' ' : ''}${productType} ke products abhi available nahi hain. Admin se contact karein.`, true);
+                showToast(`⚠️ ${brandName ? brandName + ' ' : ''}${productType} ke products abhi available nahi hain.`, true);
             }
         } else {
             showToast('⚠️ Mobile & Laptop Deals shop abhi setup nahi hui. Admin se contact karein.', true);
@@ -861,9 +913,7 @@ window.handleHospitalClick = async function(specialist) {
     } catch(e) { showToast('❌ ' + e.message, true); }
 };
 
-// ═══════════════════════════════════════════════════════════
 // FOOD CATEGORY SECTION
-// ═══════════════════════════════════════════════════════════
 window.openFoodCategoryModal = function() {
     if (!currentUser) { showToast('Login first', true); return; }
     const pincode = document.getElementById('pincode').value.trim();
@@ -907,9 +957,7 @@ window.handleFoodCategoryClick = async function(foodCategory) {
     } catch(e) { showToast('❌ ' + e.message, true); }
 };
 
-// ═══════════════════════════════════════════════════════════
 // SERVICES CATEGORY SECTION
-// ═══════════════════════════════════════════════════════════
 window.openServicesCategoryModal = function() {
     if (!currentUser) { showToast('Login first', true); return; }
     const pincode = document.getElementById('pincode').value.trim();
@@ -953,9 +1001,7 @@ window.handleServiceCategoryClick = async function(serviceCategory) {
     } catch(e) { showToast('❌ ' + e.message, true); }
 };
 
-// ═══════════════════════════════════════════════════════════
 // ELECTRONICS CATEGORY SECTION
-// ═══════════════════════════════════════════════════════════
 window.openElectronicsCategoryModal = function() {
     if (!currentUser) { showToast('Login first', true); return; }
     const pincode = document.getElementById('pincode').value.trim();
@@ -983,7 +1029,6 @@ window.handleElectronicsCategoryClick = async function(elecCategory) {
             handler: async function () {
                 showToast('✅ Payment Successful! Searching...');
                 try {
-                    // Mobile Shop & Computer/Laptop Shop: multiple queries
                     let queries = [elecCategory];
                     if (elecCategory === 'Mobile Shop') queries = ['mobile phone shop', 'mobile shop'];
                     if (elecCategory === 'Computer & Laptop Shop') queries = ['computer store', 'laptop shop'];
@@ -1004,7 +1049,6 @@ window.handleElectronicsCategoryClick = async function(elecCategory) {
                             if (data.success && data.places) all = all.concat(data.places);
                         } catch(e) {}
                     }
-                    // dedup
                     const seen = new Set();
                     all = all.filter(p => { if (seen.has(p.placeId)) return false; seen.add(p.placeId); return true; });
                     if (all.length > 0) displayPlaces(all, elecCategory, pincode);
@@ -1019,7 +1063,7 @@ window.handleElectronicsCategoryClick = async function(elecCategory) {
 };
 
 // ═══════════════════════════════════════════════════════════
-// PRODUCTS & PRICE FLOW
+// PRODUCTS & PRICE FLOW (COMPACT)
 // ═══════════════════════════════════════════════════════════
 window.selectBusiness = async function(placeId, name, address) {
     document.getElementById('placesModal').remove();
@@ -1037,17 +1081,22 @@ function openOrderForm(placeId, businessName, businessAddress, products, bizOwne
     let productsHtml = '';
     if (products && products.length > 0) {
         productsHtml = `
-            <div style="background:rgba(255,255,255,.03); border-radius:10px; padding:10px; margin-bottom:10px;">
-                <div style="font-size:11px; font-weight:700; color:#4ECDC4; margin-bottom:8px;">Select Products ${productTypeLabel ? '(' + productTypeLabel + ')' : ''}:</div>
+            <div style="font-size:10px; font-weight:800; color:#4ECDC4; margin-bottom:5px; letter-spacing:.3px; text-transform:uppercase;">Select Products ${productTypeLabel ? '• ' + productTypeLabel : ''}</div>
+            <div class="prod-list-wrap">
                 ${products.map((p, i) => {
                     const out = Number(p.qty) <= 0;
                     return `
-                    <div style="display:flex; align-items:center; justify-content:space-between; padding:8px 0; border-bottom:1px solid rgba(255,255,255,.05); ${out ? 'opacity:.45;' : ''}">
-                        <label style="font-size:13px; display:flex; align-items:center; gap:8px; cursor:${out ? 'not-allowed' : 'pointer'};">
-                            <input type="checkbox" class="prod-check" data-index="${i}" ${out ? 'disabled' : ''} onchange="recalcTotal()" style="width:16px; height:16px;">
-                            <span>${p.name} <small style="color:rgba(255,255,255,.55);">(${p.condition || 'New'})</small> - <strong style="color:#FFD93D;">₹${p.price}</strong> ${out ? '<span style="color:#FF4757; font-weight:800;">OUT</span>' : `<small style="color:rgba(255,255,255,.45);">Stock: ${p.qty}</small>`}</span>
-                        </label>
-                        <input type="number" class="prod-qty" data-index="${i}" min="1" max="${p.qty || 1}" value="1" ${out ? 'disabled' : ''} style="width:55px; padding:5px; border-radius:6px; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.05); color:#fff; text-align:center;" onchange="recalcTotal()">
+                    <div class="prod-row ${out ? 'out' : ''}">
+                        <input type="checkbox" class="prod-check" data-index="${i}" ${out ? 'disabled' : ''} onchange="recalcTotal()">
+                        <div class="prod-info">
+                            <div class="prod-name">${p.name}</div>
+                            <div class="prod-meta">
+                                <span class="prod-price">₹${p.price}</span>
+                                <span>${p.condition || 'New'}</span>
+                                ${out ? '<span class="prod-stock out">OUT</span>' : `<span class="prod-stock">Qty ${p.qty}</span>`}
+                            </div>
+                        </div>
+                        <input type="number" class="prod-qty" data-index="${i}" min="1" max="${p.qty || 1}" value="1" ${out ? 'disabled' : ''} onchange="recalcTotal()">
                     </div>`;
                 }).join('')}
             </div>
@@ -1056,21 +1105,21 @@ function openOrderForm(placeId, businessName, businessAddress, products, bizOwne
 
     const html = `
         <div class="modal-overlay show" id="orderModal">
-            <div class="modal-box">
-                <div class="modal-header"><h3><i class="fas fa-utensils"></i> Order from ${businessName}</h3><button class="close-btn" onclick="document.getElementById('orderModal').remove()">✕</button></div>
-                <div style="font-size:11px;color:rgba(255,255,255,.5);margin-bottom:12px;">📍 ${businessAddress}</div>
+            <div class="modal-box" style="padding:14px;">
+                <div class="modal-header" style="margin-bottom:8px;padding-bottom:6px;">
+                    <h3 style="font-size:14px;"><i class="fas fa-bag-shopping"></i> Order — ${businessName}</h3>
+                    <button class="close-btn" onclick="document.getElementById('orderModal').remove()">✕</button>
+                </div>
+                <div style="font-size:10px;color:rgba(255,255,255,.45);margin-bottom:8px;">📍 ${businessAddress}</div>
                 <div class="form-group"><label>Your Name</label><input type="text" id="orderName" value="${currentUser.displayName || ''}"></div>
                 <div class="form-group"><label>Phone Number</label><input type="tel" id="orderPhone" maxlength="10" placeholder="10-digit mobile"></div>
                 <div class="form-group"><label>Delivery Address</label><textarea id="orderAddress" rows="2" placeholder="Pura address likhein"></textarea></div>
                 ${productsHtml}
-                <div class="form-group"><label>Additional Notes (optional)</label><textarea id="orderNotes" rows="2" placeholder="Kuch aur bolna ho toh likhein..."></textarea></div>
-                <div style="background:rgba(78,205,196,.1); padding:10px; border-radius:8px; font-size:14px; font-weight:800; color:#4ECDC4; margin-bottom:10px; display:flex; justify-content:space-between;">
-                    <span>Total Amount:</span>
-                    <span>₹<span id="orderTotal">0</span></span>
-                </div>
+                <div class="form-group" style="margin-top:6px;"><label>Notes (optional)</label><input type="text" id="orderNotes" placeholder="Kuch aur bolna ho toh..."></div>
+                <div class="total-bar"><span>Total Amount</span><span>₹<span id="orderTotal">0</span></span></div>
                 <input type="hidden" id="orderAmount">
-                <div style="background:rgba(255,107,53,.1);border-left:3px solid #FF6B35;padding:10px;border-radius:8px;font-size:11px;color:rgba(255,255,255,.7);margin-bottom:10px;">⚠️ Prepaid only. Delivery business handle karega. NnlGharPro sirf order booking platform hai.</div>
-                <button onclick="submitOrder('${placeId}', '${businessName.replace(/'/g, "\\'")}', '${bizOwnerUid || ''}')" style="width:100%;padding:14px;background:linear-gradient(135deg,#25D366,#128C7E);border:none;border-radius:12px;color:#fff;font-weight:800;font-size:15px;cursor:pointer;"><i class="fas fa-lock"></i> Pay & Place Order</button>
+                <div class="pay-note">⚠️ Prepaid only. Delivery business handle karega. NnlGharPro sirf booking platform hai.</div>
+                <button onclick="submitOrder('${placeId}', '${businessName.replace(/'/g, "\\'")}', '${bizOwnerUid || ''}')" class="pay-btn"><i class="fas fa-lock"></i> Pay & Place Order</button>
             </div>
         </div>`;
     document.body.insertAdjacentHTML('beforeend', html);
@@ -1128,7 +1177,7 @@ window.submitOrder = async function(placeId, businessName, bizOwnerUid) {
             handler: async function (response) {
                 const commissionAmount = Math.round(amount * COMMISSION_RATE);
                 const businessPayout = Math.round(amount * (1 - COMMISSION_RATE));
-                await db.collection('orders').add({
+                const orderRef = await db.collection('orders').add({
                     placeId, businessName, customerName: name, customerPhone: phone, customerAddress: address,
                     items: selectedItems, notes,
                     totalAmount: amount, commissionRate: COMMISSION_RATE, commissionAmount, businessPayout,
@@ -1146,10 +1195,17 @@ window.submitOrder = async function(placeId, businessName, bizOwnerUid) {
                     await db.collection('business_providers').doc(placeId).update({ products: newProds });
                     if (bizOwnerUid) await db.collection('providers').doc(bizOwnerUid).update({ products: newProds });
                 } catch(e) {}
-                const msg = `🛒 *New Order - NnlGharPro*%0A%0A*Business:* ${businessName}%0A*Customer:* ${name} (${phone})%0A*Address:* ${address}%0A*Items:* ${itemsSummary}%0A*Amount:* ₹${amount}%0A*Commission (10%):* ₹${commissionAmount}%0A*Payout (90%):* ₹${businessPayout}%0A*Payment ID:* ${response.razorpay_payment_id}`;
-                window.open(`https://wa.me/919588562553?text=${msg}`, '_blank');
                 document.getElementById('orderModal').remove();
-                showToast('✅ Order placed! Business confirm karega.');
+                showToast('✅ Order placed! Receipt ready...');
+                // Attractive receipt modal + WhatsApp
+                showReceiptModal({
+                    orderId: orderRef.id,
+                    businessName, name, phone, address, notes,
+                    items: selectedItems, amount, commissionAmount, businessPayout,
+                    paymentId: response.razorpay_payment_id,
+                    razorpayOrderId: orderData.order_id,
+                    date: new Date()
+                });
             },
             prefill: { name, email: currentUser.email, contact: phone }, theme: { color: "#FF6B35" }
         };
@@ -1157,21 +1213,88 @@ window.submitOrder = async function(placeId, businessName, bizOwnerUid) {
     } catch (e) { showToast('❌ ' + e.message, true); }
 };
 
+// ATTRACTIVE RECEIPT MODAL + WHATSAPP
+function showReceiptModal(r) {
+    const dateStr = r.date.toLocaleString('en-IN', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' });
+    const itemsLines = r.items.map(i => `${i.name} × ${i.qty} — ₹${i.price * i.qty}`).join('\n');
+    const receiptHtml = `
+        <div class="modal-overlay show" id="receiptModal">
+            <div class="modal-box" style="max-width:380px; padding:18px; border:1px solid rgba(78,205,196,.35);">
+                <div style="text-align:center; margin-bottom:12px;">
+                    <div style="font-size:28px;">🧾</div>
+                    <div style="font-size:17px; font-weight:900; color:#4ECDC4; letter-spacing:.5px;">PAYMENT RECEIPT</div>
+                    <div style="font-size:10px; color:rgba(255,255,255,.45); margin-top:2px;">NnlGharPro • Order Confirmed ✅</div>
+                </div>
+                <div style="background:rgba(255,255,255,.03); border-radius:10px; padding:10px 12px; font-size:12px; line-height:1.8;">
+                    <div style="display:flex;justify-content:space-between;"><span style="color:rgba(255,255,255,.5);">Order ID</span><b>#${r.orderId.slice(0,8).toUpperCase()}</b></div>
+                    <div style="display:flex;justify-content:space-between;"><span style="color:rgba(255,255,255,.5);">Date</span><span>${dateStr}</span></div>
+                    <div style="display:flex;justify-content:space-between;"><span style="color:rgba(255,255,255,.5);">Business</span><b>${r.businessName}</b></div>
+                    <div style="display:flex;justify-content:space-between;"><span style="color:rgba(255,255,255,.5);">Customer</span><span>${r.name} (${r.phone})</span></div>
+                </div>
+                <div style="margin-top:10px; background:rgba(255,255,255,.03); border-radius:10px; padding:10px 12px;">
+                    <div style="font-size:10px; font-weight:800; color:#4ECDC4; margin-bottom:5px;">ITEMS</div>
+                    ${r.items.map(i => `<div style="display:flex;justify-content:space-between;font-size:12px;padding:2px 0;"><span>${i.name} × ${i.qty}</span><b>₹${i.price * i.qty}</b></div>`).join('')}
+                </div>
+                <div class="total-bar" style="margin-top:10px;"><span>Total Paid</span><span>₹${r.amount}</span></div>
+                <div style="background:rgba(255,255,255,.03); border-radius:10px; padding:8px 12px; font-size:11px; color:rgba(255,255,255,.65); line-height:1.7; margin-bottom:10px;">
+                    <div>💳 Payment ID: <b>${r.paymentId}</b></div>
+                    <div>📊 Commission (10%): ₹${r.commissionAmount} | Payout (90%): ₹${r.businessPayout}</div>
+                    <div style="margin-top:4px;">📍 ${r.address}</div>
+                </div>
+                <button onclick="sendReceiptWhatsApp()" style="width:100%;padding:12px;background:linear-gradient(135deg,#25D366,#128C7E);border:none;border-radius:12px;color:#fff;font-weight:800;font-size:14px;cursor:pointer;margin-bottom:8px;"><i class="fab fa-whatsapp"></i> Send Receipt on WhatsApp</button>
+                <button onclick="closeReceiptModal()" style="width:100%;padding:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;color:#fff;font-weight:700;font-size:12px;cursor:pointer;">Done</button>
+            </div>
+        </div>`;
+    document.body.insertAdjacentHTML('beforeend', receiptHtml);
+    window._lastReceipt = { ...r, itemsLines, dateStr };
+}
+
+window.sendReceiptWhatsApp = function() {
+    const r = window._lastReceipt;
+    if (!r) return;
+    const msg =
+`🧾 *NnlGharPro — PAYMENT RECEIPT* ✅
+━━━━━━━━━━━━━━━━━━
+🆔 *Order ID:* #${r.orderId.slice(0,8).toUpperCase()}
+📅 *Date:* ${r.dateStr}
+🏪 *Business:* ${r.businessName}
+👤 *Customer:* ${r.name} (${r.phone})
+📍 *Address:* ${r.address}
+━━━━━━━━━━━━━━━━━━
+🛍️ *ITEMS*
+${r.items.map(i => `• ${i.name} × ${i.qty} — ₹${i.price * i.qty}`).join('\n')}
+━━━━━━━━━━━━━━━━━━
+💰 *Total Paid:* ₹${r.amount}
+📊 *Commission (10%):* ₹${r.commissionAmount}
+💵 *Business Payout (90%):* ₹${r.businessPayout}
+💳 *Payment ID:* ${r.paymentId}
+${r.notes ? `📝 *Notes:* ${r.notes}` : ''}
+━━━━━━━━━━━━━━━━━━
+✅ *Order Confirmed* — Business aapse contact karega.
+📞 Support: +91 95885 62553
+🌐 www.nnlgharpro.in`;
+    window.open(`https://wa.me/919588562553?text=${encodeURIComponent(msg)}`, '_blank');
+};
+window.closeReceiptModal = function() {
+    const m = document.getElementById('receiptModal');
+    if (m) m.remove();
+};
+
 function openManualOrderForm(placeId, businessName, businessAddress) {
     const html = `
         <div class="modal-overlay show" id="orderModal">
-            <div class="modal-box">
-                <div class="modal-header"><h3><i class="fas fa-store"></i> Order from ${businessName}</h3><button class="close-btn" onclick="document.getElementById('orderModal').remove()">✕</button></div>
-                <div style="font-size:11px;color:rgba(255,255,255,.5);margin-bottom:12px;">📍 ${businessAddress}</div>
-                <div style="background:rgba(78,205,196,.1);border-left:3px solid #4ECDC4;padding:10px;border-radius:8px;font-size:11px;color:#4ECDC4;margin-bottom:12px;">
-                    ✅ Ye business abhi registered nahi hai. Aapka order bina payment ke humare paas aayega, hum business se confirm karke aapse contact karenge.
+            <div class="modal-box" style="padding:14px;">
+                <div class="modal-header" style="margin-bottom:8px;padding-bottom:6px;"><h3 style="font-size:14px;"><i class="fas fa-store"></i> Order — ${businessName}</h3><button class="close-btn" onclick="document.getElementById('orderModal').remove()">✕</button></div>
+                <div style="font-size:10px;color:rgba(255,255,255,.45);margin-bottom:8px;">📍 ${businessAddress}</div>
+                <div style="background:rgba(78,205,196,.1);border-left:3px solid #4ECDC4;padding:7px 9px;border-radius:8px;font-size:10px;color:#4ECDC4;margin-bottom:9px;">
+                    ✅ Ye business abhi registered nahi hai. Order bina payment ke humare paas aayega.
                 </div>
                 <div class="form-group"><label>Your Name</label><input type="text" id="orderName" value="${currentUser.displayName || ''}"></div>
                 <div class="form-group"><label>Phone Number</label><input type="tel" id="orderPhone" maxlength="10" placeholder="10-digit mobile"></div>
                 <div class="form-group"><label>Delivery Address</label><textarea id="orderAddress" rows="2" placeholder="Pura address likhein"></textarea></div>
-                <div class="form-group"><label>Your Order (Items & Quantity)</label><textarea id="orderItems" rows="3" placeholder="Jaise: 2 Paneer Tikka, 1 Butter Naan"></textarea></div>
+                <div class="form-group"><label>Your Order (Items & Quantity)</label><textarea id="orderItems" rows="2" placeholder="Jaise: 2 Paneer Tikka, 1 Butter Naan"></textarea></div>
                 <div class="form-group"><label>Approx Amount (Optional ₹)</label><input type="number" id="orderAmountManual" placeholder="Approx amount (optional)"></div>
-                <button onclick="submitManualOrder('${placeId}', '${businessName.replace(/'/g, "\\'")}')" style="width:100%;padding:14px;background:linear-gradient(135deg,#25D366,#128C7E);border:none;border-radius:12px;color:#fff;font-weight:800;font-size:15px;cursor:pointer;"><i class="fab fa-whatsapp"></i> Send Order via WhatsApp</button>
+                <button onclick="submitManualOrder('${placeId}', '${businessName.replace(/'/g, "\\'")}')" class="pay-btn"><i class="fab fa-whatsapp"></i> Send Order via WhatsApp</button>
             </div>
         </div>`;
     document.body.insertAdjacentHTML('beforeend', html);
@@ -1249,7 +1372,7 @@ window.shareQuoteToWhatsApp = function() {
     closeInsuranceSection();
 };
 
-// INFO (Professional Descriptions)
+// INFO
 const INFO_CONTENT = {
     about: { 
         title: 'About NnlGharPro', 
