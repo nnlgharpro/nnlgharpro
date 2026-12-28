@@ -46,13 +46,13 @@ body { font-family: 'Inter', sans-serif; background: #0f0c29; color: #fff; paddi
 .form-group label { font-size: 11px; font-weight: 700; color: rgba(255,255,255,.5); display: block; margin-bottom: 6px; text-transform: uppercase; }
 .form-group input, .form-group textarea { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #fff; font-size: 13px; outline: none; }
 .product-row { display: grid; grid-template-columns: 1fr 75px 55px 110px 110px 100px 28px; gap: 5px; margin-bottom: 8px; align-items: center; }
-.product-row.edit-row { grid-template-columns: 1fr 75px 55px 110px 110px 28px; }
+.product-row.edit-row { grid-template-columns: 1fr 75px 55px 105px 105px 95px 28px; }
 .product-row input, .product-row select { padding: 6px; border-radius: 6px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #fff; font-size: 11px; width: 100%; }
 .product-row button { background: #FF4757; border: none; color: #fff; border-radius: 6px; padding: 6px; cursor: pointer; }
 .owner-num-input { width: 180px; padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #fff; font-size: 12px; outline: none; }
-@media (max-width: 700px) {
-    .product-row { grid-template-columns: 1fr 65px 45px 90px 90px 80px 28px; gap: 4px; }
-    .product-row.edit-row { grid-template-columns: 1fr 65px 45px 90px 90px 28px; }
+@media (max-width: 760px) {
+    .product-row { grid-template-columns: 1fr 60px 42px 88px 88px 78px 26px; gap: 4px; }
+    .product-row.edit-row { grid-template-columns: 1fr 60px 42px 88px 88px 78px 26px; }
     .product-row input, .product-row select { font-size: 10px; padding: 5px; }
 }
 </style>
@@ -113,7 +113,7 @@ body { font-family: 'Inter', sans-serif; background: #0f0c29; color: #fff; paddi
 
 <!-- EDIT BUSINESS MODAL (with Products editor) -->
 <div class="modal-overlay" id="editBusinessModal" style="position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;justify-content:center;align-items:center;z-index:99999;padding:16px;overflow-y:auto;">
-    <div style="background:#1a1a2e;padding:24px;border-radius:20px;max-width:760px;width:100%;max-height:90vh;overflow-y:auto;border:1px solid rgba(255,255,255,.08);">
+    <div style="background:#1a1a2e;padding:24px;border-radius:20px;max-width:780px;width:100%;max-height:90vh;overflow-y:auto;border:1px solid rgba(255,255,255,.08);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.05);">
             <h3 style="font-size:18px;margin:0;">✏️ Edit Business</h3>
             <button onclick="closeEditBusiness()" style="background:none;border:none;color:rgba(255,255,255,.4);font-size:22px;cursor:pointer;">✕</button>
@@ -420,15 +420,6 @@ function getBrandsForType(type) {
     return ALL_BRANDS;
 }
 
-function brandOptionsHtml(selectedBrand, type) {
-    const list = getBrandsForType(type);
-    let html = `<option value="" ${!selectedBrand?'selected':''}>Brand...</option>`;
-    list.forEach(b => {
-        html += `<option value="${b}" ${selectedBrand===b?'selected':''}>${b}</option>`;
-    });
-    return html;
-}
-
 function renderRProducts() {
     const box = document.getElementById('rProductsList');
     if (!box) return;
@@ -478,7 +469,6 @@ window.rProdField = function(i, key, val) {
     if (key === 'price' || key === 'qty') randhawaProducts[i][key] = parseFloat(val) || 0;
     else {
         randhawaProducts[i][key] = val;
-        // If type changed, re-render to update brand options
         if (key === 'type') renderRProducts();
     }
 };
@@ -612,13 +602,30 @@ window.openAddBusinessWithData = function(name, placeId) {
 
 window.deleteManualLead = async function(id) { if (confirm('Delete manual lead?')) await db.collection('manual_orders').doc(id).delete(); };
 
+// ACTIVATE / DEACTIVATE — also unlock/lock provider portal products
 window.activateBusiness = async function(id) {
-    await db.collection('business_providers').doc(id).update({ isActive: true });
-    showToast('✅ Business activated!');
+    const b = allBusinesses.find(x => x.id === id);
+    try {
+        await db.collection('business_providers').doc(id).update({ isActive: true });
+        if (b && b.ownerUid) {
+            try {
+                await db.collection('providers').doc(b.ownerUid).update({ status: 'verified' });
+            } catch(e) { console.log('Provider status update skipped:', e.message); }
+        }
+        showToast('✅ Business activated! Provider products unlocked.');
+    } catch(e) { showToast('❌ ' + e.message); }
 };
 window.deactivateBusiness = async function(id) {
-    await db.collection('business_providers').doc(id).update({ isActive: false });
-    showToast('⚠️ Business deactivated');
+    const b = allBusinesses.find(x => x.id === id);
+    try {
+        await db.collection('business_providers').doc(id).update({ isActive: false });
+        if (b && b.ownerUid) {
+            try {
+                await db.collection('providers').doc(b.ownerUid).update({ status: 'pending_verification' });
+            } catch(e) { console.log('Provider status reset skipped:', e.message); }
+        }
+        showToast('⚠️ Business deactivated — provider products locked');
+    } catch(e) { showToast('❌ ' + e.message); }
 };
 
 // EDIT BUSINESS + PRODUCTS
@@ -649,6 +656,7 @@ function renderEditProducts() {
     editProducts.forEach((p, i) => {
         const row = document.createElement('div');
         row.className = 'product-row edit-row';
+        const cond = p.condition || 'New';
         const brandsList = getBrandsForType(p.type);
         const brandOptions = `<option value="" ${!p.brand?'selected':''}>Brand...</option>` + brandsList.map(b => `<option value="${b}" ${p.brand===b?'selected':''}>${b}</option>`).join('');
         row.innerHTML = `
@@ -663,6 +671,12 @@ function renderEditProducts() {
             </select>
             <select onchange="editProdField(${i},'brand',this.value)">
                 ${brandOptions}
+            </select>
+            <select onchange="editProdField(${i},'condition',this.value)">
+                <option value="New" ${cond==='New'?'selected':''}>New</option>
+                <option value="Open Box" ${cond==='Open Box'?'selected':''}>Open Box</option>
+                <option value="Refurbished" ${cond==='Refurbished'?'selected':''}>Refurbished</option>
+                <option value="Used" ${cond==='Used'?'selected':''}>Used</option>
             </select>
             <button onclick="removeEditProduct(${i})">✕</button>
         `;
