@@ -158,7 +158,7 @@ const auth = firebase.auth();
 function showToast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.style.display = 'block'; setTimeout(() => t.style.display = 'none', 3000); }
 
 let adminInitialized = false;
-let allOrders = [], allBusinesses = [], allManual = [];
+let allOrders = [], allBusinesses = [], allManual = [], allSettlements = [];
 let editingBusinessId = null;
 let editProducts = [];
 let randhawaProducts = [];
@@ -257,6 +257,11 @@ function initAdmin() {
             randhawaProducts = [];
             renderRandhawaProducts();
         }
+    });
+    // settlements collection (permanent records)
+    db.collection('settlements').orderBy('settledAt', 'desc').onSnapshot(snap => {
+        allSettlements = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderSettlements();
     });
     db.collection('broadcast').doc('current').onSnapshot(doc => {
         const box = document.getElementById('broadcastCurrent');
@@ -507,6 +512,7 @@ window.saveRandhawaProducts = async function() {
     } catch(e) { showToast('❌ ' + e.message); }
 };
 
+// SETTLEMENTS — with CSV export & permanent settlements collection
 function renderSettlements() {
     const byBusiness = {};
     allOrders.filter(o => o.settlementStatus === 'pending').forEach(o => {
@@ -515,7 +521,26 @@ function renderSettlements() {
         byBusiness[o.businessName].total += o.businessPayout || 0;
     });
     const list = Object.values(byBusiness);
-    document.getElementById('tab-settlements').innerHTML = list.length ? list.map(b => `
+
+    const exportBar = `
+        <div class="card" style="border-left-color:#9b5de5;">
+            <div style="font-size:14px;font-weight:800;color:#FF6B35;margin-bottom:10px;">📤 Export / Backup Records (CSV — Excel me kholein)</div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-green btn-sm" onclick="exportSettlementsCSV('settled')">📊 Export All Settled</button>
+                <button class="btn btn-yellow btn-sm" onclick="exportSettlementsCSV('pending')">⏳ Export Pending</button>
+                <button class="btn btn-blue btn-sm" onclick="exportOrdersCSV()">📋 Export All Orders</button>
+                <button class="btn btn-purple btn-sm" onclick="exportManualCSV()">🗂️ Export Manual Leads</button>
+            </div>
+            <div style="font-size:11px;color:rgba(255,255,255,.5);margin-top:8px;">
+                💡 CSV file download hoti hai — Excel ya Google Sheets mein turant khul jayegi. Koi Firestore space nahi lagta.
+            </div>
+            <div style="font-size:11px;color:rgba(255,255,255,.5);margin-top:4px;">
+                🗄️ Permanent settlements records: <strong style="color:#4ECDC4;">${allSettlements.length}</strong> (Mark Paid karne par automatically save hote hain)
+            </div>
+        </div>
+    `;
+
+    const pendingHtml = list.length ? list.map(b => `
         <div class="card">
             <div class="row"><strong>${b.name}</strong><span style="color:#FFD93D;">₹${b.total} pending</span></div>
             <div class="row"><span>Orders: ${b.orders.length}</span></div>
@@ -527,7 +552,117 @@ function renderSettlements() {
             `).join('')}
         </div>
     `).join('') : '<p style="color:rgba(255,255,255,.5);">Koi pending settlement nahi.</p>';
+
+    const settledHtml = allSettlements.length ? `
+        <div class="card" style="border-left-color:#4ECDC4;">
+            <div style="font-size:14px;font-weight:800;color:#4ECDC4;margin-bottom:10px;">✅ Permanent Settlement Records (${allSettlements.length})</div>
+            <div style="max-height:260px;overflow-y:auto;">
+                ${allSettlements.slice(0,50).map(s => `
+                    <div style="padding:8px;background:rgba(255,255,255,.03);border-radius:8px;font-size:12px;margin-bottom:6px;">
+                        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+                            <strong>${s.businessName || 'N/A'}</strong>
+                            <span style="color:#FFD93D;">Payout ₹${s.businessPayout || 0}</span>
+                        </div>
+                        <div style="color:rgba(255,255,255,.55);font-size:11px;margin-top:3px;">
+                            Order: ${(s.orderId||'').slice(0,8)} • UPI Ref: ${s.upiReference || 'N/A'}
+                        </div>
+                        <div style="color:rgba(255,255,255,.55);font-size:11px;">
+                            Settled: ${s.settledAt?.toDate().toLocaleString() || 'N/A'}
+                        </div>
+                    </div>
+                `).join('')}
+            </div>
+            ${allSettlements.length > 50 ? '<div style="font-size:11px;color:rgba(255,255,255,.4);margin-top:6px;">Showing latest 50 — CSV export karke sab dekhein.</div>' : ''}
+        </div>
+    ` : '';
+
+    document.getElementById('tab-settlements').innerHTML = exportBar + pendingHtml + settledHtml;
 }
+
+// CSV HELPER
+function downloadCSV(filename, headers, rows) {
+    const csv = [headers, ...rows]
+        .map(row => row.map(cell => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(','))
+        .join('\n');
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(link.href);
+    showToast('✅ CSV downloaded! Excel mein kholein');
+}
+
+window.exportSettlementsCSV = function(type) {
+    let orders = allOrders;
+    if (type === 'pending') orders = orders.filter(o => o.settlementStatus === 'pending');
+    if (type === 'settled') orders = orders.filter(o => o.settlementStatus === 'paid');
+
+    const headers = ['Order ID','Date','Business','Customer','Phone','Address','Items','Total','Commission','Payout','Payment ID','UPI Ref','Settlement Date','Status'];
+    const rows = orders.map(o => [
+        o.id,
+        o.createdAt?.toDate().toLocaleString() || '',
+        o.businessName || '',
+        o.customerName || '',
+        o.customerPhone || '',
+        o.customerAddress || '',
+        itemsToText(o.items),
+        o.totalAmount || 0,
+        o.commissionAmount || 0,
+        o.businessPayout || 0,
+        o.paymentId || '',
+        o.upiReference || '',
+        o.settlementDate?.toDate().toLocaleString() || '',
+        o.settlementStatus || ''
+    ]);
+    const date = new Date().toISOString().slice(0,10);
+    downloadCSV(`NnlGharPro_settlements_${type}_${date}.csv`, headers, rows);
+};
+
+window.exportOrdersCSV = function() {
+    const headers = ['Order ID','Date','Business','Place ID','Customer','Phone','Address','Items','Notes','Total','Commission','Payout','Payment ID','Razorpay Order ID','Settlement','Status','Source'];
+    const rows = allOrders.map(o => [
+        o.id,
+        o.createdAt?.toDate().toLocaleString() || '',
+        o.businessName || '',
+        o.placeId || '',
+        o.customerName || '',
+        o.customerPhone || '',
+        o.customerAddress || '',
+        itemsToText(o.items),
+        o.notes || '',
+        o.totalAmount || 0,
+        o.commissionAmount || 0,
+        o.businessPayout || 0,
+        o.paymentId || '',
+        o.razorpayOrderId || '',
+        o.settlementStatus || '',
+        o.status || '',
+        o.source || ''
+    ]);
+    const date = new Date().toISOString().slice(0,10);
+    downloadCSV(`NnlGharPro_orders_${date}.csv`, headers, rows);
+};
+
+window.exportManualCSV = function() {
+    const headers = ['Lead ID','Date','Business','Place ID','Customer','Phone','Address','Items','Amount','Status'];
+    const rows = allManual.map(m => [
+        m.id,
+        m.createdAt?.toDate().toLocaleString() || '',
+        m.businessName || '',
+        m.placeId || '',
+        m.customerName || '',
+        m.customerPhone || '',
+        m.customerAddress || '',
+        m.items || '',
+        m.amount || '',
+        m.status || ''
+    ]);
+    const date = new Date().toISOString().slice(0,10);
+    downloadCSV(`NnlGharPro_manual_leads_${date}.csv`, headers, rows);
+};
 
 window.switchTab = function(tab, el) {
     document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
@@ -736,11 +871,34 @@ window.deleteBusiness = async function(id) {
     } catch(e) { showToast('❌ Error: ' + e.message); }
 };
 
+// MARK SETTLED — saves permanent settlement record too
 window.markSettled = async function(orderId) {
     const ref = prompt('UPI Transaction Reference daalein:');
     if (!ref) return;
-    await db.collection('orders').doc(orderId).update({ settlementStatus: 'paid', upiReference: ref, settlementDate: firebase.firestore.FieldValue.serverTimestamp(), status: 'settled' });
-    showToast('✅ Settled mark ho gaya!');
+    const o = allOrders.find(x => x.id === orderId);
+    try {
+        await db.collection('orders').doc(orderId).update({
+            settlementStatus: 'paid',
+            upiReference: ref,
+            settlementDate: firebase.firestore.FieldValue.serverTimestamp(),
+            status: 'settled'
+        });
+        // Permanent settlement record (compact, space-efficient)
+        if (o) {
+            await db.collection('settlements').add({
+                orderId,
+                businessName: o.businessName || '',
+                customerName: o.customerName || '',
+                totalAmount: o.totalAmount || 0,
+                commissionAmount: o.commissionAmount || 0,
+                businessPayout: o.businessPayout || 0,
+                upiReference: ref,
+                paymentId: o.paymentId || '',
+                settledAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+        }
+        showToast('✅ Settled mark ho gaya + permanent record saved!');
+    } catch(e) { showToast('❌ ' + e.message); }
 };
 
 window.deleteOrder = async function(orderId) { if (confirm('Delete karein?')) await db.collection('orders').doc(orderId).delete(); };
