@@ -27,6 +27,7 @@ body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #0f
 .btn-blue { background: #4ECDC4; color: #000; }
 .btn-red { background: #FF4757; color: #fff; }
 .btn-sm { padding: 7px 12px; font-size: 12px; }
+.btn:disabled, .btn[disabled] { opacity: .45; cursor: not-allowed; }
 .login-box { max-width: 360px; margin: 80px auto; background: rgba(255,255,255,.05); padding: 28px; border-radius: 20px; text-align: center; border: 1px solid rgba(255,255,255,.08); }
 .login-box input { width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #fff; }
 .login-box button { width: 100%; padding: 12px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; margin-bottom: 8px; }
@@ -40,6 +41,12 @@ body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #0f
 .product-grid input, .product-grid select { padding: 6px; border-radius: 6px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #fff; font-size: 11px; width: 100%; }
 .product-grid select option { background: #1a1a2e; }
 .product-grid .del-btn { background: #FF4757; border: none; color: #fff; border-radius: 6px; padding: 6px 0; cursor: pointer; font-size: 12px; }
+
+/* PRODUCT LOCK */
+.products-locked #productsList { opacity: .45; pointer-events: none; filter: grayscale(.4); }
+.products-locked .prod-action-btns { pointer-events: none; opacity: .45; }
+.lock-banner { background: rgba(255,217,61,.12); border: 1px solid rgba(255,217,61,.45); color: #FFD93D; font-size: 11px; font-weight: 700; padding: 8px 10px; border-radius: 8px; margin-bottom: 8px; display: none; line-height: 1.5; }
+.lock-banner.show { display: block; }
 
 .order-card { background: rgba(255,255,255,.03); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; border-left: 3px solid #FF6B35; font-size: 12px; }
 .status-badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 10px; font-weight: 800; }
@@ -110,14 +117,19 @@ body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #0f
         </div>
 
         <!-- PRODUCTS / MENU -->
-        <div class="card">
+        <div class="card" id="productsCard">
             <div class="card-title"><i class="fas fa-list"></i> Your Products / Menu (with Stock & Condition)</div>
-            <div style="font-size:10px;color:rgba(255,255,255,.45);margin-bottom:8px;">
+            <div class="lock-banner" id="lockBanner">
+                🔒 <b>Products Locked:</b> Admin approval ke baad hi aap products add/edit/remove kar sakenge. Pehle apna profile save karein aur verification ka wait karein.
+            </div>
+            <div style="font-size:10px;color:rgba(255,255,255,.45);margin-bottom:8px;" id="prodTip">
                 Tip: Mobile/Laptop products ke liye <b>Type</b> aur <b>Brand</b> select karein taaki customer app mein sahi category mein dikhe.
             </div>
             <div id="productsList"></div>
-            <button class="btn btn-blue btn-sm" onclick="addProductRow()" style="margin-top:8px;">+ Add Product</button>
-            <button class="btn btn-green" onclick="saveProducts()" style="width:100%;margin-top:10px;">Save Products</button>
+            <div class="prod-action-btns">
+                <button class="btn btn-blue btn-sm" id="addProdBtn" onclick="addProductRow()" style="margin-top:8px;">+ Add Product</button>
+                <button class="btn btn-green" id="saveProdBtn" onclick="saveProducts()" style="width:100%;margin-top:10px;">Save Products</button>
+            </div>
         </div>
 
         <!-- ORDERS -->
@@ -144,6 +156,7 @@ firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 const auth = firebase.auth();
 let currentUser = null, products = [];
+let isApproved = false; // Admin approval lock
 const COMMISSION_RATE = 0.10; // 10% commission (payout 90%)
 
 // Brand lists matching customer app
@@ -176,6 +189,29 @@ auth.onAuthStateChanged(async user=>{
     loadOrders();
 });
 
+// Apply lock/unlock UI
+function applyApprovalLock(){
+    const card = document.getElementById('productsCard');
+    const banner = document.getElementById('lockBanner');
+    const tip = document.getElementById('prodTip');
+    const addBtn = document.getElementById('addProdBtn');
+    const saveBtn = document.getElementById('saveProdBtn');
+
+    if(isApproved){
+        card.classList.remove('products-locked');
+        banner.classList.remove('show');
+        tip.style.display = 'block';
+        addBtn.disabled = false;
+        saveBtn.disabled = false;
+    } else {
+        card.classList.add('products-locked');
+        banner.classList.add('show');
+        tip.style.display = 'none';
+        addBtn.disabled = true;
+        saveBtn.disabled = true;
+    }
+}
+
 async function loadProfile(){
     const snap = await db.collection('providers').doc(currentUser.uid).get();
     if(snap.exists){
@@ -190,11 +226,16 @@ async function loadProfile(){
         document.getElementById('bizCategory').value=d.category||'Food & Restaurant';
         products = (d.products || []).filter(p => p && typeof p === 'object').map(p => ({ ...p }));
         const st = d.status || 'pending_verification';
-        document.getElementById('statusBadge').innerHTML = st==='verified'
-            ? `<span class="status-badge st-verified">✅ Verified & Live</span>`
-            : `<span class="status-badge st-pending">⏳ Pending Admin Verification</span>`;
+        // APPROVAL CHECK: only verified provider can manage products
+        isApproved = (st === 'verified');
+        document.getElementById('statusBadge').innerHTML = isApproved
+            ? `<span class="status-badge st-verified">✅ Verified & Live — Products Unlocked</span>`
+            : `<span class="status-badge st-pending">⏳ Pending Admin Verification — Products Locked</span>`;
         if(d.placeId) showShopLink(d.placeId);
+    } else {
+        isApproved = false;
     }
+    applyApprovalLock();
     renderProducts();
 }
 
@@ -224,7 +265,6 @@ window.saveProfile = async function(){
     if(!name || !placeId || phone.length!==10){ toast('⚠️ Name, Place ID aur 10-digit phone zaroori hai'); return; }
     
     try {
-        // Save to providers (own doc - always allowed)
         await db.collection('providers').doc(currentUser.uid).set({
             name, placeId, address, pincode, phone, upiId, website, category,
             email: currentUser.email,
@@ -233,7 +273,6 @@ window.saveProfile = async function(){
             updatedAt: firebase.firestore.FieldValue.serverTimestamp()
         }, { merge: true });
         
-        // Save to business_providers (check if exists first)
         const bpRef = db.collection('business_providers').doc(placeId);
         const bpSnap = await bpRef.get();
         
@@ -282,25 +321,26 @@ function renderProducts(){
         const brand = p.brand || '';
         const brandsList = getBrandsForType(type);
         const brandOptions = `<option value="" ${!brand?'selected':''}>Brand...</option>` + brandsList.map(b => `<option value="${b}" ${brand===b?'selected':''}>${b}</option>`).join('');
+        const dis = isApproved ? '' : 'disabled';
         const card=document.createElement('div'); card.className='product-card';
         card.innerHTML = `
             <div class="product-grid">
-                <input value="${(p.name||'').replace(/"/g,'&quot;')}" placeholder="Product name" onchange="updateProduct(${i},'name',this.value)">
-                <input type="number" value="${p.price||''}" placeholder="₹ Price" onchange="updateProduct(${i},'price',this.value)">
-                <input type="number" value="${p.qty||0}" placeholder="Qty" onchange="updateProduct(${i},'qty',this.value)">
-                <button class="del-btn" onclick="removeProduct(${i})" title="Remove">✕</button>
+                <input ${dis} value="${(p.name||'').replace(/"/g,'&quot;')}" placeholder="Product name" onchange="updateProduct(${i},'name',this.value)">
+                <input ${dis} type="number" value="${p.price||''}" placeholder="₹ Price" onchange="updateProduct(${i},'price',this.value)">
+                <input ${dis} type="number" value="${p.qty||0}" placeholder="Qty" onchange="updateProduct(${i},'qty',this.value)">
+                <button ${dis} class="del-btn" onclick="removeProduct(${i})" title="Remove">✕</button>
             </div>
             <div class="product-grid second">
-                <select onchange="updateProduct(${i},'type',this.value)">
+                <select ${dis} onchange="updateProduct(${i},'type',this.value)">
                     <option value="" ${!type?'selected':''}>Type...</option>
                     <option value="iPhone" ${type==='iPhone'?'selected':''}>iPhone</option>
                     <option value="Android Phone" ${type==='Android Phone'?'selected':''}>Android Phone</option>
                     <option value="Laptop" ${type==='Laptop'?'selected':''}>Laptop</option>
                 </select>
-                <select onchange="updateProduct(${i},'brand',this.value)">
+                <select ${dis} onchange="updateProduct(${i},'brand',this.value)">
                     ${brandOptions}
                 </select>
-                <select onchange="updateProduct(${i},'condition',this.value)">
+                <select ${dis} onchange="updateProduct(${i},'condition',this.value)">
                     <option value="New" ${cond==='New'?'selected':''}>New</option>
                     <option value="Open Box" ${cond==='Open Box'?'selected':''}>Open Box</option>
                     <option value="Refurbished" ${cond==='Refurbished'?'selected':''}>Refurbished</option>
@@ -308,14 +348,24 @@ function renderProducts(){
                 </select>
             </div>
             <div class="product-grid" style="grid-template-columns: 1fr; margin-bottom:0;">
-                <input value="${(p.description||'').replace(/"/g,'&quot;')}" placeholder="Description (optional)" onchange="updateProduct(${i},'description',this.value)">
+                <input ${dis} value="${(p.description||'').replace(/"/g,'&quot;')}" placeholder="Description (optional)" onchange="updateProduct(${i},'description',this.value)">
             </div>
         `;
         box.appendChild(card);
     });
 }
-window.addProductRow = function(){ products.push({name:'',price:'',qty:1,type:'',brand:'',condition:'New',description:''}); renderProducts(); };
+
+function guardApproval(){
+    if(!isApproved){
+        toast('🔒 Admin approval ke baad hi products manage kar sakte hain');
+        return false;
+    }
+    return true;
+}
+
+window.addProductRow = function(){ if(!guardApproval()) return; products.push({name:'',price:'',qty:1,type:'',brand:'',condition:'New',description:''}); renderProducts(); };
 window.updateProduct = function(i, key, val){
+    if(!guardApproval()) return;
     if(!products[i]) return;
     if(key==='price' || key==='qty') products[i][key] = parseFloat(val)||0;
     else {
@@ -323,8 +373,9 @@ window.updateProduct = function(i, key, val){
         if(key==='type') renderProducts();
     }
 };
-window.removeProduct = function(i){ products.splice(i,1); renderProducts(); };
+window.removeProduct = function(i){ if(!guardApproval()) return; products.splice(i,1); renderProducts(); };
 window.saveProducts = async function(){
+    if(!guardApproval()) return;
     const clean = products.filter(p=>p.name && p.price>0).map(p=>({
         name:p.name, price:Number(p.price), qty:Number(p.qty)||0,
         type:p.type||'', brand:p.brand||'',
