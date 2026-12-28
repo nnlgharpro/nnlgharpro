@@ -32,12 +32,16 @@ body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #0f
 .login-box button { width: 100%; padding: 12px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer; margin-bottom: 8px; }
 .hidden { display: none; }
 .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #000; padding: 12px 24px; border-radius: 30px; display: none; z-index: 10000; font-size: 13px; }
-.product-card { background: rgba(255,255,255,.03); border-radius: 12px; padding: 12px; margin-bottom: 10px; border: 1px solid rgba(255,255,255,.06); }
-.product-grid { display: grid; grid-template-columns: 1fr 100px 80px; gap: 8px; margin-bottom: 8px; }
-.product-grid input, .product-grid select { padding: 8px; border-radius: 8px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #fff; font-size: 12px; width: 100%; }
+
+/* COMPACT PRODUCT CARD */
+.product-card { background: rgba(255,255,255,.03); border-radius: 10px; padding: 8px; margin-bottom: 8px; border: 1px solid rgba(255,255,255,.06); }
+.product-grid { display: grid; grid-template-columns: 1.4fr 72px 48px 28px; gap: 5px; margin-bottom: 5px; align-items: center; }
+.product-grid.second { grid-template-columns: 90px 90px 1fr; }
+.product-grid input, .product-grid select { padding: 6px; border-radius: 6px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #fff; font-size: 11px; width: 100%; }
 .product-grid select option { background: #1a1a2e; }
-.product-actions { display: flex; justify-content: flex-end; }
-.order-card { background: rgba(255,255,255,.03); border-radius: 12px; padding: 14px; margin-bottom: 10px; border-left: 3px solid #FF6B35; }
+.product-grid .del-btn { background: #FF4757; border: none; color: #fff; border-radius: 6px; padding: 6px 0; cursor: pointer; font-size: 12px; }
+
+.order-card { background: rgba(255,255,255,.03); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; border-left: 3px solid #FF6B35; font-size: 12px; }
 .status-badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 10px; font-weight: 800; }
 .st-pending { background: rgba(255,217,61,.15); color: #FFD93D; }
 .st-verified { background: rgba(78,205,196,.15); color: #4ECDC4; }
@@ -108,6 +112,9 @@ body { font-family: 'Inter', sans-serif; background: linear-gradient(135deg, #0f
         <!-- PRODUCTS / MENU -->
         <div class="card">
             <div class="card-title"><i class="fas fa-list"></i> Your Products / Menu (with Stock & Condition)</div>
+            <div style="font-size:10px;color:rgba(255,255,255,.45);margin-bottom:8px;">
+                Tip: Mobile/Laptop products ke liye <b>Type</b> aur <b>Brand</b> select karein taaki customer app mein sahi category mein dikhe.
+            </div>
             <div id="productsList"></div>
             <button class="btn btn-blue btn-sm" onclick="addProductRow()" style="margin-top:8px;">+ Add Product</button>
             <button class="btn btn-green" onclick="saveProducts()" style="width:100%;margin-top:10px;">Save Products</button>
@@ -137,6 +144,15 @@ firebase.initializeApp(firebaseConfig);
 const db = firebase.firestore();
 const auth = firebase.auth();
 let currentUser = null, products = [];
+const COMMISSION_RATE = 0.10; // 10% commission (payout 90%)
+
+// Brand lists matching customer app
+const BRANDS = {
+    'iPhone': ['Apple'],
+    'Android Phone': ['Redmi','Google','Infinix','iQOO','Motorola','Nokia','Nothing','Samsung','OPPO','POCO','Realme','VIVO','OnePlus'],
+    'Laptop': ['HP','Dell','Lenovo','Asus','Acer','Apple','MSI','Samsung','LG','Microsoft','Xiaomi','Realme']
+};
+const ALL_BRANDS = ['Apple','Redmi','Google','Infinix','iQOO','Motorola','Nokia','Nothing','Samsung','OPPO','POCO','Realme','VIVO','OnePlus','HP','Dell','Lenovo','Asus','Acer','MSI','LG','Microsoft','Xiaomi'];
 
 function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.style.display='block'; setTimeout(()=>t.style.display='none',3000); }
 
@@ -172,7 +188,7 @@ async function loadProfile(){
         document.getElementById('bizUpi').value=d.upiId||'';
         document.getElementById('bizWebsite').value=d.website||'';
         document.getElementById('bizCategory').value=d.category||'Food & Restaurant';
-        products = d.products || [];
+        products = (d.products || []).filter(p => p && typeof p === 'object').map(p => ({ ...p }));
         const st = d.status || 'pending_verification';
         document.getElementById('statusBadge').innerHTML = st==='verified'
             ? `<span class="status-badge st-verified">✅ Verified & Live</span>`
@@ -212,7 +228,7 @@ window.saveProfile = async function(){
         await db.collection('providers').doc(currentUser.uid).set({
             name, placeId, address, pincode, phone, upiId, website, category,
             email: currentUser.email,
-            commissionRate: 0.07,
+            commissionRate: COMMISSION_RATE,
             status: 'pending_verification',
             updatedAt: firebase.firestore.FieldValue.serverTimestamp()
         }, { merge: true });
@@ -222,27 +238,23 @@ window.saveProfile = async function(){
         const bpSnap = await bpRef.get();
         
         if (bpSnap.exists) {
-            // Doc exists - check if ownerUid matches (provider can update own doc)
             const existing = bpSnap.data();
             if (existing.ownerUid === currentUser.uid || !existing.ownerUid) {
-                // Allowed to update
                 await bpRef.set({
                     name, address, pincode, phone, upiId, website, category,
                     ownerUid: currentUser.uid,
+                    commissionRate: COMMISSION_RATE,
                     updatedAt: firebase.firestore.FieldValue.serverTimestamp()
                 }, { merge: true });
             } else {
-                // Doc exists with different owner - admin must have added it
-                // Try to update only non-protected fields, or skip
                 toast('⚠️ Ye Place ID pehle se registered hai. Admin se contact karein.');
                 return;
             }
         } else {
-            // Doc doesn't exist - create new
             await bpRef.set({
                 name, address, pincode, phone, upiId, website, category,
                 ownerUid: currentUser.uid,
-                commissionRate: 0.07, isActive: false,
+                commissionRate: COMMISSION_RATE, isActive: false,
                 createdAt: firebase.firestore.FieldValue.serverTimestamp()
             });
         }
@@ -255,44 +267,67 @@ window.saveProfile = async function(){
     }
 };
 
+function getBrandsForType(type){
+    if(type && BRANDS[type]) return BRANDS[type];
+    return ALL_BRANDS;
+}
+
 function renderProducts(){
     const box=document.getElementById('productsList');
     box.innerHTML='';
     if(!products.length){ box.innerHTML='<p style="font-size:12px;color:rgba(255,255,255,.4);margin-bottom:8px;">Koi product nahi. + Add Product dabayein.</p>'; }
     products.forEach((p,i)=>{
         const cond = p.condition || 'New';
+        const type = p.type || '';
+        const brand = p.brand || '';
+        const brandsList = getBrandsForType(type);
+        const brandOptions = `<option value="" ${!brand?'selected':''}>Brand...</option>` + brandsList.map(b => `<option value="${b}" ${brand===b?'selected':''}>${b}</option>`).join('');
         const card=document.createElement('div'); card.className='product-card';
         card.innerHTML = `
             <div class="product-grid">
                 <input value="${(p.name||'').replace(/"/g,'&quot;')}" placeholder="Product name" onchange="updateProduct(${i},'name',this.value)">
-                <input type="number" value="${p.price||''}" placeholder="Price ₹" onchange="updateProduct(${i},'price',this.value)">
+                <input type="number" value="${p.price||''}" placeholder="₹ Price" onchange="updateProduct(${i},'price',this.value)">
                 <input type="number" value="${p.qty||0}" placeholder="Qty" onchange="updateProduct(${i},'qty',this.value)">
+                <button class="del-btn" onclick="removeProduct(${i})" title="Remove">✕</button>
             </div>
-            <div class="product-grid" style="grid-template-columns: 1fr 1fr; margin-bottom:8px;">
+            <div class="product-grid second">
+                <select onchange="updateProduct(${i},'type',this.value)">
+                    <option value="" ${!type?'selected':''}>Type...</option>
+                    <option value="iPhone" ${type==='iPhone'?'selected':''}>iPhone</option>
+                    <option value="Android Phone" ${type==='Android Phone'?'selected':''}>Android Phone</option>
+                    <option value="Laptop" ${type==='Laptop'?'selected':''}>Laptop</option>
+                </select>
+                <select onchange="updateProduct(${i},'brand',this.value)">
+                    ${brandOptions}
+                </select>
                 <select onchange="updateProduct(${i},'condition',this.value)">
                     <option value="New" ${cond==='New'?'selected':''}>New</option>
                     <option value="Open Box" ${cond==='Open Box'?'selected':''}>Open Box</option>
                     <option value="Refurbished" ${cond==='Refurbished'?'selected':''}>Refurbished</option>
                     <option value="Used" ${cond==='Used'?'selected':''}>Used</option>
                 </select>
-                <input value="${(p.description||'').replace(/"/g,'&quot;')}" placeholder="Description (optional)" onchange="updateProduct(${i},'description',this.value)">
             </div>
-            <div class="product-actions">
-                <button class="btn btn-red btn-sm" onclick="removeProduct(${i})">Remove</button>
+            <div class="product-grid" style="grid-template-columns: 1fr; margin-bottom:0;">
+                <input value="${(p.description||'').replace(/"/g,'&quot;')}" placeholder="Description (optional)" onchange="updateProduct(${i},'description',this.value)">
             </div>
         `;
         box.appendChild(card);
     });
 }
-window.addProductRow = function(){ products.push({name:'',price:'',qty:1,condition:'New',description:''}); renderProducts(); };
+window.addProductRow = function(){ products.push({name:'',price:'',qty:1,type:'',brand:'',condition:'New',description:''}); renderProducts(); };
 window.updateProduct = function(i, key, val){
+    if(!products[i]) return;
     if(key==='price' || key==='qty') products[i][key] = parseFloat(val)||0;
-    else products[i][key] = val;
+    else {
+        products[i][key] = val;
+        if(key==='type') renderProducts();
+    }
 };
 window.removeProduct = function(i){ products.splice(i,1); renderProducts(); };
 window.saveProducts = async function(){
     const clean = products.filter(p=>p.name && p.price>0).map(p=>({
         name:p.name, price:Number(p.price), qty:Number(p.qty)||0,
+        type:p.type||'', brand:p.brand||'',
         condition:p.condition||'New', description:p.description||''
     }));
     try {
@@ -321,11 +356,11 @@ function loadOrders(){
         box.innerHTML = snap.docs.map(d=>{
             const o=d.data();
             return `<div class="order-card">
-                <div style="display:flex;justify-content:space-between;"><strong>${o.customerName}</strong><span>₹${o.totalAmount}</span></div>
-                <div style="font-size:12px;color:rgba(255,255,255,.6);">📱 ${o.customerPhone} | 📍 ${o.customerAddress}</div>
-                <div style="font-size:12px;margin-top:4px;">${(o.items||[]).map(i=>`${i.name} x${i.qty||1}`).join(', ')}</div>
-                <div style="font-size:12px;color:#4ECDC4;margin-top:4px;">Your Payout: ₹${o.businessPayout} | Status: ${o.status}</div>
-                <div style="margin-top:8px;">
+                <div style="display:flex;justify-content:space-between;"><strong>${o.customerName}</strong><span style="color:#FFD93D;font-weight:800;">₹${o.totalAmount}</span></div>
+                <div style="color:rgba(255,255,255,.55);margin-top:3px;">📱 ${o.customerPhone} | 📍 ${o.customerAddress}</div>
+                <div style="margin-top:3px;">${(o.items||[]).map(i=>`${i.name} x${i.qty||1}`).join(', ')}</div>
+                <div style="color:#4ECDC4;margin-top:3px;">Your Payout (90%): ₹${o.businessPayout} | Status: ${o.status}</div>
+                <div style="margin-top:6px;display:flex;gap:6px;">
                     <button class="btn btn-green btn-sm" onclick="updOrder('${d.id}','confirmed')">Confirm</button>
                     <button class="btn btn-blue btn-sm" onclick="updOrder('${d.id}','delivered')">Delivered</button>
                 </div>
