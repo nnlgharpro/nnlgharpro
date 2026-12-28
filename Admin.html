@@ -41,14 +41,20 @@ body { font-family: 'Inter', sans-serif; background: #0f0c29; color: #fff; paddi
 .badge-pending { background: rgba(255,217,61,.15); color: #FFD93D; }
 .badge-active { background: rgba(78,205,196,.15); color: #4ECDC4; }
 .badge-inactive { background: rgba(255,71,87,.15); color: #FF4757; }
-.prod-item { font-size: 12px; color: rgba(255,255,255,.7); margin-top: 4px; }
+.prod-item { font-size: 12px; color: rgba(255,255,255,.7); margin-top: 4px; line-height: 1.6; }
 .form-group { margin-bottom: 12px; }
 .form-group label { font-size: 11px; font-weight: 700; color: rgba(255,255,255,.5); display: block; margin-bottom: 6px; text-transform: uppercase; }
 .form-group input, .form-group textarea { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #fff; font-size: 13px; outline: none; }
-.product-row { display: grid; grid-template-columns: 1fr 80px 70px 110px 130px 120px 30px; gap: 6px; margin-bottom: 8px; align-items: center; }
-.product-row input, .product-row select { padding: 7px; border-radius: 6px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #fff; font-size: 12px; width: 100%; }
-.product-row button { background: #FF4757; border: none; color: #fff; border-radius: 6px; padding: 7px; cursor: pointer; }
+.product-row { display: grid; grid-template-columns: 1fr 75px 55px 110px 110px 100px 28px; gap: 5px; margin-bottom: 8px; align-items: center; }
+.product-row.edit-row { grid-template-columns: 1fr 75px 55px 110px 110px 28px; }
+.product-row input, .product-row select { padding: 6px; border-radius: 6px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #fff; font-size: 11px; width: 100%; }
+.product-row button { background: #FF4757; border: none; color: #fff; border-radius: 6px; padding: 6px; cursor: pointer; }
 .owner-num-input { width: 180px; padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #fff; font-size: 12px; outline: none; }
+@media (max-width: 700px) {
+    .product-row { grid-template-columns: 1fr 65px 45px 90px 90px 80px 28px; gap: 4px; }
+    .product-row.edit-row { grid-template-columns: 1fr 65px 45px 90px 90px 28px; }
+    .product-row input, .product-row select { font-size: 10px; padding: 5px; }
+}
 </style>
 </head>
 <body>
@@ -107,7 +113,7 @@ body { font-family: 'Inter', sans-serif; background: #0f0c29; color: #fff; paddi
 
 <!-- EDIT BUSINESS MODAL (with Products editor) -->
 <div class="modal-overlay" id="editBusinessModal" style="position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;justify-content:center;align-items:center;z-index:99999;padding:16px;overflow-y:auto;">
-    <div style="background:#1a1a2e;padding:24px;border-radius:20px;max-width:650px;width:100%;max-height:90vh;overflow-y:auto;border:1px solid rgba(255,255,255,.08);">
+    <div style="background:#1a1a2e;padding:24px;border-radius:20px;max-width:760px;width:100%;max-height:90vh;overflow-y:auto;border:1px solid rgba(255,255,255,.08);">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:15px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.05);">
             <h3 style="font-size:18px;margin:0;">✏️ Edit Business</h3>
             <button onclick="closeEditBusiness()" style="background:none;border:none;color:rgba(255,255,255,.4);font-size:22px;cursor:pointer;">✕</button>
@@ -121,7 +127,7 @@ body { font-family: 'Inter', sans-serif; background: #0f0c29; color: #fff; paddi
         <div class="form-group"><label>Website</label><input id="eWebsite"></div>
         <div class="form-group"><label>Category</label><input id="eCategory"></div>
         <div class="form-group">
-            <label>Products (Name, Price, Qty, Type, Condition)</label>
+            <label>Products (Name, Price, Qty, Type, Brand, Condition)</label>
             <div id="eProductsList"></div>
             <button class="btn btn-blue btn-sm" onclick="addEditProduct()" style="margin-top:6px;">+ Add Product</button>
         </div>
@@ -135,6 +141,8 @@ body { font-family: 'Inter', sans-serif; background: #0f0c29; color: #fff; paddi
 <script>
 const ADMIN_EMAIL = 'nnlgharpro@gmail.com';
 const RANDHAWA_PLACE_ID = 'randhawa_mobile_shop';
+const COMMISSION_RATE = 0.10; // 10% commission (payout 90%)
+
 const firebaseConfig = {
     apiKey: "AIzaSyCBa8UmWUB-djAksNNvp14qoCY2y0HISoE",
     authDomain: "gharproindia.firebaseapp.com",
@@ -155,6 +163,14 @@ let editingBusinessId = null;
 let editProducts = [];
 let randhawaProducts = [];
 let stockCategoryFilter = 'All'; // All | iPhone | Android Phone | Laptop
+
+// Brand lists matching customer app
+const BRANDS = {
+    'iPhone': ['Apple'],
+    'Android Phone': ['Redmi','Google','Infinix','iQOO','Motorola','Nokia','Nothing','Samsung','OPPO','POCO','Realme','VIVO','OnePlus'],
+    'Laptop': ['HP','Dell','Lenovo','Asus','Acer','Apple','MSI','Samsung','LG','Microsoft','Xiaomi','Realme']
+};
+const ALL_BRANDS = ['Apple','Redmi','Google','Infinix','iQOO','Motorola','Nokia','Nothing','Samsung','OPPO','POCO','Realme','VIVO','OnePlus','HP','Dell','Lenovo','Asus','Acer','MSI','LG','Microsoft','Xiaomi'];
 
 window.adminLogin = async function() {
     const email = document.getElementById('adminEmail').value.trim();
@@ -201,7 +217,7 @@ async function ensureRandhawaShop() {
                 upiId: 'gaganr6341@ybl',
                 website: '',
                 category: 'Mobile Deals',
-                commissionRate: 0.07,
+                commissionRate: COMMISSION_RATE,
                 isActive: true,
                 products: [],
                 createdAt: firebase.firestore.FieldValue.serverTimestamp(),
@@ -269,7 +285,7 @@ function renderSummary() {
     document.getElementById('summaryDiv').innerHTML = `
         <div class="stat"><div class="num">${totalOrders}</div><div class="label">Paid Orders</div></div>
         <div class="stat"><div class="num">${manualLeads}</div><div class="label">Manual Leads</div></div>
-        <div class="stat"><div class="num">₹${totalCommission}</div><div class="label">Commission (7%)</div></div>
+        <div class="stat"><div class="num">₹${totalCommission}</div><div class="label">Commission (10%)</div></div>
         <div class="stat"><div class="num">₹${pendingSettle}</div><div class="label">Pending Payout</div></div>
     `;
 }
@@ -336,7 +352,7 @@ function renderBusinesses() {
                 <div class="row"><span>📱 ${b.phone}</span><span>💳 ${b.upiId || 'N/A'}</span></div>
                 <div class="row"><span>📍 ${b.address || 'N/A'}${b.pincode ? ' - ' + b.pincode : ''}</span></div>
                 <div class="row"><span>📂 ${b.category || 'N/A'}</span><span>Place ID: ${b.id}</span></div>
-                <div class="prod-item">🛍️ Products: ${(b.products && b.products.length) ? b.products.map(p=>`${p.name} (₹${p.price})${p.type ? ' ['+p.type+']' : ''}${p.qty ? ' - Stock: '+p.qty : ''}${p.condition ? ' ['+p.condition+']' : ''}`).join(', ') : 'None'}</div>
+                <div class="prod-item">🛍️ Products: ${(b.products && b.products.length) ? b.products.map(p=>`${p.name} (₹${p.price})${p.brand ? ' ['+p.brand+']' : ''}${p.type ? ' ['+p.type+']' : ''}${p.qty ? ' - Stock: '+p.qty : ''}${p.condition ? ' ['+p.condition+']' : ''}`).join(', ') : 'None'}</div>
                 <div class="row" style="margin-top:8px;">
                     <button class="btn btn-blue btn-sm" onclick="copyShopLink('${b.id}')"><i class="fas fa-link"></i> Copy Shop Link</button>
                     <button class="btn btn-green btn-sm" onclick="shareShopWhatsApp('${b.id}', '${(b.name||'').replace(/'/g,"\\'")}')"><i class="fab fa-whatsapp"></i> Share on WhatsApp</button>
@@ -399,12 +415,25 @@ window.setStockCategory = function(cat) {
     renderRandhawaProducts();
 };
 
+function getBrandsForType(type) {
+    if (type && BRANDS[type]) return BRANDS[type];
+    return ALL_BRANDS;
+}
+
+function brandOptionsHtml(selectedBrand, type) {
+    const list = getBrandsForType(type);
+    let html = `<option value="" ${!selectedBrand?'selected':''}>Brand...</option>`;
+    list.forEach(b => {
+        html += `<option value="${b}" ${selectedBrand===b?'selected':''}>${b}</option>`;
+    });
+    return html;
+}
+
 function renderRProducts() {
     const box = document.getElementById('rProductsList');
     if (!box) return;
     box.innerHTML = '';
 
-    // Index mapping: keep original index for editing/saving
     const visible = [];
     randhawaProducts.forEach((p, i) => {
         if (stockCategoryFilter === 'All' || (p.type || '') === stockCategoryFilter) visible.push({ p, i });
@@ -417,6 +446,8 @@ function renderRProducts() {
     visible.forEach(({ p, i }) => {
         const row = document.createElement('div');
         row.className = 'product-row';
+        const brandsList = getBrandsForType(p.type);
+        const brandOptions = `<option value="" ${!p.brand?'selected':''}>Brand...</option>` + brandsList.map(b => `<option value="${b}" ${p.brand===b?'selected':''}>${b}</option>`).join('');
         row.innerHTML = `
             <input value="${(p.name||'').replace(/"/g,'&quot;')}" placeholder="Product Name" onchange="rProdField(${i},'name',this.value)">
             <input type="number" value="${p.price||''}" placeholder="₹ Price" onchange="rProdField(${i},'price',this.value)">
@@ -427,13 +458,15 @@ function renderRProducts() {
                 <option value="Android Phone" ${p.type==='Android Phone'?'selected':''}>Android Phone</option>
                 <option value="Laptop" ${p.type==='Laptop'?'selected':''}>Laptop</option>
             </select>
+            <select onchange="rProdField(${i},'brand',this.value)">
+                ${brandOptions}
+            </select>
             <select onchange="rProdField(${i},'condition',this.value)">
                 <option value="New" ${p.condition==='New'?'selected':''}>New</option>
                 <option value="Open Box" ${p.condition==='Open Box'?'selected':''}>Open Box</option>
                 <option value="Refurbished" ${p.condition==='Refurbished'?'selected':''}>Refurbished</option>
                 <option value="Used" ${p.condition==='Used'?'selected':''}>Used</option>
             </select>
-            <input value="${(p.description||'').replace(/"/g,'&quot;')}" placeholder="Description" onchange="rProdField(${i},'description',this.value)">
             <button onclick="removeRandhawaProduct(${i})" title="Delete product">✕</button>
         `;
         box.appendChild(row);
@@ -443,11 +476,15 @@ function renderRProducts() {
 window.rProdField = function(i, key, val) {
     if (!randhawaProducts[i]) return;
     if (key === 'price' || key === 'qty') randhawaProducts[i][key] = parseFloat(val) || 0;
-    else randhawaProducts[i][key] = val;
+    else {
+        randhawaProducts[i][key] = val;
+        // If type changed, re-render to update brand options
+        if (key === 'type') renderRProducts();
+    }
 };
 window.addRandhawaProduct = function() {
     const defaultType = (stockCategoryFilter === 'All') ? '' : stockCategoryFilter;
-    randhawaProducts.push({ name: '', price: 0, qty: 1, type: defaultType, condition: 'New', description: '' });
+    randhawaProducts.push({ name: '', price: 0, qty: 1, type: defaultType, brand: '', condition: 'New', description: '' });
     renderRProducts();
 };
 window.removeRandhawaProduct = function(i) {
@@ -463,6 +500,7 @@ window.saveRandhawaProducts = async function() {
             price: Number(p.price),
             qty: Number(p.qty) || 0,
             type: p.type || '',
+            brand: p.brand || '',
             condition: p.condition || 'New',
             description: p.description || ''
         }));
@@ -470,6 +508,7 @@ window.saveRandhawaProducts = async function() {
         await db.collection('business_providers').doc(RANDHAWA_PLACE_ID).set({
             products: clean,
             isActive: true,
+            commissionRate: COMMISSION_RATE,
             updatedAt: firebase.firestore.FieldValue.serverTimestamp()
         }, { merge: true });
         randhawaProducts = clean;
@@ -530,7 +569,7 @@ window.forwardToBusiness = function(orderId) {
     if (!o) return;
     const business = allBusinesses.find(b => b.id === o.placeId);
     if (!business || !business.phone) { showToast('Business registered nahi hai ya phone nahi hai!'); return; }
-    const msg = `🛒 *New Order - NnlGharPro*%0A%0A*Customer:* ${o.customerName} (${o.customerPhone})%0A*Address:* ${o.customerAddress}%0A*Items:* ${itemsToText(o.items)}%0A*Amount:* ₹${o.totalAmount}%0A*Your Payout (93%):* ₹${o.businessPayout}%0A*Payment:* Prepaid ✅%0A%0AKripya order confirm karein aur customer ko contact karein.`;
+    const msg = `🛒 *New Order - NnlGharPro*%0A%0A*Customer:* ${o.customerName} (${o.customerPhone})%0A*Address:* ${o.customerAddress}%0A*Items:* ${itemsToText(o.items)}%0A*Amount:* ₹${o.totalAmount}%0A*Your Payout (90%):* ₹${o.businessPayout}%0A*Payment:* Prepaid ✅%0A%0AKripya order confirm karein aur customer ko contact karein.`;
     window.open(`https://wa.me/91${business.phone}?text=${msg}`, '_blank');
     db.collection('orders').doc(orderId).update({ status: 'sent_to_business' });
 };
@@ -609,8 +648,9 @@ function renderEditProducts() {
     box.innerHTML = '';
     editProducts.forEach((p, i) => {
         const row = document.createElement('div');
-        row.className = 'product-row';
-        row.style.gridTemplateColumns = '1fr 80px 70px 130px 110px 30px';
+        row.className = 'product-row edit-row';
+        const brandsList = getBrandsForType(p.type);
+        const brandOptions = `<option value="" ${!p.brand?'selected':''}>Brand...</option>` + brandsList.map(b => `<option value="${b}" ${p.brand===b?'selected':''}>${b}</option>`).join('');
         row.innerHTML = `
             <input value="${(p.name||'').replace(/"/g,'&quot;')}" placeholder="Name" onchange="editProdField(${i},'name',this.value)">
             <input type="number" value="${p.price||''}" placeholder="₹" onchange="editProdField(${i},'price',this.value)">
@@ -621,11 +661,8 @@ function renderEditProducts() {
                 <option value="Android Phone" ${p.type==='Android Phone'?'selected':''}>Android Phone</option>
                 <option value="Laptop" ${p.type==='Laptop'?'selected':''}>Laptop</option>
             </select>
-            <select onchange="editProdField(${i},'condition',this.value)">
-                <option value="New" ${p.condition==='New'?'selected':''}>New</option>
-                <option value="Open Box" ${p.condition==='Open Box'?'selected':''}>Open Box</option>
-                <option value="Refurbished" ${p.condition==='Refurbished'?'selected':''}>Refurbished</option>
-                <option value="Used" ${p.condition==='Used'?'selected':''}>Used</option>
+            <select onchange="editProdField(${i},'brand',this.value)">
+                ${brandOptions}
             </select>
             <button onclick="removeEditProduct(${i})">✕</button>
         `;
@@ -635,10 +672,13 @@ function renderEditProducts() {
 window.editProdField = function(i, key, val) {
     if (!editProducts[i]) return;
     if (key === 'price' || key === 'qty') editProducts[i][key] = parseFloat(val) || 0;
-    else editProducts[i][key] = val;
+    else {
+        editProducts[i][key] = val;
+        if (key === 'type') renderEditProducts();
+    }
 };
 window.addEditProduct = function() {
-    editProducts.push({ name: '', price: 0, qty: 1, type: '', condition: 'New', description: '' });
+    editProducts.push({ name: '', price: 0, qty: 1, type: '', brand: '', condition: 'New', description: '' });
     renderEditProducts();
 };
 window.removeEditProduct = function(i) {
@@ -695,7 +735,7 @@ window.showAddBusiness = function() { document.getElementById('addBusinessForm')
 window.addBusiness = async function() {
     const placeId = document.getElementById('bPlaceId').value.trim(), name = document.getElementById('bName').value.trim(), phone = document.getElementById('bPhone').value.trim(), upiId = document.getElementById('bUpi').value.trim(), category = document.getElementById('bCategory').value.trim(), address = document.getElementById('bAddress').value.trim(), pincode = document.getElementById('bPincode').value.trim(), website = document.getElementById('bWebsite').value.trim();
     if (!placeId || !name || !phone) { showToast('PlaceId, Name, Phone zaroori hai!'); return; }
-    await db.collection('business_providers').doc(placeId).set({ name, address, pincode, phone, upiId, website, category, commissionRate: 0.07, isActive: true, createdAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
+    await db.collection('business_providers').doc(placeId).set({ name, address, pincode, phone, upiId, website, category, commissionRate: COMMISSION_RATE, isActive: true, createdAt: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true });
     document.getElementById('addBusinessForm').style.display = 'none';
     showToast('✅ Business added & activated!');
 };
