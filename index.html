@@ -103,6 +103,7 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
 #iosGate .dl-btn { background: linear-gradient(135deg,#FF6B35,#FF8C42); color: #fff; }
 #iosGate .web-btn { background: rgba(255,255,255,.06); color: #4ECDC4; border: 1px solid rgba(78,205,196,.3); font-size: 13px; padding: 12px; }
 #iosGate .gate-note { font-size: 11px; color: rgba(255,255,255,.4); margin-top: 10px; }
+.brand-logo { width: 40px; height: 40px; object-fit: contain; margin-bottom: 6px; background: #fff; border-radius: 8px; padding: 4px; }
 @media (max-width:600px) {
     .service-grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .service-btn { min-height: 70px; padding: 12px 2px; font-size: 9px; }
@@ -180,7 +181,7 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
         <div class="service-btn s-grocery" onclick="handleCategoryClick('Grocery')"><i class="fas fa-shopping-basket"></i> Grocery</div>
         <div class="service-btn s-food-restaurant" onclick="openFoodCategoryModal()"><i class="fas fa-utensils"></i> Food</div>
         <div class="service-btn s-pharma" onclick="handleCategoryClick('Pharma')"><i class="fas fa-pills"></i> Pharma</div>
-        <div class="service-btn s-electronics" onclick="handleCategoryClick('Electronics')"><i class="fas fa-laptop"></i> Electronics</div>
+        <div class="service-btn s-electronics" onclick="openElectronicsCategoryModal()"><i class="fas fa-laptop"></i> Electronics</div>
         <div class="service-btn s-mobile-deals" onclick="openMobileDealsModal()"><i class="fas fa-mobile-screen"></i> Mobile & Laptop Deals</div>
         <div class="service-btn s-services" onclick="openServicesCategoryModal()"><i class="fas fa-tools"></i> Services</div>
         <div class="service-btn s-hospital" onclick="openHospitalModal()"><i class="fas fa-hospital"></i> Hospital</div>
@@ -334,6 +335,28 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
     </div>
 </div>
 
+<!-- ELECTRONICS CATEGORY MODAL -->
+<div class="modal-overlay" id="electronicsCategoryModal">
+    <div class="modal-box" style="max-width:480px;">
+        <div class="modal-header">
+            <h3><i class="fas fa-laptop"></i> Electronics</h3>
+            <button class="close-btn" onclick="closeElectronicsCategoryModal()">✕</button>
+        </div>
+        <div class="ins-category">
+            <div class="ins-cat-title"><i class="fas fa-list"></i> Select Electronics Category</div>
+            <div class="ins-grid" style="grid-template-columns:repeat(2,1fr);">
+                <div class="ins-card" onclick="handleElectronicsCategoryClick('Mobile Shop')"><span class="ins-icon">📱</span><span class="ins-name">Mobile Shop</span></div>
+                <div class="ins-card" onclick="handleElectronicsCategoryClick('Computer & Laptop Shop')"><span class="ins-icon">💻</span><span class="ins-name">Computer & Laptop</span></div>
+                <div class="ins-card" onclick="handleElectronicsCategoryClick('TV & Home Appliance')"><span class="ins-icon">📺</span><span class="ins-name">TV & Home Appliance</span></div>
+                <div class="ins-card" onclick="handleElectronicsCategoryClick('Camera & Photography')"><span class="ins-icon">📷</span><span class="ins-name">Camera & Photo</span></div>
+                <div class="ins-card" onclick="handleElectronicsCategoryClick('Audio & Speakers')"><span class="ins-icon">🔊</span><span class="ins-name">Audio & Speakers</span></div>
+                <div class="ins-card" onclick="handleElectronicsCategoryClick('Gaming & Accessories')"><span class="ins-icon">🎮</span><span class="ins-name">Gaming & Accessories</span></div>
+                <div class="ins-card" onclick="handleElectronicsCategoryClick('Repair & Service')"><span class="ins-icon">🛠️</span><span class="ins-name">Repair & Service</span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- MOBILE & LAPTOP DEALS TYPE MODAL -->
 <div class="modal-overlay" id="mobileDealsTypeModal">
     <div class="modal-box" style="max-width:400px;">
@@ -348,6 +371,20 @@ input, textarea, select { -webkit-user-select: text; user-select: text; }
                 <div class="ins-card" onclick="handleMobileDealsType('Android Phone')"><span class="ins-icon">🤖</span><span class="ins-name">Android Phone</span></div>
                 <div class="ins-card" onclick="handleMobileDealsType('Laptop')"><span class="ins-icon">💻</span><span class="ins-name">Laptop</span></div>
             </div>
+        </div>
+    </div>
+</div>
+
+<!-- ANDROID BRAND MODAL -->
+<div class="modal-overlay" id="androidBrandModal">
+    <div class="modal-box" style="max-width:480px;">
+        <div class="modal-header">
+            <h3><i class="fab fa-android"></i> Select Android Brand</h3>
+            <button class="close-btn" onclick="closeAndroidBrandModal()">✕</button>
+        </div>
+        <div class="ins-category">
+            <div class="ins-cat-title"><i class="fas fa-building"></i> Company-wise Phones</div>
+            <div class="ins-grid" id="androidBrandGrid" style="grid-template-columns:repeat(3,1fr);"></div>
         </div>
     </div>
 </div>
@@ -400,6 +437,7 @@ const WORKER_URL = 'https://nnlgharpro-backend.nnlgharpro.workers.dev';
 const PLAY_STORE_LINK = 'https://play.google.com/store/apps/details?id=com.mycompagaganjeetsinghny.nnlgharpro';
 const APP_STORE_LINK = '';
 const RANDHAWA_PLACE_ID = 'randhawa_mobile_shop';
+const COMMISSION_RATE = 0.10; // 7% -> 10% commission (payout 90%)
 
 const firebaseConfig = {
     apiKey: "AIzaSyCBa8UmWUB-djAksNNvp14qoCY2y0HISoE",
@@ -682,11 +720,58 @@ window.closeMobileDealsModal = function() {
     document.getElementById('mobileDealsTypeModal').classList.remove('show');
 };
 
-window.handleMobileDealsType = async function(productType) {
+// Android brand list with logos (logo files must exist on server under /logos/)
+const ANDROID_BRANDS = [
+    { name: 'OPPO', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/Oppo_logo_2022.svg/120px-Oppo_logo_2022.svg.png' },
+    { name: 'VIVO', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Vivo_logo_2019.svg/120px-Vivo_logo_2019.svg.png' },
+    { name: 'Samsung', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/Samsung_Logo.svg/120px-Samsung_Logo.svg.png' },
+    { name: 'Realme', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/09/Realme_logo.svg/120px-Realme_logo.svg.png' },
+    { name: 'OnePlus', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/OnePlus_logo.svg/120px-OnePlus_logo.svg.png' },
+    { name: 'Redmi', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Redmi_logo.svg/120px-Redmi_logo.svg.png' },
+    { name: 'Motorola', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Motorola_logo.svg/120px-Motorola_logo.svg.png' },
+    { name: 'Infinix', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/9/96/Infinix_logo.svg/120px-Infinix_logo.svg.png' },
+    { name: 'Google', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/2f/Google_2015_logo.svg/120px-Google_2015_logo.svg.png' },
+    { name: 'Pocco', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/14/POCO_logo.svg/120px-POCO_logo.svg.png' },
+    { name: 'Nothing', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/4c/Nothing_logo.svg/120px-Nothing_logo.svg.png' },
+    { name: 'iQOO', logo: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/IOOO_logo.svg/120px-IOOO_logo.svg.png' }
+];
+
+function renderAndroidBrands() {
+    const grid = document.getElementById('androidBrandGrid');
+    if (!grid) return;
+    grid.innerHTML = ANDROID_BRANDS.map(b => `
+        <div class="ins-card" onclick="handleAndroidBrandClick('${b.name.replace(/'/g, "\\'")}')">
+            <img src="${b.logo}" class="brand-logo" onerror="this.style.display='none'">
+            <span class="ins-name">${b.name}</span>
+        </div>
+    `).join('');
+}
+
+window.openAndroidBrandModal = function() {
+    renderAndroidBrands();
+    document.getElementById('androidBrandModal').classList.add('show');
+};
+window.closeAndroidBrandModal = function() {
+    document.getElementById('androidBrandModal').classList.remove('show');
+};
+
+window.handleAndroidBrandClick = async function(brandName) {
+    document.getElementById('androidBrandModal').classList.remove('show');
+    await handleMobileDealsType('Android Phone', brandName);
+};
+
+window.handleMobileDealsType = async function(productType, brandName) {
     if (!currentUser) { showToast('Please login first!', true); return; }
     const pincode = document.getElementById('pincode').value.trim();
     if (!/^\d{6}$/.test(pincode)) { showToast('⚠️ Pehle valid 6-digit pincode daalein', true); return; }
     document.getElementById('mobileDealsTypeModal').classList.remove('show');
+
+    // Android -> pehle brand select karwao
+    if (productType === 'Android Phone' && !brandName) {
+        openAndroidBrandModal();
+        return;
+    }
+
     try {
         // 1. Try fixed doc ID
         let doc = await db.collection('business_providers').doc(RANDHAWA_PLACE_ID).get();
@@ -702,17 +787,27 @@ window.handleMobileDealsType = async function(productType) {
         if (doc.exists && doc.data().isActive && doc.data().products && doc.data().products.length > 0) {
             const d = doc.data();
             // Filter products by type
-            const filteredProducts = d.products.filter(p => {
+            let filteredProducts = d.products.filter(p => {
                 const pType = (p.type || '').toLowerCase();
                 if (productType === 'iPhone') return pType.includes('iphone') || (p.name || '').toLowerCase().includes('iphone');
                 if (productType === 'Android Phone') return pType.includes('android') || pType.includes('phone');
                 if (productType === 'Laptop') return pType.includes('laptop');
                 return true;
             });
+            // Android brand filter
+            if (productType === 'Android Phone' && brandName) {
+                const bn = brandName.toLowerCase();
+                filteredProducts = filteredProducts.filter(p => {
+                    const pBrand = (p.brand || '').toLowerCase();
+                    const pName = (p.name || '').toLowerCase();
+                    return pBrand.includes(bn) || pName.includes(bn);
+                });
+            }
             if (filteredProducts.length > 0) {
-                openOrderForm(doc.id, d.name || 'Randhawa Mobile & Laptop Shop', d.address || '', filteredProducts, d.ownerUid || null, productType);
+                const label = productType === 'Android Phone' ? `Android Phone - ${brandName}` : productType;
+                openOrderForm(doc.id, d.name || 'Randhawa Mobile & Laptop Shop', d.address || '', filteredProducts, d.ownerUid || null, label);
             } else {
-                showToast(`⚠️ ${productType} ke products abhi available nahi hain. Admin se contact karein.`, true);
+                showToast(`⚠️ ${brandName ? brandName + ' ' : ''}${productType} ke products abhi available nahi hain. Admin se contact karein.`, true);
             }
         } else {
             showToast('⚠️ Mobile & Laptop Deals shop abhi setup nahi hui. Admin se contact karein.', true);
@@ -859,6 +954,71 @@ window.handleServiceCategoryClick = async function(serviceCategory) {
 };
 
 // ═══════════════════════════════════════════════════════════
+// ELECTRONICS CATEGORY SECTION
+// ═══════════════════════════════════════════════════════════
+window.openElectronicsCategoryModal = function() {
+    if (!currentUser) { showToast('Login first', true); return; }
+    const pincode = document.getElementById('pincode').value.trim();
+    if (!/^\d{6}$/.test(pincode)) { showToast('⚠️ Pehle valid 6-digit pincode daalein', true); return; }
+    document.getElementById('electronicsCategoryModal').classList.add('show');
+};
+window.closeElectronicsCategoryModal = function() {
+    document.getElementById('electronicsCategoryModal').classList.remove('show');
+};
+window.handleElectronicsCategoryClick = async function(elecCategory) {
+    if (!currentUser) { showToast('Please login first!', true); return; }
+    const pincode = document.getElementById('pincode').value.trim();
+    if (!/^\d{6}$/.test(pincode)) { showToast('⚠️ Pehle valid 6-digit pincode daalein', true); return; }
+    document.getElementById('electronicsCategoryModal').classList.remove('show');
+    try {
+        const orderRes = await fetch(`${WORKER_URL}/create-order`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ amount: 10, receipt: 'electronics_' + Date.now() })
+        });
+        const orderData = await orderRes.json();
+        if (!orderData.success) { showToast('❌ ' + orderData.error, true); return; }
+        const options = {
+            key: orderData.key_id, amount: orderData.amount, currency: orderData.currency, order_id: orderData.order_id,
+            name: "NnlGharPro", description: `₹10 Platform Fee - ${elecCategory} Search`,
+            handler: async function () {
+                showToast('✅ Payment Successful! Searching...');
+                try {
+                    // Mobile Shop & Computer/Laptop Shop: multiple queries
+                    let queries = [elecCategory];
+                    if (elecCategory === 'Mobile Shop') queries = ['mobile phone shop', 'mobile shop'];
+                    if (elecCategory === 'Computer & Laptop Shop') queries = ['computer store', 'laptop shop'];
+                    if (elecCategory === 'TV & Home Appliance') queries = ['electronics store', 'home appliance store'];
+                    if (elecCategory === 'Camera & Photography') queries = ['camera store', 'photography shop'];
+                    if (elecCategory === 'Audio & Speakers') queries = ['audio store', 'speaker shop'];
+                    if (elecCategory === 'Gaming & Accessories') queries = ['gaming store', 'game accessories'];
+                    if (elecCategory === 'Repair & Service') queries = ['electronics repair', 'mobile repair shop'];
+
+                    let all = [];
+                    for (const q of queries) {
+                        try {
+                            const res = await fetch(`${WORKER_URL}/nearby-places`, {
+                                method: 'POST', headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ category: q, pincode })
+                            });
+                            const data = await res.json();
+                            if (data.success && data.places) all = all.concat(data.places);
+                        } catch(e) {}
+                    }
+                    // dedup
+                    const seen = new Set();
+                    all = all.filter(p => { if (seen.has(p.placeId)) return false; seen.add(p.placeId); return true; });
+                    if (all.length > 0) displayPlaces(all, elecCategory, pincode);
+                    else showNoBusinessModal(elecCategory, pincode);
+                } catch (e) { showToast('❌ Error fetching places', true); }
+            },
+            prefill: { name: currentUser.displayName || "Customer", email: currentUser.email },
+            theme: { color: "#FF6B35" }
+        };
+        new Razorpay(options).open();
+    } catch(e) { showToast('❌ ' + e.message, true); }
+};
+
+// ═══════════════════════════════════════════════════════════
 // PRODUCTS & PRICE FLOW
 // ═══════════════════════════════════════════════════════════
 window.selectBusiness = async function(placeId, name, address) {
@@ -966,12 +1126,12 @@ window.submitOrder = async function(placeId, businessName, bizOwnerUid) {
             key: orderData.key_id, amount: orderData.amount, currency: orderData.currency, order_id: orderData.order_id,
             name: "NnlGharPro - Order Payment", description: `Order from ${businessName}`,
             handler: async function (response) {
-                const commissionAmount = Math.round(amount * 0.07);
-                const businessPayout = Math.round(amount * 0.93);
+                const commissionAmount = Math.round(amount * COMMISSION_RATE);
+                const businessPayout = Math.round(amount * (1 - COMMISSION_RATE));
                 await db.collection('orders').add({
                     placeId, businessName, customerName: name, customerPhone: phone, customerAddress: address,
                     items: selectedItems, notes,
-                    totalAmount: amount, commissionRate: 0.07, commissionAmount, businessPayout,
+                    totalAmount: amount, commissionRate: COMMISSION_RATE, commissionAmount, businessPayout,
                     paymentMode: 'Prepaid', paymentId: response.razorpay_payment_id, razorpayOrderId: orderData.order_id,
                     settlementStatus: 'pending', status: 'new', userId: currentUser.uid, userEmail: currentUser.email,
                     businessProviderUid: bizOwnerUid || null,
@@ -986,7 +1146,7 @@ window.submitOrder = async function(placeId, businessName, bizOwnerUid) {
                     await db.collection('business_providers').doc(placeId).update({ products: newProds });
                     if (bizOwnerUid) await db.collection('providers').doc(bizOwnerUid).update({ products: newProds });
                 } catch(e) {}
-                const msg = `🛒 *New Order - NnlGharPro*%0A%0A*Business:* ${businessName}%0A*Customer:* ${name} (${phone})%0A*Address:* ${address}%0A*Items:* ${itemsSummary}%0A*Amount:* ₹${amount}%0A*Payment ID:* ${response.razorpay_payment_id}`;
+                const msg = `🛒 *New Order - NnlGharPro*%0A%0A*Business:* ${businessName}%0A*Customer:* ${name} (${phone})%0A*Address:* ${address}%0A*Items:* ${itemsSummary}%0A*Amount:* ₹${amount}%0A*Commission (10%):* ₹${commissionAmount}%0A*Payout (90%):* ₹${businessPayout}%0A*Payment ID:* ${response.razorpay_payment_id}`;
                 window.open(`https://wa.me/919588562553?text=${msg}`, '_blank');
                 document.getElementById('orderModal').remove();
                 showToast('✅ Order placed! Business confirm karega.');
