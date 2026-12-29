@@ -50,10 +50,38 @@ body { font-family: 'Inter', sans-serif; background: #0f0c29; color: #fff; paddi
 .product-row input, .product-row select { padding: 6px; border-radius: 6px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #fff; font-size: 11px; width: 100%; }
 .product-row button { background: #FF4757; border: none; color: #fff; border-radius: 6px; padding: 6px; cursor: pointer; }
 .owner-num-input { width: 180px; padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05); color: #fff; font-size: 12px; outline: none; }
+
+/* MOBILE RESPONSIVE PRODUCT ROW — CROSS BUTTON ALWAYS VISIBLE */
 @media (max-width: 760px) {
-    .product-row { grid-template-columns: 1fr 60px 42px 88px 88px 78px 26px; gap: 4px; }
-    .product-row.edit-row { grid-template-columns: 1fr 60px 42px 88px 88px 78px 26px; }
-    .product-row input, .product-row select { font-size: 10px; padding: 5px; }
+    .product-row, .product-row.edit-row {
+        grid-template-columns: 1fr 1fr 26px;
+        gap: 5px;
+        padding: 8px;
+        background: rgba(255,255,255,.03);
+        border-radius: 8px;
+        border: 1px solid rgba(255,255,255,.06);
+        margin-bottom: 10px;
+    }
+    .product-row > input:nth-child(1) { grid-column: 1 / 3; } /* Product Name full width */
+    .product-row > input:nth-child(2) { grid-column: 1 / 2; } /* Price */
+    .product-row > input:nth-child(3) { grid-column: 2 / 3; } /* Qty */
+    .product-row > select:nth-child(4) { grid-column: 1 / 2; } /* Type */
+    .product-row > select:nth-child(5) { grid-column: 2 / 3; } /* Brand */
+    .product-row > select:nth-child(6) { grid-column: 1 / 3; } /* Condition */
+    .product-row > button {
+        grid-column: 3 / 4;
+        grid-row: 1 / 2;
+        padding: 6px 0;
+        font-size: 14px;
+        font-weight: 800;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 32px;
+    }
+    .product-row input, .product-row select { font-size: 11px; padding: 7px 6px; }
+    /* Edit row has no condition select (only 5 children) */
+    .product-row.edit-row > select:nth-child(5) { grid-column: 1 / 3; }
 }
 </style>
 </head>
@@ -163,6 +191,7 @@ let editingBusinessId = null;
 let editProducts = [];
 let randhawaProducts = [];
 let stockCategoryFilter = 'All'; // All | iPhone | Android Phone | Laptop
+let expandedBusinessProducts = {}; // business id -> true/false for show/hide products
 
 // Brand lists matching customer app
 const BRANDS = {
@@ -348,7 +377,10 @@ function renderBusinesses() {
             <input id="bCategory" placeholder="Category" style="width:100%;padding:10px;margin-bottom:8px;border-radius:8px;border:none;background:rgba(255,255,255,.1);color:#fff;">
             <button class="btn btn-blue" onclick="addBusiness()">Save & Activate Business</button>
         </div>
-        ${allBusinesses.map(b => `
+        ${allBusinesses.map(b => {
+            const prods = b.products || [];
+            const expanded = !!expandedBusinessProducts[b.id];
+            return `
             <div class="card">
                 <div class="row">
                     <strong>${b.name}</strong>
@@ -357,7 +389,18 @@ function renderBusinesses() {
                 <div class="row"><span>📱 ${b.phone}</span><span>💳 ${b.upiId || 'N/A'}</span></div>
                 <div class="row"><span>📍 ${b.address || 'N/A'}${b.pincode ? ' - ' + b.pincode : ''}</span></div>
                 <div class="row"><span>📂 ${b.category || 'N/A'}</span><span>Place ID: ${b.id}</span></div>
-                <div class="prod-item">🛍️ Products: ${(b.products && b.products.length) ? b.products.map(p=>`${p.name} (₹${p.price})${p.brand ? ' ['+p.brand+']' : ''}${p.type ? ' ['+p.type+']' : ''}${p.qty ? ' - Stock: '+p.qty : ''}${p.condition ? ' ['+p.condition+']' : ''}`).join(', ') : 'None'}</div>
+
+                <div style="margin-top:8px;">
+                    <button class="btn btn-blue btn-sm" onclick="toggleBusinessProducts('${b.id}')">
+                        <i class="fas fa-box-open"></i> ${expanded ? 'Hide Products' : 'Show Products'} (${prods.length})
+                    </button>
+                    ${expanded && prods.length ? `
+                        <div class="prod-item" style="margin-top:8px; padding:8px; background:rgba(255,255,255,.03); border-radius:8px;">
+                            ${prods.map(p=>`${p.name} (₹${p.price})${p.brand ? ' ['+p.brand+']' : ''}${p.type ? ' ['+p.type+']' : ''}${p.qty ? ' - Stock: '+p.qty : ''}${p.condition ? ' ['+p.condition+']' : ''}`).join('<br>')}
+                        </div>
+                    ` : (!expanded && prods.length ? `<div class="prod-item" style="margin-top:4px;">🛍️ ${prods.length} products hidden — click "Show Products"</div>` : `<div class="prod-item" style="margin-top:4px;">🛍️ None</div>`)}
+                </div>
+
                 <div class="row" style="margin-top:8px;">
                     <button class="btn btn-blue btn-sm" onclick="copyShopLink('${b.id}')"><i class="fas fa-link"></i> Copy Shop Link</button>
                     <button class="btn btn-green btn-sm" onclick="shareShopWhatsApp('${b.id}', '${(b.name||'').replace(/'/g,"\\'")}')"><i class="fab fa-whatsapp"></i> Share on WhatsApp</button>
@@ -369,9 +412,14 @@ function renderBusinesses() {
                     <button class="btn btn-red" onclick="deleteBusiness('${b.id}')"><i class="fas fa-trash"></i> Delete</button>
                 </div>
             </div>
-        `).join('')}
+        `}).join('')}
     `;
 }
+
+window.toggleBusinessProducts = function(id) {
+    expandedBusinessProducts[id] = !expandedBusinessProducts[id];
+    renderBusinesses();
+};
 
 // RANDHAWA PRODUCTS MANAGER
 function renderRandhawaProducts() {
@@ -883,7 +931,6 @@ window.markSettled = async function(orderId) {
             settlementDate: firebase.firestore.FieldValue.serverTimestamp(),
             status: 'settled'
         });
-        // Permanent settlement record (compact, space-efficient)
         if (o) {
             await db.collection('settlements').add({
                 orderId,
